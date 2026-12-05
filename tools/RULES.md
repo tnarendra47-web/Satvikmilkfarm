@@ -10,7 +10,7 @@
 - Comment hunt: no automated search. Use the owner's screenshots or links, plus the template pack.
 
 ## Other standing rules
-- Nothing is published without the owner's approval. Each week is approved on Sunday.
+- Nothing is published without the owner's approval. Posts are approved day by day (since 5 Dec 2026).
 - Never mention the Satvik app (not launched). Ordering: WhatsApp 82007 18103 and satvikmilkfarm.com.
 - No health claims. Only confirmed prices. Name no other brands. No marigolds. Real logo only.
 - Captions use plain # (never %23).
@@ -22,6 +22,6 @@
 
 ## Posting schedule and approval (owner, 5 Dec 2026)
 - 3 posts a day: 8 AM, 1 PM, 7 PM IST, on Instagram AND Facebook.
-- Every Sunday: send the owner the ENTIRE next week (every image and caption) and wait for approval.
+- Every evening (5:17 PM IST): send the owner TOMORROW's 3 posts (every image and caption) and wait for approval. A slot that passes without approval is not published. (Replaced the Sunday whole-week approval on 5 Dec 2026; Week 1, 7-13 Dec, was already approved and only gets a daily preview.)
   Publish only what was approved, exactly as scheduled.
 - Facebook copies are made by the "Mirror Instagram posts to Facebook" task (8:20, 13:20, 19:20 IST).
