@@ -19,3 +19,9 @@
 - Page: Satvik Milk Farm, id 1418221271367265, linked to @satvik_milk_farm.
 - The proxy key for graph.facebook.com is now the PAGE token: it posts to both the page and Instagram.
 - Use tools/ig.sh fb_photo / fb_video / fb_album. Same approval rules as Instagram.
+
+## Posting schedule and approval (owner, 5 Dec 2026)
+- 3 posts a day: 8 AM, 1 PM, 7 PM IST, on Instagram AND Facebook.
+- Every Sunday: send the owner the ENTIRE next week (every image and caption) and wait for approval.
+  Publish only what was approved, exactly as scheduled.
+- Facebook copies are made by the "Mirror Instagram posts to Facebook" task (8:20, 13:20, 19:20 IST).
