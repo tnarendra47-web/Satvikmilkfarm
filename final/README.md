@@ -1,6 +1,13 @@
 # Satvik Milk Farm: master notes (as of Dec 6, 2026)
 
-Everything decided, made and still pending, in one place.
+Everything decided, made and still pending, in one place. Every file listed here is in this `final/` folder.
+
+| Folder | What's in it |
+|---|---|
+| `brochures/` | Milk brochure (final) and the 5 vertical brochure drafts (PDF) |
+| `plans/` | 30-day schedule, the 90-post plan, Week 1 captions |
+| `drafts_to_approve/` | Day 1 and Day 2 reels and posts, painted ghee cascade reel, brochure carousel, each with its caption |
+| `source/films/` | Code to rebuild the reels (Lemo-Opuscar Watercolor Brush) |
 
 ## 1. Waiting on you
 
@@ -8,7 +15,7 @@ Everything decided, made and still pending, in one place.
 |---|---|---|
 | 1 | **Realistic AI ghee video** (Canva, from the AI still at canva.com/M/MAHc3Hq_OTQ) | Reply "continue" (it uses your Canva AI limit) or ask for a different model |
 | 2 | **Ghee process** | Confirm your ghee really is made the bilona way (Milk → Curd → Bilona → Makhan → Ghee). It's needed for the cascade reel, the #BilonaGhee hashtag and the Day 17 post |
-| 3 | **Day 1 drafts** (drop-test reel, 4:5 post, caption) | Approve them, and say whether they replace Monday's planned Day 1 posts or go out alongside them |
+| 3 | **Day 1 and Day 2 drafts** (drop-test and shake-test reels, 4:5 posts, captions) | Approve them, and say whether they replace the planned Day 1 and Day 2 posts or go out alongside them |
 | 4 | **Series name** | "Asli ya Nakli? 30 Days, 30 Truths" (recommended), or keep "30 Days of Purity" (already on the Week 1 designs). A new name means redoing the Day 1 and Day 7 images and the hashtags |
 | 5 | **Painted ghee cascade reel** | Approve it, then post it from the Instagram app using "Use audio" (Lag Ja Gale) on the reference reel |
 | 6 | **FSSAI licence number** | Confirm it's printed on your packs (the Day 3 post tells people to check for it) |
@@ -16,7 +23,7 @@ Everything decided, made and still pending, in one place.
 | 8 | **Milk brochure** | Sources for the problem stats, client names for page 4, and whether to keep the money-back promise |
 | 9 | **5 vertical brochures** | Variants (dhoop herbal blend, sambrani 24/36 combos, cocopeat forms, biofuel 60/90 mm and 6/8 mm, vermicompost 1/5 kg), burn time, the SJS Biomass maker line, which email to use, FCO and Legal Metrology registrations |
 | 10 | **Sambrani box print** | Fix the typos: "PUOF", "MATUDAL / TRADITONAL / DINIRE ABOMA", "DAXI", and the unreadable side labels |
-| 11 | **Brochure on IG/FB** | Yes or no to a carousel post, a highlight and a pinned FB album |
+| 11 | **Brochure carousel** (4 slides + caption, ready in drafts_to_approve) | Approve it for Instagram and Facebook, and say whether to also add it as a highlight and a pinned FB album |
 | 12 | **Older open items** | Kavish's original-quality clips; FB video file 1EcRBQtbbP; paused posts 05/06/07; comment-hunt post links; whether the Panchayat reel's music gets muted for copyright |
 
 ## 2. What's running on its own
@@ -34,13 +41,15 @@ Everything decided, made and still pending, in one place.
 
 ## 3. Made and delivered
 
-- **Milk brochure (4 pages):** brochure/Satvik_Milk_Brochure_2026.pdf
-- **5 vertical brochures, drafts:** brochure/Satvik_{Vermicompost,Cocopeat,Biofuel,Dhoop_Cups,Sambrani_Cups}_Brochure_DRAFT.pdf
+- **Milk brochure (4 pages):** brochures/Satvik_Milk_Brochure_2026.pdf
+- **5 vertical brochures, drafts:** brochures/Satvik_{Vermicompost,Cocopeat,Biofuel,Dhoop_Cups,Sambrani_Cups}_Brochure_DRAFT.pdf
 - **"Coming soon: Sambrani Cups":** posted on Instagram and Facebook
 - **"Meet the Team" (Panchayat) reel:** posted on Facebook
 - **30-day schedule:** plans/ASLI_YA_NAKLI_30_DAY_SCHEDULE.md
-- **Day 1 drafts:** drafts/asli_ya_nakli_day01/ (reel, post, caption)
-- **Painted ghee cascade reel and caption:** drafts/ghee_cascade/
+- **Day 1 drafts:** drafts_to_approve/day01_drop_test/ (reel, post, caption)
+- **Day 2 drafts:** drafts_to_approve/day02_shake_test/ (reel, post, caption)
+- **Painted ghee cascade reel and caption:** drafts_to_approve/ghee_cascade_painted/
+- **Brochure carousel:** drafts_to_approve/brochure_carousel/ (4 slides, caption)
 
 ## 4. Rules we follow
 
@@ -93,3 +102,9 @@ The look is the Watercolor Brush style: ivory paper, plum and gold, your logo on
 - fb_backlog.py: the Facebook mirror
 - vbrochure.py: brochure builder
 - coming_soon.py: the coming-soon post
+
+## 7. Offered, not started
+
+- A coming-soon Sambrani Cups reel in the watercolour style.
+- A product promo built from satvikmilkfarm.com (video-shotcraft skill).
+- Days 3–30 as watercolour reels, made one day at a time after each approval.

@@ -1,0 +1,41 @@
+# Memory for Claude: Satvik Milk Farm social media
+
+Read this first in every session. The full status, pending items and file index are in `final/README.md`.
+
+## Who and what
+- **Role:** run Instagram @satvik_milk_farm (IG id 17841473536422005) and the Facebook page "Satvik Milk Farm" (id 1418221271367265) for the owner.
+- **Contact:** WhatsApp 82007 18103 · satvikmilkfarm.com · info@satvikmilkfarm.com
+- **Farm:** Kumbhariya, Pardi, Valsad (near Vapi). Gir and HF cows, plus buffaloes.
+
+## How posting works
+- **Meta Graph API v21.0, called directly.** The token is a never-expiring System User token saved in the environment's Network secrets for graph.facebook.com. The proxy injects it, so never ask for it in chat. If it stops working, the owner edits it in the environment's settings.
+- **Posting scripts:** `tools/ig.sh` (image, reel, Facebook photo, Facebook video) and `tools/fb_backlog.py mirror`. They're in the `tools/` folder of this branch. In a fresh container, restore them into `/home/user/satvik-instagram/tools/` along with `fb_queue.json`.
+- **Hosting:** media is served from this `instagram-assets` branch through raw.githubusercontent.com. Always byte-compare the public copy with the original before posting.
+- **Facebook queue:** when posting to Facebook by hand, add an entry to `fb_queue.json` so the mirror doesn't post it twice.
+
+## Scheduled tasks
+- **Daily approval:** trig_01MRD2s1L6KFKbGNVa9EnPA4, at 17:17 IST. Sends tomorrow's 3 posts to the owner.
+- **Facebook mirror:** trig_013ub8tHfwjBshJcpowwGvvA, at 8:20, 13:20 and 19:20 IST.
+- **Comment hunt:** trig_01Ph5cadCpPi9KBd2HzM3ySo.
+- **Week 1 posts:** 21 one-shot posts named "IG 30DoP …", from Dec 7 at 8 AM, 1 PM and 7 PM IST.
+
+## Hard rules
+- Nothing is published without the owner's approval, given day by day. 3 posts a day: 8 AM, 1 PM, 7 PM IST.
+- No health claims. Prices only once the owner confirms them. No other brands named. Never mention the Satvik app (not launched). No marigolds. Only the real logo (`source/logo.png`).
+- AI images are labelled ("AI-generated, for illustration") and are never shown as the real farm, cows, founders or products. The owner waived the label for the sambrani brochure poster only.
+- Home tests come only from FSSAI DART, always with "A home test is a first check; only a lab confirms."
+- Awareness posts use real photos first, then Pexels with credit, then text-and-icon cards.
+- Reels with third-party music are never copied to Facebook without asking. Licensed songs can't be added through the API; the owner adds them in the Instagram app with "Use audio".
+- No Composio. Secrets go only in the environment's Network secrets. No personal details from Charmi's CV.
+- Check every image and layout for errors before sending. Hashtags use a plain #.
+
+## Style
+- **Brand palette:** plum #393045 and #504360, gold #C9A24B, ivory #FBF6EA. Font: Poppins (brochures).
+- **Reels:** the Lemo-Opuscar "Watercolor Brush" style (skill `lemo-opuscar`, library at ~/lemo-opuscar, install with `setup.sh deps`). Source code is in `final/source/films/`. Format: 1080×1920, 30 fps, about 28 s. ffmpeg 6 can't run the library's `mux.sh`, so mux by hand with loudnorm −14.
+- **Series formula:** question hook in 3 seconds → hidden answer (A/B) → reveal → "Comment A or B" plus "Tag someone…".
+- **Series name:** "Asli ya Nakli? 30 Days, 30 Truths" is proposed; Week 1 is scheduled as "30 Days of Purity". The owner hasn't decided yet.
+
+## Skills
+- **Installed (reinstall in a new container):** lemo-opuscar (house style), video-shotcraft (website promos), pixelfx (not used: games only).
+- **Canva connector:** AI images and video. Seedance is the most realistic engine and needs the AI-limit warning plus explicit approval.
+- **Network:** www.canva.com and Instagram hosts are allowed in the environment.
