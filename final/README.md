@@ -45,6 +45,7 @@ Everything decided, made and still pending, in one place. Every file listed here
 - **Milk brochure (4 pages):** brochures/Satvik_Milk_Brochure_2026.pdf
 - **5 vertical brochures, drafts:** brochures/Satvik_{Vermicompost,Cocopeat,Biofuel,Dhoop_Cups,Sambrani_Cups}_Brochure_DRAFT.pdf
 - **"Coming soon: Sambrani Cups":** posted on Instagram and Facebook
+- **"Inviting Collaborators" (Vapi/Valsad creators):** posted on Instagram Dec 6, 10:22 AM IST: https://www.instagram.com/p/DgmCkNEFOs3/ (Facebook copy via the mirror). Auto-reply to COLLAB comments: proposed, waiting for approval
 - **"Meet the Team" (Panchayat) reel:** posted on Facebook
 - **30-day schedule:** plans/ASLI_YA_NAKLI_30_DAY_SCHEDULE.md
 - **Day 1 drafts:** drafts_to_approve/day01_drop_test/ (reel, post, caption)
