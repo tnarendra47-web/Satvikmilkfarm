@@ -16,10 +16,21 @@ Q = "/home/user/satvik-instagram/fb_queue.json"
 SNAPSHOT_END = "2026-12-04T23:59:59+0000"   # backlog covers IG posts up to here
 SKIP_WORDS = ("panchayat",)                 # third-party music: handle manually
 
+_PT = None
+def page_token():
+    """Page access token derived at runtime from the proxy-injected System User token (never printed or stored)."""
+    global _PT
+    if _PT is None:
+        out = subprocess.run(["curl", "-s", f"{G}/{PAGE}?fields=access_token"], capture_output=True, text=True).stdout
+        _PT = json.loads(out).get("access_token", "")
+    return _PT
+
 def api(path, data=None):
     cmd = ["curl", "-s", f"{G}/{path}"]
     if data:
         cmd = ["curl", "-s", "-X", "POST", f"{G}/{path}"]
+        if path.startswith(PAGE + "/"):
+            cmd += ["--data-urlencode", f"access_token={page_token()}"]
         for k, v in data.items():
             cmd += ["--data-urlencode", f"{k}={v}"]
     out = subprocess.run(cmd, capture_output=True, text=True).stdout
@@ -82,6 +93,9 @@ def main():
                 print("skipped (third-party music):", m["id"]); continue
             q.append(item); save(q)
             pid = post(item); save(q); print("mirrored", m["id"], pid)
+        for x in q:  # retry live items that failed earlier
+            if x.get("live") and not x["fb_post_id"]:
+                pid = post(x); save(q); print("mirrored (retry)", x["ig_id"], pid); new.append(x)
         if not new:
             print("no new Instagram posts")
 
