@@ -5,7 +5,8 @@ window.DUR = 28.5;
 const PL = '#504360', PL2 = '#393045', PLD = '#2a2233', GOLD = '#C9A24B', MILK = '#f6f0e4';
 const PLATE = [[170, 560], [910, 560], [930, 1290], [150, 1290]], CX = 540, CY = 925;
 const AX = 385, BX = 695, Y0 = 690;
-let PAPER_IMG, LOGO, PLATE_SP, TRAIL_A, TRAIL_B;
+let POST_BG, PAPER_IMG, LOGO, PLATE_SP, TRAIL_A, TRAIL_B;
+const SK = .9, GOLD2 = '#AC8E5C';
 const load = src => new Promise((ok, err) => { const i = new Image(); i.onload = () => ok(i); i.onerror = err; i.src = src; });
 
 function washPoly(c, pts, fill, a, passes = 3, jit = 5) {
@@ -59,7 +60,7 @@ function drop(x, y, r, stretch, col, a = 1) {
 }
 function hand(txt, x, y, p, o = {}) {
   if (p <= 0) return;
-  ctx.save(); ctx.font = `${o.w || 600} ${o.size || 44}px Caveat`; ctx.textAlign = o.align || 'left'; ctx.textBaseline = 'middle';
+  ctx.save(); ctx.font = `${o.w || 500} ${Math.round((o.size || 44) * .74)}px Poppins`; ctx.textAlign = o.align || 'left'; ctx.textBaseline = 'middle';
   const w = ctx.measureText(txt).width, x0 = o.align === 'right' ? x - w : o.align === 'center' ? x - w / 2 : x;
   ctx.beginPath(); ctx.rect(x0 - 8, y - 60, (w + 16) * eo(p), 120); ctx.clip();
   if (!o.noHalo) { ctx.shadowColor = rgba(PAPER, .95); ctx.shadowBlur = 12; }
@@ -68,14 +69,14 @@ function hand(txt, x, y, p, o = {}) {
 }
 function serif(txt, x, y, size, p, o = {}) {
   if (p <= 0) return;
-  ctx.save(); ctx.font = `${o.it === false ? '' : 'italic '}${o.w || 500} ${size}px "Cormorant Garamond"`; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  ctx.save(); ctx.font = `${o.it === false ? (o.w || 600) : 600} ${Math.round(size * .8)}px Poppins`; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
   const w = ctx.measureText(txt).width; ctx.beginPath(); ctx.rect(x - w / 2 - 10, y - size * 1.2, (w + 20) * eo(p), size * 1.6); ctx.clip();
   if (!o.noHalo) { ctx.shadowColor = rgba(PAPER, .95); ctx.shadowBlur = 14; } ctx.fillStyle = rgba(o.col || INK, o.a ?? .9); ctx.fillText(txt, x, y); ctx.fillText(txt, x, y);
   ctx.restore();
 }
 function mono(txt, x, y, size, a, col = PL2) {
   if (a <= 0) return;
-  ctx.save(); ctx.font = `500 ${size}px "IBM Plex Mono"`; ctx.letterSpacing = `${Math.round(size * .14)}px`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.save(); ctx.font = `600 ${size}px Poppins`; ctx.letterSpacing = `${Math.round(size * .1)}px`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillStyle = rgba(col, a); ctx.fillText(txt, x, y); ctx.restore();
 }
 const fade2 = (t, a, b, fi = .4, fo = .4) => ss(seg(t, a, a + fi)) * (1 - ss(seg(t, b - fo, b)));
@@ -109,7 +110,7 @@ function mist(t) {
   const y = mistY(t); if (y >= H + 100) return;
   ctx.save(); ctx.beginPath(); ctx.moveTo(0, H);
   for (let x = 0; x <= W; x += 20) ctx.lineTo(x, y + 40 * Math.sin(x / 90 + t * 2) + 26 * (fbm(x / 160 + 9) - .5));
-  ctx.lineTo(W, H); ctx.closePath(); ctx.clip(); ctx.drawImage(PAPER_IMG, 0, 0); ctx.restore();
+  ctx.lineTo(W, H); ctx.closePath(); ctx.clip(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(PAPER_IMG, 0, 0); ctx.restore();
 }
 
 
@@ -148,15 +149,14 @@ function bottle(key, x, t, foam) {
   ctx.restore();
 }
 function scene(t) {
-  ctx.drawImage(PAPER_IMG, 0, 0);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(PAPER_IMG, 0, 0);
+  ctx.setTransform(SK, 0, 0, SK, 540 * (1 - SK), 1005 - 925 * SK);
   TX.length = 0;
   const ha = t < 20.3 ? 1 - ss(seg(t, 19.6, 20.3)) : ss(seg(t, 21.0, 21.6));
-  mono('ASLI YA NAKLI?  ·  DAY 2 / 30', W / 2, 200, 28, .85 * ss(seg(t, .1, .6)) * ha);
-  T('head', 'ASLI YA NAKLI? · DAY 2 / 30', W / 2, 200, 700, 40, t > .1);
   if (t < 20.3) {
     ctx.globalAlpha = 1 - ss(seg(t, 19.6, 20.3));
     serif('Is there soap', W / 2, 345, 104, seg(t, .2, 1.0));
-    serif('in your milk?', W / 2, 455, 104, seg(t, .7, 1.5));
+    serif('in your milk?', W / 2, 455, 104, seg(t, .7, 1.5), { col: GOLD2, a: 1 });
     ctx.globalAlpha = 1;
     T('q', 'Is there soap in your milk?', W / 2, 400, 700, 130, t > .2 && t < 19.6);
   }
@@ -199,10 +199,11 @@ function endCard(t) {
   T('e1', 'Try it tonight.', W / 2, 470, 760, 110, t > 20.8); T('e2', 'Which bottle was yours?', W / 2, 600, 700, 70, t > 21.6);
   const cf = ss(seg(t, 22.4, 22.9));
   if (cf > 0) {
-    ctx.save(); ctx.globalAlpha = cf; ctx.font = '700 104px Caveat'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillStyle = rgba(PL2, .95); ctx.fillText('Comment', W / 2 - 150, 770);
-    const st = (ch, x, t0) => { const s = 1.25 - .25 * eo(seg(t, t0, t0 + .25)), a = ss(seg(t, t0, t0 + .15)); if (a <= 0) return; ctx.save(); ctx.translate(x, 770); ctx.scale(s, s); ctx.globalAlpha = cf * a; ctx.fillStyle = GOLD; ctx.fillText(ch, 0, 0); ctx.restore(); };
-    st('A', W / 2 + 120, 22.9); ctx.fillStyle = rgba(PL2, .95); ctx.font = '600 64px Caveat'; ctx.fillText('or', W / 2 + 200, 778); ctx.font = '700 104px Caveat'; st('B', W / 2 + 280, 23.2);
+    ctx.save(); ctx.globalAlpha = cf; ctx.font = '700 80px Poppins'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    const wC = ctx.measureText('Comment ').width, wA = ctx.measureText('A').width, wB = ctx.measureText('B').width; ctx.font = '500 52px Poppins'; const wO = ctx.measureText(' or ').width;
+    let x0 = W / 2 - (wC + wA + wO + wB) / 2; ctx.font = '700 80px Poppins'; ctx.fillStyle = rgba(PL2, .95); ctx.fillText('Comment', x0, 770);
+    const st = (ch, x, t0) => { const s = 1.25 - .25 * eo(seg(t, t0, t0 + .25)), a = ss(seg(t, t0, t0 + .15)); if (a <= 0) return; ctx.save(); ctx.translate(x, 770); ctx.scale(s, s); ctx.globalAlpha = cf * a; ctx.textAlign = 'center'; ctx.fillStyle = GOLD; ctx.fillText(ch, 0, 0); ctx.restore(); };
+    st('A', x0 + wC + wA / 2, 22.9); ctx.fillStyle = rgba(PL2, .95); ctx.font = '500 52px Poppins'; ctx.fillText(' or ', x0 + wC + wA, 774); ctx.font = '700 80px Poppins'; st('B', x0 + wC + wA + wO + wB / 2, 23.2);
     ctx.restore();
   }
   T('e3', 'Comment A or B', W / 2, 770, 700, 110, t > 22.4);
@@ -210,7 +211,7 @@ function endCard(t) {
   if (la > 0) { ctx.save(); ctx.globalAlpha = la; ctx.globalCompositeOperation = 'multiply'; const w = 300, h = w * 856 / 959, s = 1.06 - .06 * eo(seg(t, 23.4, 23.8)); ctx.translate(W / 2, 1040); ctx.scale(s, s); ctx.drawImage(LOGO, -w / 2, -h / 2, w, h); ctx.restore(); }
   mono('SATVIK MILK FARM  ·  VAPI', W / 2, 1225, 26, .85 * ss(seg(t, 23.7, 24.2)));
   T('e4', 'SATVIK MILK FARM · VAPI', W / 2, 1225, 600, 34, t > 23.7);
-  ctx.save(); ctx.font = 'italic 500 40px "Cormorant Garamond"'; ctx.textAlign = 'center'; ctx.fillStyle = rgba(INK, .8 * ss(seg(t, 23.9, 24.4)));
+  ctx.save(); ctx.font = '500 32px Poppins'; ctx.textAlign = 'center'; ctx.fillStyle = rgba(INK, .8 * ss(seg(t, 23.9, 24.4)));
   ctx.fillText('A home test is a first check; only a lab confirms.', W / 2, 1380); ctx.restore();
   mono('TEST SOURCE: FSSAI DART', W / 2, 1440, 22, .7 * ss(seg(t, 23.9, 24.4)));
   T('e5', 'A home test is a first check; only a lab confirms.', W / 2, 1380, 900, 44, t > 23.9);
@@ -227,19 +228,21 @@ const pc = document.getElementById('post'), px = pc.getContext('2d');
 window.render = t => {
   if (!POST) { scene(t); return; }
   scene(18.6);
-  px.drawImage(PAPER_IMG, 0, 0, 1080, 1350, 0, 0, 1080, 1350);
-  px.drawImage(cv, 0, 150, 1080, 1180, 0, 0, 1080, 1180);
-  px.save(); px.font = '700 76px Caveat'; px.textAlign = 'center'; px.textBaseline = 'middle';
-  px.fillStyle = rgba(PL2, .95); px.fillText('Try it tonight. Comment', 450, 1225);
-  px.fillStyle = GOLD; px.fillText('A', 840, 1225); px.fillStyle = rgba(PL2, .95); px.font = '600 50px Caveat'; px.fillText('or', 905, 1230); px.font = '700 76px Caveat'; px.fillStyle = GOLD; px.fillText('B', 965, 1225);
-  px.font = 'italic 500 32px "Cormorant Garamond"'; px.fillStyle = rgba(INK, .8); px.fillText('A home test is a first check; only a lab confirms.  ·  FSSAI DART', 540, 1300);
+  px.drawImage(POST_BG, 0, 0);
+  px.drawImage(cv, 120, 415, 840, 985, 212, 312, 840 * .78, 985 * .78);
+  px.save(); px.textAlign = 'left'; px.textBaseline = 'middle';
+  px.font = '700 44px Poppins'; const a1 = px.measureText('Try it tonight. Comment ').width, aA = px.measureText('A').width, aB = px.measureText('B').width;
+  px.font = '500 30px Poppins'; const aO = px.measureText(' or ').width; let x0 = 540 - (a1 + aA + aO + aB) / 2;
+  px.font = '700 44px Poppins'; px.fillStyle = rgba(PL2, .95); px.fillText('Try it tonight. Comment ', x0, 1112);
+  px.fillStyle = GOLD; px.fillText('A', x0 + a1, 1112); px.fillText('B', x0 + a1 + aA + aO, 1112);
+  px.font = '500 30px Poppins'; px.fillStyle = rgba(PL2, .95); px.fillText(' or ', x0 + a1 + aA, 1115);
+  px.font = '400 21px Poppins'; px.textAlign = 'center'; px.fillStyle = rgba(INK, .8); px.fillText('A home test is a first check; only a lab confirms.  ·  FSSAI DART', 540, 1158);
   px.restore();
 };
 (async () => {
-  await document.fonts.load('italic 500 100px "Cormorant Garamond"'); await document.fonts.load('600 100px "Cormorant Garamond"');
-  await document.fonts.load('600 40px Caveat'); await document.fonts.load('700 40px Caveat'); await document.fonts.load('500 20px "IBM Plex Mono"');
+  for (const w of [400, 500, 600, 700, 800]) await document.fonts.load(`${w} 40px Poppins`);
   await document.fonts.ready;
-  PAPER_IMG = await load('paper.jpg'); LOGO = await load('logo.png');
+  PAPER_IMG = await load('bg_reel.png'); POST_BG = await load('bg_post.png'); LOGO = await load('logo.png');
   PLATE_SP = buildPlate(); buildTrails();
   if (POST) { cv.style.display = 'none'; pc.style.display = 'block'; }
   window.READY = true;
