@@ -2315,23 +2315,27 @@ input.e-check-input:checked::after {
   font-weight: var(--bd-fw-light);
 }
 
-.bd-breadcrumb__title h2 {
+.bd-breadcrumb__title h2,
+.bd-breadcrumb__title h1 {
   font-size: 100px;
   color: var(--clr-common-white);
   line-height: 1;
 }
 @media only screen and (min-width: 992px) and (max-width: 1199px) {
-  .bd-breadcrumb__title h2 {
+  .bd-breadcrumb__title h2,
+.bd-breadcrumb__title h1 {
     font-size: 80px;
   }
 }
 @media only screen and (min-width: 768px) and (max-width: 991px) {
-  .bd-breadcrumb__title h2 {
+  .bd-breadcrumb__title h2,
+.bd-breadcrumb__title h1 {
     font-size: 60px;
   }
 }
 @media (max-width: 575px), only screen and (min-width: 576px) and (max-width: 767px) {
-  .bd-breadcrumb__title h2 {
+  .bd-breadcrumb__title h2,
+.bd-breadcrumb__title h1 {
     font-size: 45px;
   }
 }
@@ -3715,23 +3719,27 @@ input.e-check-input:checked::after {
   display: block;
   margin-bottom: 5px;
 }
-.bd-hero__content-2 h2 {
+.bd-hero__content-2 h2,
+.bd-hero__content-2 h1 {
   font-size: 120px;
   margin-bottom: 35px;
   line-height: 1;
 }
 @media only screen and (min-width: 992px) and (max-width: 1199px), only screen and (min-width: 768px) and (max-width: 991px), only screen and (min-width: 1200px) and (max-width: 1399px) {
-  .bd-hero__content-2 h2 {
+  .bd-hero__content-2 h2,
+.bd-hero__content-2 h1 {
     font-size: 100px;
   }
 }
 @media only screen and (min-width: 576px) and (max-width: 767px) {
-  .bd-hero__content-2 h2 {
+  .bd-hero__content-2 h2,
+.bd-hero__content-2 h1 {
     font-size: 85px;
   }
 }
 @media (max-width: 575px) {
-  .bd-hero__content-2 h2 {
+  .bd-hero__content-2 h2,
+.bd-hero__content-2 h1 {
     font-size: 50px;
   }
 }
