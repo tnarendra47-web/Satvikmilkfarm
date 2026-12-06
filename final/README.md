@@ -24,7 +24,8 @@ Everything decided, made and still pending, in one place. Every file listed here
 | 9 | **5 vertical brochures** | Variants (dhoop herbal blend, sambrani 24/36 combos, cocopeat forms, biofuel 60/90 mm and 6/8 mm, vermicompost 1/5 kg), burn time, the SJS Biomass maker line, which email to use, FCO and Legal Metrology registrations |
 | 10 | **Sambrani box print** | Fix the typos: "PUOF", "MATUDAL / TRADITONAL / DINIRE ABOMA", "DAXI", and the unreadable side labels |
 | 11 | **Brochure carousel** (4 slides + caption, ready in drafts_to_approve) | Approve it for Instagram and Facebook, and say whether to also add it as a highlight and a pinned FB album |
-| 12 | **Older open items** | Kavish's original-quality clips; FB video file 1EcRBQtbbP; paused posts 05/06/07; comment-hunt post links; whether the Panchayat reel's music gets muted for copyright |
+| 12 | **Realistic (live-action) versions of Day 1, Day 2 and ghee** | Prompts: plans/REALISTIC_VIDEO_PROMPTS.md (19 shots). Pick a route: Google Flow free credits (about 5 clips a day; you generate and upload d1_s1.mp4 and so on), MagicLight (already paid; you generate), phone shoot (most believable, no AI label), or Veo via the Gemini API (paid, roughly $5–15; I generate after you turn on billing and add the key through the secure form). The Gemini API has no free tier for Veo |
+| 13 | **Older open items** | Kavish's original-quality clips; FB video file 1EcRBQtbbP; paused posts 05/06/07; comment-hunt post links; whether the Panchayat reel's music gets muted for copyright |
 
 ## 2. What's running on its own
 
@@ -50,6 +51,9 @@ Everything decided, made and still pending, in one place. Every file listed here
 - **Day 2 drafts:** drafts_to_approve/day02_shake_test/ (reel, post, caption)
 - **Painted ghee cascade reel and caption:** drafts_to_approve/ghee_cascade_painted/
 - **Brochure carousel:** drafts_to_approve/brochure_carousel/ (4 slides, caption)
+- **Themed versions (Dec 6):** Day 1, Day 2 and the ghee reel reframed in the house theme (Poppins, plum header, logo medallion, gold-framed ivory card, WhatsApp footer); same file names
+- **All brochures in one zip:** build locally from brochures/ (the zip isn't committed)
+- **Realistic video prompt pack:** plans/REALISTIC_VIDEO_PROMPTS.md
 
 ## 4. Rules we follow
 
