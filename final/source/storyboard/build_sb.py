@@ -2,18 +2,16 @@ import sys
 sys.path.insert(0,'/home/user/satvik-instagram/source')
 from build import PLUM, PLUM2, GOLD, GOLD2, IVORY, icon
 P=[
- ("0.0 – 2.0 s","HOOK · Macro pour",'<div class="th" style="background-image:url(ghee_ref.png);background-size:auto 100%;background-position:52% 0"></div>',
-  "Slow-motion: a spoon lifts thick ghee and it falls back into the open jar. Warm morning light.",
-  "Asli desi ghee aisa dikhta hai 👀","Soft sizzle, gentle music starts"),
- ("2.0 – 4.0 s","PRODUCT · Hero jars",'<div class="th" style="background:#2b2433"><div class="bl" style="background-image:url(ghee_ref.png)"></div><img class="fit" src="ghee_ref.png"></div>',
-  "Wide, slow push-in on three jars with the splash. End on the centre jar's label.","Satvik Desi Ghee","Music swells, light whoosh"),
- ("4.0 – 6.5 s","PRESENTER · To camera",'<div class="th" style="background-image:url(presenter_ref.jpg);background-size:cover;background-position:50% 20%"></div>',
-  "Presenter at the farm or a kitchen, holding the jar at chest height, smiles and speaks.",
-  "From our farm in Pardi, Valsad","VO: “Hamare farm ka doodh, hamare ghar ka ghee.”"),
- ("6.5 – 8.5 s","USE · Ghee on paratha",'<div class="th" style="background-image:url(ghee_ref.png);background-size:auto 100%;background-position:100% 0"></div>',
-  "Top-down: a spoon of ghee melting on a hot paratha. Steam rising.","Pure. Unadulterated. Satvik.","Sizzle sound"),
- ("8.5 – 10.0 s","END CARD · Order",'<div class="th end"><img class="lg" src="../logo.png"><div class="e1">Order on WhatsApp</div><div class="e2">82007 18103</div><div class="e3">satvikmilkfarm.com</div></div>',
-  "Plum and gold end card with the real logo. Hold for 1.5 s.","WhatsApp 82007 18103","Music resolves"),
+ ("0 – 3.8 s","HOOK · Ghee pour",'<div class="th" style="background-image:url(sb_0072.jpg);background-size:cover"></div>',
+  "Slow push-in on the spoon of ghee falling into the jar. Warm gold grade, rising diya sparks.","घर का घी · Ghar ka Ghee: Paramparik swaad, har chammach mein","Tanpura drone starts, soft bell"),
+ ("3.8 – 8.4 s","PRODUCT · Jar pan",'<div class="th" style="background-image:url(sb_0192.jpg);background-size:cover"></div>',
+  "Slow pan across the jars, left to right, with a gentle zoom.","Satvik Desi Ghee: Ghar jaisa swaad, wahi purani khushboo","Bell on the cut"),
+ ("8.4 – 13 s","FOUNDER · Your photo",'<div class="th" style="background-image:url(sb_0330.jpg);background-size:cover"></div>',
+  "Your portrait, warm-graded, with a slow zoom. The plum and gold caption slides up.","Hamare farm ka doodh, ghar ka ghee. From our farm in Pardi, Valsad","Tanpura continues"),
+ ("13 – 16.6 s","USE · Paratha",'<div class="th" style="background-image:url(sb_0450.jpg);background-size:cover"></div>',
+  "Push-in on the ghee melting on a hot paratha.","Ek chammach, poora swaad: Roti, dal, khichdi… sab mein","Bell on the cut"),
+ ("16.6 – 20 s","END CARD · Order",'<div class="th" style="background-image:url(sb_0585.jpg);background-size:cover"></div>',
+  "A slowly turning mandala, the real logo medallion, text rising line by line.","Satvik Desi Ghee · घर का घी · WhatsApp 82007 18103","Music resolves and fades"),
 ]
 cells=''
 for i,(t,h,th,act,txt,snd) in enumerate(P,1):
@@ -41,9 +39,9 @@ html=f'''<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet"
 .ft{{position:absolute;bottom:0;left:0;right:0;height:64px;background:{PLUM};border-top:4px solid {GOLD};color:{IVORY};font-size:21px;display:flex;align-items:center;justify-content:center;gap:40px}}
 .ft b{{color:{GOLD}}}
 </style></head><body>
-<div class="top"><img src="../logo.png"><div><h1>SATVIK DESI GHEE · 10-SECOND REEL</h1><p>Storyboard draft for review</p></div>
-<div class="sp"><b>Format</b> 9:16 · 1080×1920 · 30 fps<br><b>Length</b> 10 s · 5 shots</div></div>
+<div class="top"><img src="../logo.png"><div><h1>SATVIK DESI GHEE · GHAR KA GHEE · 20-SECOND REEL</h1><p>Storyboard v2: traditional touch (mandala, gold border, diya sparks, tanpura music)</p></div>
+<div class="sp"><b>Format</b> 9:16 · 1080×1920 · 30 fps<br><b>Length</b> 20 s · 5 shots</div></div>
 <div class="row">{cells}</div>
-<div class="ft"><span>Frames use your reference images as mood only</span><span>·</span><span><b>Final shoot:</b> your real jar &amp; label</span><span>·</span><span>No health claims</span></div>
+<div class="ft"><span>Frames are from the rendered video</span><span>·</span><span>Product shots carry an AI label</span><span>·</span><span>Original music, no third-party audio · no health claims</span></div>
 </body></html>'''
 open('/home/user/satvik-instagram/source/storyboard/storyboard.html','w').write(html)
