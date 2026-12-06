@@ -36,3 +36,4 @@ body{{position:relative;background:linear-gradient(180deg,#D9B55F 0%,{GOLD} 18%,
 for day in (1, 2):
     open(f'reel_day{day}.html','w').write(html(1080,1920,300,312,78,(40,312,1040,1590),(1612,1730),'ASLI YA NAKLI?',f'DAY {day} OF 30',46,26,100,162))
     open(f'post_day{day}.html','w').write(html(1080,1350,210,214,64,(40,214,1040,1218),(1232,1350),'ASLI YA NAKLI?',f'DAY {day} OF 30',38,22,34,82))
+open('reel_ghee.html','w').write(html(1080,1920,300,312,78,(40,312,1040,1590),(1612,1730),'MILK TO GHEE','SATVIK MILK FARM · VAPI',46,26,100,162))

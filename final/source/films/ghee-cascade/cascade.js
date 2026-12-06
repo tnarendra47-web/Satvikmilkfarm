@@ -4,7 +4,7 @@ window.DUR = 8;
 const GOLD = '#C9A24B', PL2 = '#393045';
 const COPPER = ['#c0703f', '#8e4a28', '#e3a47a'], CLAY = ['#a9603a', '#6f3a22', '#cf8d62'], BRASS = ['#c99a3c', '#8a6420', '#ecd08a'];
 const MILK = '#f8f3e8', CURD = '#f3ecdc', BUTTER = '#f2df9a', GHEE = '#e3a326';
-const X = 590;
+const X = 590, SK = .75;
 let PAPER_IMG, LOGO, BG, SP = {};
 const load = src => new Promise((ok, err) => { const i = new Image(); i.onload = () => ok(i); i.onerror = err; i.src = src; });
 
@@ -47,7 +47,7 @@ function build() {
   withSeed(5, () => {
     // backdrop: warm room light, a window, a table
     BG = document.createElement('canvas'); BG.width = W; BG.height = H; const g = BG.getContext('2d');
-    g.drawImage(PAPER_IMG, 0, 0);
+    g.drawImage(PAPER_IMG, 0, 0); g.setTransform(1, 0, 0, 1, 0, 0); return;
     washPoly(g, [[0, 0], [W, 0], [W, H], [0, H]], '#d9b68b', .22, 3, 0);
     washPoly(g, [[620, 120], [1010, 140], [1000, 760], [640, 740]], '#f6e7c4', .5, 3, 8);
     for (const x of [760, 880]) drawS(g, mk(qcurve(x, 140, x + 6, 750, 4, 12), 10, '#a7825a', { a: .4, nb: 3 }));
@@ -97,7 +97,7 @@ function build() {
       drawS(g, mk([[X - w / 2 + 14, ly0 + 8], [X + w / 2 - 14, ly0 + 8]], 3, GOLD, { prof: 'even', nb: 0, a: .9 }));
       drawS(g, mk([[X - w / 2 + 14, ly1 - 8], [X + w / 2 - 14, ly1 - 8]], 3, GOLD, { prof: 'even', nb: 0, a: .9 }));
       g.save(); g.globalCompositeOperation = 'multiply'; const lw = 130, lh = lw * 856 / 959; g.drawImage(LOGO, X - lw / 2, ly0 + 14, lw, lh); g.restore();
-      g.font = '600 30px "Cormorant Garamond"'; g.textAlign = 'center'; g.fillStyle = PL2; g.fillText('DESI GHEE', X, ly1 - 22);
+      g.font = '700 22px Poppins'; g.textAlign = 'center'; g.fillStyle = PL2; g.fillText('DESI GHEE', X, ly1 - 22);
       return { top, bot };
     }, X - 210, 1180, 420, 460);
   });
@@ -119,7 +119,7 @@ function stream(x0, y0, x1, y1, w, col, t, bend = 0) {
   for (const k of [0, .5]) { const u = ((t / .8) + k) % 1; ctx.beginPath(); ctx.ellipse(x1, y1 + 2, 6 + u * 34, (6 + u * 34) * .26, 0, 0, 7); ctx.strokeStyle = rgba('#ffffff', .5 * (1 - u)); ctx.lineWidth = 2; ctx.stroke(); }
 }
 function label(txt, y, t, i) {
-  ctx.save(); ctx.font = '500 54px "Cormorant Garamond"'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.save(); ctx.font = '600 46px Poppins'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
   ctx.shadowColor = rgba(PAPER, .95); ctx.shadowBlur = 14; ctx.fillStyle = rgba(INK, .9);
   const lines = txt.split('\n'); lines.forEach((l, k) => ctx.fillText(l, 70, y + (k - (lines.length - 1) / 2) * 50));
   ctx.restore();
@@ -147,7 +147,8 @@ const blit = s => ctx.drawImage(s.c, s.x0, s.y0);
 const TX = [];
 function scene(t) {
   t = ((t % DUR) + DUR) % DUR;
-  ctx.drawImage(BG, 0, 0);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(BG, 0, 0);
+  ctx.setTransform(SK, 0, 0, SK, 540 * (1 - SK), 445 - 130 * SK);
   // top → bottom; each stream is drawn before the vessel it falls into, so it disappears into the mouth
   blit(SP.lota);
   stream(650, 232, X, 352, 13, MILK, t, 18);
@@ -175,8 +176,8 @@ function scene(t) {
 window.render = scene;
 window.TEXTS = t => { scene(t); return TX.slice(); };
 (async () => {
-  for (const f of ['500 54px "Cormorant Garamond"', '600 30px "Cormorant Garamond"']) await document.fonts.load(f);
+  for (const w of [500, 600, 700]) await document.fonts.load(`${w} 40px Poppins`);
   await document.fonts.ready;
-  PAPER_IMG = await load('paper.jpg'); LOGO = await load('logo.png');
+  PAPER_IMG = await load('bg_reel.png'); LOGO = await load('logo.png');
   build(); window.READY = true;
 })();
