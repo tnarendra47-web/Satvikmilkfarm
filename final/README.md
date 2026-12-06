@@ -113,3 +113,5 @@ The look is the Watercolor Brush style: ivory paper, plum and gold, your logo on
 - A coming-soon Sambrani Cups reel in the watercolour style.
 - A product promo built from satvikmilkfarm.com (video-shotcraft skill).
 - Days 3–30 as watercolour reels, made one day at a time after each approval.
+
+- **Dec 6, UGC Fresh Milk (AI):** `final/drafts_to_approve/ugc_fresh_milk_ai/` (18 s, Canva H3 Max video VAHc9ctsD3M from the owner's blazer photo, with the real logo overlaid and a milk end card). Awaiting approval; the "na paani, na milawat" line needs the owner to confirm.
