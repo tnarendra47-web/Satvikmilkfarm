@@ -1,21 +1,17 @@
-# Caption: Inviting Collaborators (draft, needs approval)
+# Caption: Inviting Collaborators (draft v2, needs approval)
 
 📣 Calling creators of Vapi and Valsad!
 
-Love food, family or local stories? Come make a reel with us at Satvik Milk Farm, Kumbhariya (Pardi).
+Love food, family or local stories? Let's make a reel together at Satvik Milk Farm, Kumbhariya (Pardi).
 🏡 Visit our farm
 🐄 Meet our Gir and HF cows up close
-🥛 Taste fresh milk, curd and paneer
+🤝 Plan the date and the idea with us
 ⭐ Get featured on our page
 
-👉 Comment COLLAB and DM us, or WhatsApp 82007 18103 with "Satvik Collab".
+💬 Comment COLLAB below
+📲 or WhatsApp us on 82007 18103 with "Satvik Collab"
+We'll plan your farm visit together.
 
 Tag a creator friend who should see this 👇
 
 #SatvikMilkFarm #CreatorsOfVapi #VapiCreators #ValsadCreators #Vapi #Valsad #Collab #FarmVisit
-
----
-**Before posting, please confirm:**
-1. Are you happy to host farm visits for creators, and on which days or times?
-2. Is a free tasting (milk, curd, paneer) okay? If not, I'll remove "Taste it fresh".
-3. Will someone reply to COLLAB comments and DMs within a day? (I can draft the replies.)
