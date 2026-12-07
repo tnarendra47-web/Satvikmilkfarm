@@ -6,6 +6,7 @@
 #   ig.sh recent [n]
 #   ig.sh image  <public_jpg_url> <caption_file>
 #   ig.sh reel   <public_mp4_url> <caption_file> [cover_jpg_url]
+#   ig.sh carousel <caption_file> <jpg_url> <jpg_url> ...   (2-10 images)
 #   ig.sh story  <public_jpg_url>
 #   ig.sh comments <media_id>
 #   ig.sh fb_photo <jpg_url> <caption_file>   | fb_video <mp4_url> <caption_file>
@@ -24,6 +25,10 @@ case "${1:-}" in
   image) cid=$(curl -s -X POST "$G/$IG/media" --data-urlencode "image_url=$2" --data-urlencode "caption@$3" | python3 -c 'import sys,json;d=json.load(sys.stdin);print(d.get("id") or d)'); echo "container $cid"; publish "$cid";;
   reel) args=(--data-urlencode "media_type=REELS" --data-urlencode "video_url=$2" --data-urlencode "caption@$3" --data-urlencode "share_to_feed=true"); [ -n "${4:-}" ] && args+=(--data-urlencode "cover_url=$4")
         cid=$(curl -s -X POST "$G/$IG/media" "${args[@]}" | python3 -c 'import sys,json;d=json.load(sys.stdin);print(d.get("id") or d)'); echo "container $cid"; publish "$cid";;
+  carousel) cap=$2; shift 2; kids=()
+        for u in "$@"; do k=$(curl -s -X POST "$G/$IG/media" --data-urlencode "image_url=$u" --data-urlencode "is_carousel_item=true" | python3 -c 'import sys,json;d=json.load(sys.stdin);print(d.get("id") or d)'); echo "item $k"; kids+=("$k"); done
+        for k in "${kids[@]}"; do for i in $(seq 1 30); do s=$(curl -s "$G/$k?fields=status_code" | python3 -c 'import sys,json;print(json.load(sys.stdin).get("status_code",""))'); [ "$s" = FINISHED ] && break; sleep 3; done; done
+        cid=$(curl -s -X POST "$G/$IG/media" --data-urlencode "media_type=CAROUSEL" --data-urlencode "children=$(IFS=,; echo "${kids[*]}")" --data-urlencode "caption@$cap" | python3 -c 'import sys,json;d=json.load(sys.stdin);print(d.get("id") or d)'); echo "container $cid"; publish "$cid";;
   story) cid=$(curl -s -X POST "$G/$IG/media" --data-urlencode "media_type=STORIES" --data-urlencode "image_url=$2" | python3 -c 'import sys,json;d=json.load(sys.stdin);print(d.get("id") or d)'); echo "container $cid"; publish "$cid";;
   comments) curl -s "$G/$2/comments?fields=id,text,username,timestamp"; echo;;
   # Facebook page (the proxy key is the Satvik Milk Farm page token)
