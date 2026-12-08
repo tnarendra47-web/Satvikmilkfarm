@@ -77,11 +77,16 @@ def main():
     done = {x["ig_id"] for x in q}
     fbcap = {x["ig_id"]: x["caption"] for x in json.load(open(FBQ)) if x.get("caption") and not x["caption"].startswith("(")}
     media = req(f"{FB}/{IG}/media?fields=id,media_type,media_url,timestamp,caption&limit=100")["data"]
+    done = {x["ig_id"] for x in q if not x.get("failed") or x["failed"] >= 3}
     new = [m for m in reversed(media) if m["id"] not in done]
-    limit = int(sys.argv[2]) if len(sys.argv) > 2 else 100
+    # Threads blocks new accounts that post many times in a row ("action is blocked", 8 Dec):
+    # copy at most 2 per run (3 runs a day), oldest first, and stop the run at the first block.
+    limit = int(sys.argv[2]) if len(sys.argv) > 2 else 2
+    fails = {x["ig_id"]: x for x in q if x.get("failed")}
     n = 0
     for m in new:
         if n >= limit: break
+        if fails.get(m["id"], {}).get("failed", 0) >= 3: continue  # gave up: reported to the owner
         cap = fbcap.get(m["id"], m.get("caption") or "")
         item = {"ig_id": m["id"], "ig_date": m["timestamp"][:10]}
         why = SKIP_IDS.get(m["id"]) or ("third-party music: ask the owner" if any(w in (m.get("caption") or "").lower() + cap.lower() for w in SKIP_WORDS) else None)
@@ -89,17 +94,25 @@ def main():
             item["skipped"] = why; q.append(item); json.dump(q, open(Q, "w"), ensure_ascii=False, indent=1)
             print("skipped", m["id"], why); continue
         text = clean(cap)
-        for attempt in range(3):
-            try:
-                tid, link = publish(m, text); break
-            except RuntimeError as e:
-                err = str(e); time.sleep(10)
-        else:
-            print("FAILED", m["id"], err); continue
+        try:
+            tid, link = publish(m, text)
+        except RuntimeError as e:
+            err = str(e)
+            f = fails.get(m["id"])
+            if not f:
+                f = dict(item, failed=0); q.append(f); fails[m["id"]] = f
+            blocked = "2207051" in err or "action is blocked" in err
+            if not blocked: f["failed"] += 1
+            f["last_error"] = err[:300]; json.dump(q, open(Q, "w"), ensure_ascii=False, indent=1)
+            print("FAILED", m["id"], err[:200])
+            if blocked:
+                print("BLOCKED by Threads: stopping this run, will try again next run"); return
+            continue
+        if m["id"] in fails: q.remove(fails[m["id"]])
         item.update(threads_id=tid, permalink=link, text=text)
         q.append(item); json.dump(q, open(Q, "w"), ensure_ascii=False, indent=1)
         print("posted", m["id"], link); n += 1
-        time.sleep(3)
+        time.sleep(60)
     if not new: print("no new posts")
 
 if __name__ == "__main__":
