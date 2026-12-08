@@ -1,10 +1,12 @@
 # Satvik Milk Farm
 
-> Satvik Milk Farm is a dairy farm at Kumbhariya, Borlai, Valsad (Gujarat, India) serving the Vapi and Valsad area. It sells Gir cow milk, buffalo milk, full-fat and skimmed milk, cow and buffalo ghee, curd, chaas, lassi, paneer and farm products such as vermicompost. Current prices are listed on the shop page. Orders are placed through the website cart, which opens WhatsApp, or directly on WhatsApp at +91 82007 18103.
+> Satvik Milk Farm is a dairy farm at Kumbhariya, Borlai, near Laxmi Narayan Mandir, Valsad (Gujarat, India) serving the Vapi and Valsad area. It sells Gir cow milk, buffalo milk, full-fat and skimmed milk, cow and buffalo ghee, curd, chaas, lassi, paneer and farm products such as vermicompost. Current prices are listed on the shop page. Orders are placed through the website cart, which opens WhatsApp, or directly on WhatsApp at +91 82007 18103.
 
 - Email: info@satvikmilkfarm.com
 - Phone / WhatsApp: +91 82007 18103 (https://wa.me/918200718103)
-- Location: Kumbhariya, Borlai, Valsad, Gujarat
+- Location: Kumbhariya, Borlai, near Laxmi Narayan Mandir, Valsad, Gujarat
+- Instagram: https://www.instagram.com/satvik_milk_farm
+- Facebook: https://www.facebook.com/profile.php?id=61595652922819
 
 ## Main pages
 
@@ -15,11 +17,36 @@
 - [Contact](https://satvikmilkfarm.com/contact.html): phone, email and location
 - [Blog](https://satvikmilkfarm.com/blog/): guides on milk, prices and ordering in Vapi and Valsad
 
+## Price list (shop prices, 8 December 2026)
+
+- Cow Milk (Full Fat): ₹79
+- Cow Milk (Low Fat): ₹69
+- Buffalo Milk: ₹89
+- Gir Cow Milk: ₹110
+- Soy Milk (500 ml): ₹50
+- Cow Ghee (500 g): ₹1,200
+- Buffalo Ghee (500 g): ₹800
+- Chaas (1 L): ₹25 (earlier ₹30)
+- Masala Chaas (1 L): ₹30
+- Full Fat Curd (1 kg): ₹75 (earlier ₹85)
+- Non Fat Curd (1 kg): ₹65
+- Lassi (250 ml): ₹25 (earlier ₹40)
+- Malai Lassi (250 ml): ₹30 (earlier ₹40)
+- Low Fat Paneer (250 g): ₹210
+- Malai Paneer (250 g): ₹210
+- Tofu (250 g): ₹80 (earlier ₹96)
+- Vermicompost (50 kg): ₹400 (earlier ₹450)
+- Cow Dung: ₹150 (earlier ₹200)
+- Dung Powder: ₹200
+- Cow Urine: ₹25
+
+Prices can change; the shop page is the source of truth.
+
 ## Blog articles
 
 - [Daily Milk Delivery in Vapi & Valsad: How It Works](https://satvikmilkfarm.com/blog/daily-milk-delivery-vapi-valsad.html)
 - [Gir Cow Milk in Vapi & Valsad: Price, Ordering and What to Know](https://satvikmilkfarm.com/blog/gir-cow-milk-vapi-valsad-price-delivery.html)
-- [Buffalo Milk Price in Vapi & Valsad: ₹80 per Litre, and How to Order](https://satvikmilkfarm.com/blog/buffalo-milk-price-vapi-valsad.html)
+- [Buffalo Milk Price in Vapi & Valsad: ₹89 per Litre, and How to Order](https://satvikmilkfarm.com/blog/buffalo-milk-price-vapi-valsad.html)
 - [Cow Milk vs Buffalo Milk: Which Is Better for Your Family?](https://satvikmilkfarm.com/blog/cow-milk-vs-buffalo-milk.html)
 - [Full-Fat vs Skimmed Milk: Which Should You Order?](https://satvikmilkfarm.com/blog/full-fat-vs-skimmed-milk.html)
 - [Paneer Price in Vapi: Malai Paneer vs Low Fat Paneer](https://satvikmilkfarm.com/blog/paneer-price-vapi-malai-low-fat.html)
