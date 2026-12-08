@@ -132,6 +132,7 @@ dash.calc('advice', {inputs: ['by_topic', 'by_format', 'by_slot', 'posts'], titl
     const avg = withReach.reduce((s, p) => s + +p.reach, 0) / Math.max(1, withReach.length);
     const t = topics.filter((r) => r.posts >= 2);
     if (t.length) out.push(`Make more ${t[0].key.toLowerCase()} posts: they reach about ${t[0].avg_reach} accounts each, ${(t[0].avg_reach / avg).toFixed(1)}× the typical post (${Math.round(avg)}).`);
+    formats = formats.filter((r) => r.posts >= 2);
     if (formats.length > 1) out.push(`${formats[0].key}s reach the most (${formats[0].avg_reach} per post); ${formats[formats.length - 1].key.toLowerCase()}s the least (${formats[formats.length - 1].avg_reach}). Mix in at least one ${formats[0].key.toLowerCase()} every two days.`);
     const e = [...t].sort((a, b) => b.eng_rate_pct - a.eng_rate_pct)[0];
     if (e) out.push(`${e.key} posts get the most likes, saves and shares for each person who sees them (${e.eng_rate_pct}%). Use them to build a closer bond with followers.`);
@@ -152,7 +153,7 @@ dash.draw('newf', (el) => { const c = dash.data('new_followers_28d'); el.textCon
 const lede = (el, get) => { const v = get(); if (v == null) { el.textContent = '—'; return; } el.textContent = v; el.classList.remove('dash-skeleton'); };
 dash.draw('best-topic', (el) => lede(el, () => { const c = dash.data('by_topic'); if (c.status !== 'ok') return null; const r = c.data.find((x) => x.posts >= 2) || c.data[0]; return r ? r.key : null; }));
 dash.draw('best-topic-reach', (el) => lede(el, () => { const c = dash.data('by_topic'); if (c.status !== 'ok') return null; const r = c.data.find((x) => x.posts >= 2) || c.data[0]; return r ? fmt(r.avg_reach) : null; }));
-dash.draw('best-format', (el) => lede(el, () => { const c = dash.data('by_format'); return c.status === 'ok' && c.data[0] ? c.data[0].key.toLowerCase() : null; }));
+dash.draw('best-format', (el) => lede(el, () => { const c = dash.data('by_format'); if (c.status !== 'ok') return null; const r = c.data.find((x) => x.posts >= 2) || c.data[0]; return r ? r.key.toLowerCase() : null; }));
 dash.draw('asof', (el) => lede(el, () => { const d = dash.data('daily'); if (d.status !== 'ok' || !d.data.length) return null; return d3.utcFormat('%-d %b %Y')(new Date(d.data[d.data.length - 1].date + 'T00:00:00Z')); }));
 
 dash.draw('bars', (el) => {
