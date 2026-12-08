@@ -12,6 +12,7 @@ Read this first in every session. The full status, pending items and file index 
 - **Posting scripts:** `tools/ig.sh` (image, reel, Facebook photo, Facebook video) and `tools/fb_backlog.py mirror`. They're in the `tools/` folder of this branch. In a fresh container, restore them into `/home/user/satvik-instagram/tools/` along with `fb_queue.json`.
 - **Hosting:** media is served from this `instagram-assets` branch through raw.githubusercontent.com. Always byte-compare the public copy with the original before posting.
 - **Threads (owner, 8 Dec):** every approved IG post is also copied to Threads @satvik_milk_farm (id 27322674640763079) by `tools/threads_mirror.py mirror` (run inside the Facebook mirror trigger). Token: 60-day Threads user token in the Network secret for graph.threads.net (expires ~6 Feb 2027; reminder set for 30 Jan). Captions ≤500 chars, #SatvikMilkFarm the only tag. Log: `threads_queue.json`.
+- **Social Dashboard (owner, 8 Dec):** https://claude.ai/artifact/6m3mSeUP3HXMqoFT5M6fhg (Data artifact). `tools/insights.py` pulls IG/FB/Threads stats into dashboard/data/*.json; the 17:17 approval task uploads them as assets and updates datasets/*. Page source: `dashboard/index_source.html` (stored in the artifact as files/index.html). Topic overrides: `dashboard/topic_overrides.json`.
 - **Facebook queue:** when posting to Facebook by hand, add an entry to `fb_queue.json` so the mirror doesn't post it twice.
 
 ## Scheduled tasks
