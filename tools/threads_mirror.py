@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""Mirror owner-approved Instagram posts from @satvik_milk_farm to Threads.
+  threads_mirror.py backfill  -> copy every live IG post (oldest first) not yet on Threads
+  threads_mirror.py mirror    -> same, used on schedule; prints "no new posts" if nothing
+  threads_mirror.py status
+Captions: the cleaned Facebook caption is used when one exists (fb_queue.json), hashtags are
+removed and #SatvikMilkFarm is the only tag, trimmed to 500 characters.
+Skipped: third-party-music reels (never without asking), posts the owner kept off Facebook.
+Tokens come from the proxy (graph.facebook.com and graph.threads.net); never print them."""
+import json, re, sys, time, urllib.parse, urllib.request
+IG = "17841473536422005"
+FB = "https://graph.facebook.com/v21.0"
+TH = "https://graph.threads.net/v1.0"
+Q = "/home/user/satvik-instagram/threads_queue.json"
+FBQ = "/home/user/satvik-instagram/fb_queue.json"
+SKIP_WORDS = ("panchayat",)
+SKIP_IDS = {"17935467648061352": "dhoop cups post, owner kept it off Facebook (product status unknown)"}
+TAG = "#SatvikMilkFarm"
+
+def req(url, data=None):
+    body = urllib.parse.urlencode(data).encode() if data is not None else None
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, data=body), timeout=120) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(e.read().decode()[:400])
+
+def clean(cap):
+    cap = (cap or "").replace("%23", "#")
+    H = r"#\s?(?=\w*[^\W\d_])([^\s#]+)"
+    words = re.findall(H, cap)
+    text = re.sub(H, "", cap)
+    text = "\n".join(l.rstrip() for l in text.splitlines())
+    text = re.sub(r"\n{3,}", "\n\n", text).strip()
+    if len(text) < 25 and words:  # caption was only hashtags: keep them as plain words
+        w = [x for x in words if x.lower() not in ("satvik", "satvikmilkfarm")]
+        text = " · ".join(dict.fromkeys([text] * bool(text) + [re.sub(r"(?<=[a-z])(?=[A-Z])", " ", x) for x in w]))
+    room = 500 - len(TAG) - 2
+    if len(text) > room:
+        cut = text[:room]
+        p = max(cut.rfind(". "), cut.rfind("\n"), cut.rfind("। "))
+        text = (cut[:p + 1] if p > room * 0.5 else cut[:room - 1] + "…").rstrip()
+    return (text + "\n\n" + TAG).strip()
+
+def wait(cid):
+    for _ in range(40):
+        s = req(f"{TH}/{cid}?fields=status,error_message")
+        if s.get("status") == "FINISHED": return
+        if s.get("status") in ("ERROR", "EXPIRED"): raise RuntimeError(str(s))
+        time.sleep(6)
+    raise RuntimeError("timeout waiting for " + cid)
+
+def container(kind, url, extra):
+    d = {"media_type": kind, ("video_url" if kind == "VIDEO" else "image_url"): url, **extra}
+    return req(f"{TH}/me/threads", d)["id"]
+
+def publish(m, text):
+    if m["media_type"] == "CAROUSEL_ALBUM":
+        kids = req(f"{FB}/{m['id']}/children?fields=media_type,media_url")["data"]
+        ids = [container("VIDEO" if k["media_type"] == "VIDEO" else "IMAGE", k["media_url"], {"is_carousel_item": "true"}) for k in kids]
+        for i in ids: wait(i)
+        cid = req(f"{TH}/me/threads", {"media_type": "CAROUSEL", "children": ",".join(ids), "text": text})["id"]
+    else:
+        cid = container("VIDEO" if m["media_type"] == "VIDEO" else "IMAGE", m["media_url"], {"text": text})
+    wait(cid)
+    tid = req(f"{TH}/me/threads_publish", {"creation_id": cid})["id"]
+    link = req(f"{TH}/{tid}?fields=permalink").get("permalink", "")
+    return tid, link
+
+def main():
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "status"
+    try: q = json.load(open(Q))
+    except FileNotFoundError: q = []
+    if cmd == "status":
+        for x in q: print(x["ig_date"], x["ig_id"], x.get("threads_id") or x.get("skipped"), x.get("permalink", ""))
+        return
+    done = {x["ig_id"] for x in q}
+    fbcap = {x["ig_id"]: x["caption"] for x in json.load(open(FBQ)) if x.get("caption") and not x["caption"].startswith("(")}
+    media = req(f"{FB}/{IG}/media?fields=id,media_type,media_url,timestamp,caption&limit=100")["data"]
+    new = [m for m in reversed(media) if m["id"] not in done]
+    limit = int(sys.argv[2]) if len(sys.argv) > 2 else 100
+    n = 0
+    for m in new:
+        if n >= limit: break
+        cap = fbcap.get(m["id"], m.get("caption") or "")
+        item = {"ig_id": m["id"], "ig_date": m["timestamp"][:10]}
+        why = SKIP_IDS.get(m["id"]) or ("third-party music: ask the owner" if any(w in (m.get("caption") or "").lower() + cap.lower() for w in SKIP_WORDS) else None)
+        if why:
+            item["skipped"] = why; q.append(item); json.dump(q, open(Q, "w"), ensure_ascii=False, indent=1)
+            print("skipped", m["id"], why); continue
+        text = clean(cap)
+        for attempt in range(3):
+            try:
+                tid, link = publish(m, text); break
+            except RuntimeError as e:
+                err = str(e); time.sleep(10)
+        else:
+            print("FAILED", m["id"], err); continue
+        item.update(threads_id=tid, permalink=link, text=text)
+        q.append(item); json.dump(q, open(Q, "w"), ensure_ascii=False, indent=1)
+        print("posted", m["id"], link); n += 1
+        time.sleep(3)
+    if not new: print("no new posts")
+
+if __name__ == "__main__":
+    main()

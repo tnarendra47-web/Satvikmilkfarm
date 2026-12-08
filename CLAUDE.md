@@ -11,6 +11,7 @@ Read this first in every session. The full status, pending items and file index 
 - **Meta Graph API v21.0, called directly.** The token is a never-expiring System User token saved in the environment's Network secrets for graph.facebook.com. The proxy injects it, so never ask for it in chat. If it stops working, the owner edits it in the environment's settings.
 - **Posting scripts:** `tools/ig.sh` (image, reel, Facebook photo, Facebook video) and `tools/fb_backlog.py mirror`. They're in the `tools/` folder of this branch. In a fresh container, restore them into `/home/user/satvik-instagram/tools/` along with `fb_queue.json`.
 - **Hosting:** media is served from this `instagram-assets` branch through raw.githubusercontent.com. Always byte-compare the public copy with the original before posting.
+- **Threads (owner, 8 Dec):** every approved IG post is also copied to Threads @satvik_milk_farm (id 27322674640763079) by `tools/threads_mirror.py mirror` (run inside the Facebook mirror trigger). Token: 60-day Threads user token in the Network secret for graph.threads.net (expires ~6 Feb 2027; reminder set for 30 Jan). Captions ≤500 chars, #SatvikMilkFarm the only tag. Log: `threads_queue.json`.
 - **Facebook queue:** when posting to Facebook by hand, add an entry to `fb_queue.json` so the mirror doesn't post it twice.
 
 ## Scheduled tasks
