@@ -98,7 +98,7 @@
   </div>
 
   <details><summary>How these numbers are worked out</summary>
-    <p>Reach is the number of different accounts that saw a post. Topic is read from the caption's first words (home check, myth, quiz, news, founders and team, product, farm life, announcement). Posts from July 2025 have no reach data, because the account wasn't a business account then, so they are left out of the averages. The data is pulled from Instagram, Facebook and Threads once a day before the 5:17 PM approval message.</p>
+    <p>Reach is the number of different accounts that saw a post. Topic is read from the caption's first words (home check, myth, quiz, news, founders and team, product, farm life, announcement). Posts from July 2025 have no reach data, because the account wasn't a business account then, so they are left out of the averages. Posts under 3 days old are left out too, while their reach is still growing; they still show in the top 10. The data is pulled from Instagram, Facebook and Threads once a day before the 5:17 PM approval message.</p>
   </details>
 </div>
 
@@ -108,27 +108,27 @@ window.SV = {SLOT};
 dash.calc('by_topic', {inputs: ['posts'], title: 'Average reach by topic', description: 'Posts with reach data, grouped by topic: count, average reach and engagement rate.',
   fn: (posts) => {
     const g = {};
-    for (const p of posts) { if (!(+p.reach > 0)) continue; const k = p.topic; (g[k] ||= {key: k, posts: 0, reach: 0, inter: 0}); g[k].posts++; g[k].reach += +p.reach; g[k].inter += +p.interactions; }
+    for (const p of posts) { if (!(+p.reach > 0) || Date.now() - new Date(p.date) < 3 * 864e5) continue; const k = p.topic; (g[k] ||= {key: k, posts: 0, reach: 0, inter: 0}); g[k].posts++; g[k].reach += +p.reach; g[k].inter += +p.interactions; }
     return Object.values(g).map((r) => ({key: r.key, posts: r.posts, avg_reach: Math.round(r.reach / r.posts), eng_rate_pct: Math.round(1000 * r.inter / r.reach) / 10})).sort((a, b) => b.avg_reach - a.avg_reach);
   }});
 dash.calc('by_format', {inputs: ['posts'], title: 'Average reach by format', description: 'Posts with reach data, grouped by format (reel, carousel, image).',
   fn: (posts) => {
     const g = {};
-    for (const p of posts) { if (!(+p.reach > 0)) continue; const k = p.format; (g[k] ||= {key: k, posts: 0, reach: 0, inter: 0}); g[k].posts++; g[k].reach += +p.reach; g[k].inter += +p.interactions; }
+    for (const p of posts) { if (!(+p.reach > 0) || Date.now() - new Date(p.date) < 3 * 864e5) continue; const k = p.format; (g[k] ||= {key: k, posts: 0, reach: 0, inter: 0}); g[k].posts++; g[k].reach += +p.reach; g[k].inter += +p.interactions; }
     return Object.values(g).map((r) => ({key: r.key, posts: r.posts, avg_reach: Math.round(r.reach / r.posts), eng_rate_pct: Math.round(1000 * r.inter / r.reach) / 10})).sort((a, b) => b.avg_reach - a.avg_reach);
   }});
 dash.calc('by_slot', {inputs: ['posts'], title: 'Average reach by posting time', description: 'Posts with reach data, grouped by the India-time hour they went out.',
   fn: (posts) => {
     const slot = (h) => h >= 5 && h < 11 ? 'Morning, 5–11 AM' : h >= 11 && h < 16 ? 'Midday, 11 AM–4 PM' : h >= 16 && h < 22 ? 'Evening, 4–10 PM' : 'Night, 10 PM–5 AM';
     const g = {};
-    for (const p of posts) { if (!(+p.reach > 0)) continue; const k = slot(+p.hour_ist); (g[k] ||= {key: k, posts: 0, reach: 0, inter: 0}); g[k].posts++; g[k].reach += +p.reach; g[k].inter += +p.interactions; }
+    for (const p of posts) { if (!(+p.reach > 0) || Date.now() - new Date(p.date) < 3 * 864e5) continue; const k = slot(+p.hour_ist); (g[k] ||= {key: k, posts: 0, reach: 0, inter: 0}); g[k].posts++; g[k].reach += +p.reach; g[k].inter += +p.interactions; }
     return Object.values(g).map((r) => ({key: r.key, posts: r.posts, avg_reach: Math.round(r.reach / r.posts), eng_rate_pct: Math.round(1000 * r.inter / r.reach) / 10})).sort((a, b) => b.avg_reach - a.avg_reach);
   }});
 dash.calc('new_followers_28d', {inputs: ['daily'], title: 'New followers, last 28 days', description: 'Sum of daily new followers over the last 28 days.',
   fn: (daily) => daily.slice(-28).reduce((s, d) => s + (+d.new_followers || 0), 0)});
 dash.calc('advice', {inputs: ['by_topic', 'by_format', 'by_slot', 'posts'], title: 'What to post next', description: 'Plain-language suggestions from the topic, format and time comparisons.',
   fn: (topics, formats, slots, posts) => {
-    const out = []; const withReach = posts.filter((p) => +p.reach > 0);
+    const out = []; const withReach = posts.filter((p) => +p.reach > 0 && Date.now() - new Date(p.date) >= 3 * 864e5);
     const avg = withReach.reduce((s, p) => s + +p.reach, 0) / Math.max(1, withReach.length);
     const t = topics.filter((r) => r.posts >= 2);
     if (t.length) out.push(`Make more ${t[0].key.toLowerCase()} posts: they reach about ${t[0].avg_reach} accounts each, ${(t[0].avg_reach / avg).toFixed(1)}× the typical post (${Math.round(avg)}).`);
