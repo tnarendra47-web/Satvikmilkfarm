@@ -120,5 +120,23 @@
   "ig_id": "18110857514109549",
   "ig_date": "2026-12-05",
   "skipped": "third-party music: ask the owner"
+ },
+ {
+  "ig_id": "18077501314753122",
+  "ig_date": "2025-08-01",
+  "failed": 1,
+  "last_error": "{'id': '18207302185381194', 'status': 'ERROR', 'error_message': 'UNKNOWN'}"
+ },
+ {
+  "ig_id": "18114852997635628",
+  "ig_date": "2026-03-18",
+  "failed": 1,
+  "last_error": "{'id': '18207302227381194', 'status': 'ERROR', 'error_message': 'UNKNOWN'}"
+ },
+ {
+  "ig_id": "18269504488307809",
+  "ig_date": "2026-12-02",
+  "failed": 0,
+  "last_error": "{\"error\":{\"message\":\"An unknown error occurred\",\"code\":1,\"type\":\"OAuthException\",\"error_subcode\":2207051,\"is_transient\":false,\"error_user_msg\":\"We restrict certain activity to protect our community. Tell us if you think we made a mistake.\",\"error_user_title\":\"action is blocked\",\"fbtrace_id\":\"AHBQy3f"
  }
 ]

@@ -74,6 +74,10 @@ def main():
     if cmd == "status":
         for x in q: print(x["ig_date"], x["ig_id"], x.get("threads_id") or x.get("skipped"), x.get("permalink", ""))
         return
+    # Owner, 8 Dec: Threads blocked posting; wait 48 hours before trying again.
+    PAUSE_UNTIL = "2026-12-10T14:00:00Z"
+    if time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()) < PAUSE_UNTIL:
+        print("Threads paused until", PAUSE_UNTIL, "(owner asked to wait 48 hours): nothing posted"); return
     done = {x["ig_id"] for x in q}
     fbcap = {x["ig_id"]: x["caption"] for x in json.load(open(FBQ)) if x.get("caption") and not x["caption"].startswith("(")}
     media = req(f"{FB}/{IG}/media?fields=id,media_type,media_url,timestamp,caption&limit=100")["data"]
