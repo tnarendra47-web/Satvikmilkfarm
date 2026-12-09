@@ -33,8 +33,14 @@ for k, t in T.items():
     (OUT / f"ml_d04_1300_myth_boiling_{k}.html").write_text(finish(html, t["tag"], [
         ("MYTH OR FACT?", t["mlbl"]), ("Image: AI illustration.", t["img"])]).replace("</head>", "<style>.stamp{letter-spacing:0 !important}</style></head>", 1))
     lb, h, g, txt = t["q"]
-    (OUT / f"ml_d04_1900_question_{k}.html").write_text(finish(A.statement(lb, h, g, "eye", txt, 260), t["tag"], []))
-for name in ["d04_0800_check4_urea", "d04_1300_myth_boiling", "d04_1900_question"]:
+    for v in ["doubt", "doubt_b"]:
+        sfx = "" if v == "doubt" else "_b"
+        (OUT / f"ml_d04_1900_question{sfx}_{k}.html").write_text(finish(A.statement(lb, h, g, None, txt, img=v), t["tag"], [("Image: AI illustration.", t["img"])]))
+for v in ["doubt", "doubt_b"]:
+    sfx = "" if v == "doubt" else "_b"
+    (OUT / f"ml_d04_1900_question{sfx}_en.html").write_text(finish(A.statement("TELL US", "Ever doubted", "your milk?", None,
+        "Was it the taste, the smell or a price that seemed too good? <b>Tell us in the comments.</b> We read every reply.", img=v), "1/3 · English", []).replace("</head>", "<style>.photo{height:320px !important;margin-top:16px !important}.ex{font-size:27px !important;margin-bottom:4px !important}</style></head>", 1))
+for name in ["d04_0800_check4_urea", "d04_1300_myth_boiling"]:
     html = (OUT / f"aw_{name}.html").read_text()
     (OUT / f"ml_{name}_en.html").write_text(finish(html, "1/3 · English", []))
 print("ok")
