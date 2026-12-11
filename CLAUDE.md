@@ -30,8 +30,10 @@ Read this first in every session. The full status, pending items and file index 
 - Reels with third-party music are never copied to Facebook without asking. Licensed songs can't be added through the API; the owner adds them in the Instagram app with "Use audio".
 - No Composio. Secrets go only in the environment's Network secrets. No personal details from Charmi's CV.
 - Check every image and layout for errors before sending. Hashtags use a plain #.
-- **Canva for all posts (owner, 11 Dec):** design every Instagram post in Canva from now on (carousels, cards, quizzes, reels). The local HTML card pipeline is the fallback only if Canva fails. Export from Canva, then host and post as before.
+- **Who designs what (owner, 11 Dec, replaces the 'Canva for all posts' rule):** the regular 30-day-challenge posts (home checks, myths, lists, statements, quizzes) are built by Claude in the Satvik house format (local HTML card pipeline). Every other post (product launches, offers, announcements, one-offs) is designed in Canva.
 - **Languages (owner, 7 Dec):** every 30-day-challenge awareness post (home checks, myths, lists, statements) is a 3-slide carousel: English, Hindi, Gujarati (`ig.sh carousel`). Quizzes and quiz answers stay English only, as a single image.
+
+- **Amazon (owner, 11 Dec):** Satvik Sambrani Cups are live at https://www.amazon.in/dp/B0HVPMYGJ8. The product is 100% cow dung; stock is limited.
 
 ## Style
 - **Brand palette:** plum #393045 and #504360, gold #C9A24B, ivory #FBF6EA. Font: Poppins (brochures).
