@@ -34,6 +34,7 @@ Read this first in every session. The full status, pending items and file index 
 - **Languages (owner, 7 Dec):** every 30-day-challenge awareness post (home checks, myths, lists, statements) is a 3-slide carousel: English, Hindi, Gujarati (`ig.sh carousel`). Quizzes and quiz answers stay English only, as a single image.
 
 - **Amazon (owner, 11 Dec):** Satvik Sambrani Cups are live at https://www.amazon.in/dp/B0HVPMYGJ8. The product is 100% cow dung; stock is limited.
+- **Hashtags (owner, 11 Dec):** every IG/FB post carries #Vapi AND #Valsad. Local set: #Vapi #Valsad #Pardi #Navsari #Daman #SouthGujarat #Gujarat (web trackers: #vapi ~0.9-1.3M posts, ~250/day; #valsad ~1.3M, ~1.5K/week; neighbours #navsari, #daman, #surat). Add 2-4 topic tags (#30DaysOfPurity, #MilkTest, #PureMilk, #MythOrFact, #PurityQuiz, #SambraniCups, #Pooja). 8-15 tags total, #SatvikMilkFarm first. Threads stays #SatvikMilkFarm only. Instagram's hashtag API needs Meta review (blocked), so re-check counts on Instagram search monthly.
 
 ## Style
 - **Brand palette:** plum #393045 and #504360, gold #C9A24B, ivory #FBF6EA. Font: Poppins (brochures).
