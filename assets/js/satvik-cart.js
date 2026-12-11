@@ -1,6 +1,6 @@
 (function () {
   var STORAGE_KEY = "satvikCart";
-  var WHATSAPP_NUMBER = "918200718103";
+  var WHATSAPP_NUMBER = "919265466716";
 
   function readCart() {
     try {
