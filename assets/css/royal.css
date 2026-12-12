@@ -127,3 +127,45 @@ body.royal .satvik-place-order{background:linear-gradient(135deg,var(--gold2),va
 body.royal .satvik-place-order:hover{background:var(--plum)!important;color:#fff!important}
 body.royal .satvik-place-order[aria-disabled="true"]{opacity:.55}
 body.royal .satvik-cart-line h2,body.royal .satvik-cart-line h3,body.royal #satvik-cart-lines h2,body.royal #satvik-cart-lines h3{font-size:1.1rem;text-transform:none}
+
+/* ===== uiGradients layer: "Koko Caramel" #D1913C -> #FFD194 (same default as the homepage) ===== */
+body.royal{--gA:#D1913C;--gB:#FFD194;--grad:linear-gradient(135deg,var(--gA),var(--gB))}
+.rhd:before,.rft{border-image:none}
+.rhd:before{background:var(--grad);height:4px}
+.rft{border-top:0;position:relative}
+.rft:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--grad)}
+.rhd .medal,.rft .medal{border-color:var(--gA)}
+.rhd .rbtn,body.royal .bd-btn,body.royal .bd-btn-green,body.royal .bd-btn-yellow,body.royal .btn-primary,body.royal .satvik-add-cart,body.royal .bd-btn-border,body.royal .satvik-place-order,body.royal .satvik-blog-cta a{
+  background:var(--grad)!important;color:var(--plum)!important;border-color:rgba(172,142,92,.7)!important}
+.rhd .rbtn:hover,body.royal .satvik-add-cart:hover,body.royal .bd-btn:hover,body.royal .satvik-place-order:hover{background:var(--plum)!important;color:#fff!important}
+.rhd .nav-link:after{background:var(--grad);height:3px;border-radius:3px}
+/* banner: plum base with two soft gradient glows and a gradient base line */
+body.royal .bd-breadcrumb__area{
+  background:radial-gradient(60% 120% at 88% 10%,rgba(255,209,148,.28),transparent 60%),radial-gradient(50% 100% at 5% 100%,rgba(209,145,60,.25),transparent 60%),linear-gradient(135deg,#2b2236 0%,#393045 55%,#504360 100%)!important;
+  border-bottom:0!important}
+body.royal .bd-breadcrumb__area:before{content:""!important;position:absolute;left:0;right:0;bottom:0;top:auto;height:4px;background:var(--grad)!important;opacity:1!important}
+body.royal .bd-breadcrumb__title h1:after{content:"";display:block;width:84px;height:4px;border-radius:4px;background:var(--grad);margin-top:14px}
+/* gradient accents on headings and prices */
+body.royal .bd-section__title:after,body.royal .section__title:after,body.royal .satvik-blog-content h2{border-image:var(--grad) 1;border-left-width:4px;border-left-style:solid}
+body.royal .bd-product__new-price,body.royal .amount,body.royal .price{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent!important;filter:saturate(1.2) brightness(.82)}
+body.royal .bd-product__item,body.royal .satvik-blog-card,body.royal .contact__item,body.royal .bd-contact__item{border:1.5px solid transparent!important;background:linear-gradient(#fff,#fff) padding-box,var(--grad) border-box!important}
+body.royal .contact__item i,body.royal .bd-contact__icon,body.royal [class*="contact"] [class*="icon"]{background:var(--grad)!important;color:var(--plum)!important}
+body.royal .satvik-cart-toggle{border-color:var(--gA)!important}
+body.royal .satvik-cart-count{background:var(--grad)!important}
+body.royal .progress-wrap svg path{stroke:var(--gA)}
+body.royal ::selection{background:var(--gB);color:var(--plum)}
+body.royal input:focus,body.royal textarea:focus,body.royal select:focus{border-color:var(--gA)!important;box-shadow:0 0 0 3px rgba(209,145,60,.22)}
+
+/* ===== gentle motion (CSS only; off when reduced motion is requested) ===== */
+@media (prefers-reduced-motion:no-preference){
+  html.rjs body.royal .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+  html.rjs body.royal .rv.in{opacity:1;transform:none}
+  body.royal .bd-breadcrumb__title h1{animation:rt .9s cubic-bezier(.2,.7,.2,1) both}
+  body.royal .bd-breadcrumb__menu{animation:rt .7s ease both}
+  body.royal .bd-breadcrumb__area:after{animation:rs 40s linear infinite}
+  .rhd .rbtn,body.royal .satvik-add-cart{position:relative;overflow:hidden}
+  .rhd .rbtn:after,body.royal .satvik-add-cart:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);transform:translateX(-120%);transition:transform .7s}
+  .rhd .rbtn:hover:after,body.royal .satvik-add-cart:hover:after{transform:translateX(120%)}
+}
+@keyframes rt{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes rs{to{transform:translateY(-50%) rotate(360deg)}}
