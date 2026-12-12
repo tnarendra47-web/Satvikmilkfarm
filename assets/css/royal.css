@@ -194,3 +194,15 @@ body.royal .ab-cta h2{color:#fff!important;-webkit-text-fill-color:#fff}
 body.royal .ab-cta p{color:var(--lav)}
 body.royal .ab-btn{color:#393045}
 body.royal .ab-btn.ghost{color:#fff!important;border-color:var(--gold2)}
+
+/* header spacing + equal product cards */
+.rhd .container{max-width:1320px;margin:0 auto;padding-left:28px!important;padding-right:28px!important}
+.rhd .navbar{padding:11px 0!important}
+.rhd .medal{width:60px;height:60px}
+@media(max-width:991px){.rhd .container{padding-left:16px!important;padding-right:16px!important}}
+.bd-product__area .row>[class*="col-"]{display:flex}
+.bd-product__area .bd-product__item{width:100%;display:flex;flex-direction:column;margin-bottom:30px}
+.bd-product__area .bd-product__content{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.bd-product__area .bd-product__content h4{min-height:2.6em;display:flex;align-items:center;justify-content:center}
+.bd-product__area .bd-product__content .satvik-add-cart{margin-top:auto}
+.bd-product__area .bd-product__img img{object-fit:contain;width:100%;height:100%}

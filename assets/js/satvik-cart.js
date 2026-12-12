@@ -143,8 +143,8 @@
       '<div class="cartmini__widget"><div class="cartmini__inner"><ul id="satvik-minicart-items"></ul></div>' +
       '<div class="cartmini__checkout"><div class="cartmini__checkout-title mb-30"><h4>Subtotal:</h4><span id="satvik-minicart-subtotal">₹0.00</span></div>' +
       '<div class="cartmini__checkout-btn">' +
-      '<a href="cart.html" class="bd-fill__btn w-100 satvik-cart-link"><span></span> view cart</a>' +
-      '<a href="checkout.html" class="bd-fill__btn-2 w-100 satvik-cart-link"><span></span> checkout</a>' +
+      '<a href="/cart.html" class="bd-fill__btn w-100 satvik-cart-link"><span></span> view cart</a>' +
+      '<a href="/checkout.html" class="bd-fill__btn-2 w-100 satvik-cart-link"><span></span> checkout</a>' +
       "</div></div></div></div>"
     );
   }
@@ -254,7 +254,7 @@
     var total = document.getElementById("satvik-minicart-subtotal");
     if (!list) return;
     if (!cart.length) {
-      list.innerHTML = '<li class="satvik-empty">Your cart is empty. <a href="shop.html">Browse the shop</a>.</li>';
+      list.innerHTML = '<li class="satvik-empty">Your cart is empty. <a href="/shop.html">Browse the shop</a>.</li>';
     } else {
       list.innerHTML = cart.map(lineHtml).join("");
     }
@@ -271,7 +271,7 @@
     var page = document.getElementById("satvik-cart-page");
     if (!page) return;
     if (!cart.length) {
-      page.innerHTML = '<p>Your cart is empty.</p><a class="satvik-add-cart" href="shop.html">Browse the shop</a>';
+      page.innerHTML = '<p>Your cart is empty.</p><a class="satvik-add-cart" href="/shop.html">Browse the shop</a>';
       return;
     }
     var rows = cart.map(function (item) {
@@ -295,7 +295,7 @@
     page.innerHTML =
       '<div class="satvik-cart-table" id="satvik-cart-lines">' + rows +
       '<div class="satvik-subtotal"><span>Subtotal</span><span>' + escapeHtml(formatSubtotal(cart)) + "</span></div></div>" +
-      '<p style="margin-top:20px"><a class="satvik-place-order" href="checkout.html">Continue to checkout</a></p>';
+      '<p style="margin-top:20px"><a class="satvik-place-order" href="/checkout.html">Continue to checkout</a></p>';
     page.querySelector("#satvik-cart-lines").addEventListener("click", onSidebarClick);
   }
 
