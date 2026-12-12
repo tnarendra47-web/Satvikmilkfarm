@@ -130,7 +130,7 @@
     if (document.querySelector('link[data-satvik-cart]')) return;
     var link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = "assets/css/satvik-cart.css";
+    link.href = "/assets/css/satvik-cart.css";
     link.setAttribute("data-satvik-cart", "true");
     document.head.appendChild(link);
   }
