@@ -256,3 +256,9 @@ body.royal .cartmini__checkout-btn .bd-fill__btn-2,body.royal .bd-fill__btn-2,bo
 .xp-grid a:after{content:"\2192";font-weight:700;color:#7d6224}
 @media(max-width:900px){.xp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.xp-grid{grid-template-columns:1fr}}
+
+/* gold-glass icons: Font Awesome glyphs in decorative spots */
+body.royal .offcanvas__contact-icon i,body.royal .rft i[class*="fa-"]:not(.fa-times),body.royal .bd-conatact__info i{background:linear-gradient(135deg,#FFF1BC 0%,#E6BE57 48%,#B8862A 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;filter:drop-shadow(0 1px 0 rgba(90,61,10,.45))}
+body.royal .bd-conatact__info-icon img{width:56px;height:56px;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(122,84,16,.3))}
+body.royal .bd-conatact__info-icon span,body.royal .bd-conatact__info-icon{background:radial-gradient(circle at 32% 26%,#fff,#FFF6DA 60%,#F2D893)!important;border:2px solid #D9B55F;box-shadow:inset 0 2px 0 #fff,0 10px 22px rgba(122,84,16,.22)}
+html body.royal .bd-conatact__info .bd-conatact__info-icon{background-image:radial-gradient(circle at 32% 26%,#fff,#FFF6DA 60%,#F2D893)!important;background-color:#FFF6DA!important}
