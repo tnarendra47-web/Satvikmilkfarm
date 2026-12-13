@@ -16,13 +16,13 @@ Read this first in every session. The full status, pending items and file index 
 - **Facebook queue:** when posting to Facebook by hand, add an entry to `fb_queue.json` so the mirror doesn't post it twice.
 
 ## Scheduled tasks
-- **Daily approval:** trig_01MRD2s1L6KFKbGNVa9EnPA4, at 17:17 IST. Sends tomorrow's 3 posts to the owner.
+- **Weekly approval:** trig_01MRD2s1L6KFKbGNVa9EnPA4, Sundays at 11:43 IST. Builds next week's 21 posts plus a review page and sends one APPROVAL NEEDED message.
 - **Facebook mirror:** trig_013ub8tHfwjBshJcpowwGvvA, at 8:20, 13:20 and 19:20 IST.
 - **Comment hunt:** trig_01Ph5cadCpPi9KBd2HzM3ySo.
 - **Week 1 posts:** 21 one-shot posts named "IG 30DoP …", from Dec 7 at 8 AM, 1 PM and 7 PM IST.
 
 ## Hard rules
-- Nothing is published without the owner's approval, given day by day. 3 posts a day: 8 AM, 1 PM, 7 PM IST.
+- Nothing is published without the owner's approval. **Weekly approval (owner, 13 Dec):** every Sunday, all 21 posts for the coming Mon–Sun go to the owner in one review page for one approval; on approval, host and schedule all 21. 3 posts a day: 8 AM, 1 PM, 7 PM IST.
 - No health claims. Prices only once the owner confirms them. No other brands named. Never mention the Satvik app (not launched). No marigolds. Only the real logo (`source/logo.png`).
 - AI images are labelled ("AI-generated, for illustration") and are never shown as the real farm, cows, founders or products. The owner waived the label for the sambrani brochure poster only.
 - Home tests come only from FSSAI DART, always with "A home test is a first check; only a lab confirms."

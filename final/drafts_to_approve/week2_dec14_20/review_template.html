@@ -1,0 +1,60 @@
+<title>Week 2 post approval</title>
+<meta name="claude:search" content="A review page for one week of Instagram posts for a dairy farm: 21 posts across seven days, three a day at 8 AM, 1 PM and 7 PM. Each post shows its slides in a swipeable row and its exact caption, so the owner can approve the whole week at once. Plum and gold cards, like a printed weekly content calendar.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an approval sheet for the owner
+   IDEA a printed weekly content calendar, one row per day
+   PICTURE the posts themselves, slides in a swipe row
+   COLOUR ivory ground, plum ink, gold accent (Satvik brand)
+   TYPE Poppins throughout
+   LAYOUT header band with the ask, then day rows of three post cards; one column on phones */
+:root{color-scheme:light dark;--bg:light-dark(#FBF6EA,#1c1724);--card:light-dark(#ffffff,#2a2234);--ink:light-dark(#393045,#f3ede0);--soft:light-dark(#6a5d7c,#c9bfd6);--gold:#C9A24B;--plum:#393045;--line:light-dark(#e6dcc4,#43395099)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;margin:0;overflow-x:clip}
+.top{background:var(--plum);color:#FBF6EA;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 36px);padding-bottom:32px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;letter-spacing:-.02em;margin:0 0 10px;max-width:22ch}
+.top p{margin:0;max-width:62ch;color:#e9e1f0}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:20px}
+.facts div{font-size:14px;color:#d8cfe3}.facts b{display:block;font-size:26px;color:var(--gold);line-height:1.1}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));padding-block:24px 56px}
+.checks{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:28px}
+.checks h2{font-size:18px;margin:0 0 6px}.checks ul{margin:0;padding-left:20px}.checks li{margin:4px 0}
+.day{border-top:3px solid var(--gold);padding-top:14px;margin-top:30px}
+.day h2{font-size:24px;margin:0 0 12px;letter-spacing:-.01em}
+.also{margin:-4px 0 12px;color:var(--soft);font-size:15px}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column}
+.post header{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.post header b{font-size:20px;color:var(--plum);background:var(--gold);border-radius:8px;padding:0 10px;white-space:nowrap}
+.post header span{font-size:13px;color:var(--soft);text-align:right}
+.sl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;border-radius:10px}
+.sl img{flex:0 0 100%;width:100%;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:start;border-radius:10px;display:block}
+.cnt{font-size:13px;color:var(--soft);margin-top:6px}
+.note{background:light-dark(#fff4d6,#3a3020);border-left:4px solid var(--gold);padding:8px 12px;border-radius:8px;font-size:14px;margin:10px 0 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13.5px/1.5 Poppins,system-ui,sans-serif;background:light-dark(#faf7f0,#211b29);border-radius:10px;padding:10px 12px;margin:10px 0 0;flex:1}
+.extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.extras img{width:100%;border-radius:10px;display:block;max-height:520px;object-fit:cover}
+@media(max-width:980px){.posts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.posts,.extras{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="top">
+<h1>Week 2 posts, 14–20 Dec: approve the whole week</h1>
+<p>Paneer and khoa week of 30 Days of Purity. 21 posts, 3 a day. Reply “approved” in the chat, or tell me which posts to change, and I’ll schedule all of them at once.</p>
+<div class="facts"><div><b>21</b>posts</div><div><b>16</b>3-language carousels</div><div><b>5</b>English quizzes and poll</div><div><b>8 AM · 1 PM · 7 PM</b>IST</div></div>
+</div>
+<main class="wrap">
+<div class="checks"><h2>Before you approve</h2><ul>
+<li>Every slide passed the layout check, and I looked at each one.</li>
+<li>Home tests are from FSSAI DART, each with “A home test is a first check; only a lab confirms.”</li>
+<li>Please check the Hindi and Gujarati wording: the translations are mine.</li>
+<li>4 posts carry a yellow note: 2 replaced plan topics, 1 needs your confirmation, 1 repeats an idea.</li>
+</ul></div>
+%%DAYS%%
+<section class="day"><h2>Extra reels this week</h2><div class="extras">
+<article class="post"><header><b>Needs a slot</b><span>Reel · Shop online billboard</span></header><img src="extra_billboard.jpg" alt="Billboard reel frame"><p class="note">Sent earlier today. Tell me the day and time, and whether it should go to Facebook too.</p></article>
+<article class="post"><header><b>Sun 9 AM</b><span>Reel · Christmas Sambrani</span></header><img src="extra_christmas.jpg" alt="Christmas reel frame"><p class="note">Already approved and scheduled for Sun 20 Dec, Instagram only.</p></article>
+</div></section>
+</main>
