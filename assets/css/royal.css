@@ -262,3 +262,5 @@ body.royal .offcanvas__contact-icon i,body.royal .rft i[class*="fa-"]:not(.fa-ti
 body.royal .bd-conatact__info-icon img{width:56px;height:56px;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(122,84,16,.3))}
 body.royal .bd-conatact__info-icon span,body.royal .bd-conatact__info-icon{background:radial-gradient(circle at 32% 26%,#fff,#FFF6DA 60%,#F2D893)!important;border:2px solid #D9B55F;box-shadow:inset 0 2px 0 #fff,0 10px 22px rgba(122,84,16,.22)}
 html body.royal .bd-conatact__info .bd-conatact__info-icon{background-image:radial-gradient(circle at 32% 26%,#fff,#FFF6DA 60%,#F2D893)!important;background-color:#FFF6DA!important}
+html body.royal .bd-conatact__info .bd-conatact__info-icon{background:none!important;border:0!important;box-shadow:none!important;width:120px;height:120px;display:inline-grid;place-items:center}
+body.royal .bd-conatact__info-icon img{width:96px;height:96px;filter:drop-shadow(0 10px 12px rgba(122,84,16,.38))}
