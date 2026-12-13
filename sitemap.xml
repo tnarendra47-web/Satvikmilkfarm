@@ -149,6 +149,16 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://satvikmilkfarm.com/blog/monthly-milk-curd-budget-family-vapi-valsad.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://satvikmilkfarm.com/assets/img/og/og-monthly-budget.jpg</image:loc>
+      <image:caption>Monthly milk and curd budget</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://satvikmilkfarm.com/blog/paneer-vs-tofu-vapi-valsad.html</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
