@@ -144,9 +144,19 @@
   </url>
   <url>
     <loc>https://satvikmilkfarm.com/blog/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://satvikmilkfarm.com/blog/paneer-vs-tofu-vapi-valsad.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://satvikmilkfarm.com/assets/img/og/og-paneer-vs-tofu.jpg</image:loc>
+      <image:caption>Paneer and tofu</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://satvikmilkfarm.com/blog/how-to-store-curd-dahi-at-home.html</loc>
