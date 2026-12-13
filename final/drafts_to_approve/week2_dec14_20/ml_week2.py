@@ -10,12 +10,21 @@ SRC = {"en": A.SRC,
        "hi": "घरेलू जाँचें FSSAI की DART गाइड से। घरेलू जाँच सिर्फ़ पहली जाँच है; पुष्टि केवल लैब करती है।",
        "gu": "ઘરેલુ ચકાસણી FSSAIની DART માર્ગદર્શિકામાંથી. ઘરેલુ ચકાસણી માત્ર પ્રથમ તપાસ છે; પુષ્ટિ ફક્ત લેબ જ કરે છે."}
 MLBL = {"en": "MYTH OR FACT?", "hi": "मिथक या सच?", "gu": "ભ્રમ કે હકીકત?"}
+PHOTO = {"d08_0800_check5_paneer_starch": "w2p_test.jpg", "d08_1300_know_analogue": "w2p_paneer.jpg",
+         "d10_0800_check6_khoa_starch": "w2p_khoa.jpg", "d10_1300_store_paneer": "w2p_store.jpg",
+         "d13_0800_make_paneer": "w2p_make.jpg", "d09_1300_myth_cheap_paneer": "w2p_paneer.jpg",
+         "d11_1300_myth_crumbles": "w2p_make.jpg", "d12_1300_myth_never_caught": "w2p_test.jpg"}
+PCSS = ("<style>.ph{position:relative;flex-shrink:0;box-sizing:border-box;width:100%;height:330px;margin:4px auto 18px;border-radius:22px;overflow:hidden;"
+        "border:4px solid #C9A24B;box-shadow:0 0 0 7px #FBF6EA,0 0 0 8.5px #C9A24B88}.ph img{width:100%;height:100%;object-fit:cover;display:block}"
+        ".ph .ai{position:absolute;right:12px;bottom:10px;background:rgba(57,48,69,.82);color:#FBF6EA;font-size:17px;font-weight:600;"
+        "padding:5px 12px;border-radius:14px}</style></head>")
+def photo(f, h=250, w="100%"): return f'<div class="ph" style="height:{h}px;width:{w}"><img src="../ai/{f}"><span class="ai">AI-generated, for illustration</span></div>'
 LF = "<style>.src{margin-bottom:16px !important}.li{font-size:28px !important}</style></head>"
 
 # ---- list posts: key -> (icons, big icon, {lang: (label, h, g, items, foot)})
 L = {}
 L["d08_0800_check5_paneer_starch"] = (["flask", "drop", "search", "eye"], "paneer_test", {
- "en": ("PURITY CHECK #5", "Starch", "in your paneer?", ["Crumble a little paneer into 5 ml of water and boil it", "Let it cool", "Add 2–3 drops of tincture of iodine", "<b>Turns blue:</b> starch may be present. No blue: no starch found"], "SRC"),
+ "en": ("PURITY CHECK #5", "Starch", "in your paneer?", ["Crumble a little paneer into 5 ml of water; boil it", "Let it cool", "Add 2–3 drops of tincture of iodine", "<b>Turns blue:</b> starch may be present. No blue: no starch found"], "SRC"),
  "hi": ("शुद्धता जाँच #5", "स्टार्च", "आपके पनीर में?", ["थोड़ा पनीर 5 ml पानी में मसलकर उबालें", "ठंडा होने दें", "आयोडीन टिंचर की 2–3 बूँदें डालें", "<b>नीला हो जाए:</b> स्टार्च हो सकता है। नीला न हो: स्टार्च नहीं मिला"], "SRC"),
  "gu": ("શુદ્ધતા ચકાસણી #5", "સ્ટાર્ચ", "તમારા પનીરમાં?", ["થોડું પનીર 5 ml પાણીમાં ભાંગીને ઉકાળો", "ઠંડું થવા દો", "આયોડિન ટિંકચરનાં 2–3 ટીપાં ઉમેરો", "<b>વાદળી થાય:</b> સ્ટાર્ચ હોઈ શકે. વાદળી ન થાય: સ્ટાર્ચ મળ્યો નથી"], "SRC")})
 L["d08_1300_know_analogue"] = (["leaf", "shield", "search", "glass"], "paneer", {
@@ -88,13 +97,15 @@ n = 0
 for key, (ics, big, langs) in L.items():
     for k, (lb, h, g, items, foot) in langs.items():
         f = SRC[k] if foot == "SRC" else foot
-        html = A.lst(lb, h, g, list(zip(ics, items)), big, f)
+        html = A.lst(lb, h, g, list(zip(ics, items)), None if key in PHOTO else big, f)
+        if key in PHOTO:
+            html = html.replace('<div class="hero" style="gap:30px">', '<div class="hero" style="gap:30px">' + photo(PHOTO[key], 360, "300px"), 1).replace("</head>", PCSS.replace("</style>", ".hero{flex-direction:row !important;align-items:center !important;gap:24px !important}.hero .lst{flex:1;min-width:0}.h{font-size:58px !important}.li{padding:6px 2px !important;font-size:25px !important}.ph{margin:0 !important}.ph .ai{font-size:14px;right:8px;left:8px;text-align:center}</style>"), 1)
         (OUT / f"w2_{key}_{k}.html").write_text(finish(html, TAG[k], []).replace("</head>", LF, 1)); n += 1
 for key, langs in M.items():
     for k, (c, v, ex) in langs.items():
         html = A.myth(c, v, ex).replace("MYTH OR FACT?", MLBL[k])
         assert ex + "</div>" in html
-        html = html.replace(ex + "</div>", ex + '</div><div class="hero" style="margin-top:34px;justify-content:center">' + A.gi("paneer", 300) + "</div>", 1)
+        html = html.replace(ex + "</div>", ex + '</div><div style="margin-top:16px;display:flex;justify-content:center;flex-shrink:0">' + photo(PHOTO[key], 300, "620px") + "</div>", 1).replace("</head>", PCSS, 1)
         (OUT / f"w2_{key}_{k}.html").write_text(finish(html, TAG[k], [])); n += 1
 for key, langs in S.items():
     for k, (lb, h, g, txt) in langs.items():

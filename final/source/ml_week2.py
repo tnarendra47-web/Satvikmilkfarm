@@ -99,7 +99,7 @@ for key, (ics, big, langs) in L.items():
         f = SRC[k] if foot == "SRC" else foot
         html = A.lst(lb, h, g, list(zip(ics, items)), None if key in PHOTO else big, f)
         if key in PHOTO:
-            html = html.replace('<div class="hero" style="gap:30px">', photo(PHOTO[key], 170) + '<div class="hero" style="gap:30px">', 1).replace("</head>", PCSS.replace("</style>", ".h{font-size:58px !important}.li{padding:7px 4px !important;font-size:26px !important}.ph{margin:22px auto 8px !important}</style>"), 1)
+            html = html.replace('<div class="hero" style="gap:30px">', '<div class="hero" style="gap:30px">' + photo(PHOTO[key], 360, "300px"), 1).replace("</head>", PCSS.replace("</style>", ".hero{flex-direction:row !important;align-items:center !important;gap:24px !important}.hero .lst{flex:1;min-width:0}.h{font-size:58px !important}.li{padding:6px 2px !important;font-size:25px !important}.ph{margin:0 !important}.ph .ai{font-size:14px;right:8px;left:8px;text-align:center}</style>"), 1)
         (OUT / f"w2_{key}_{k}.html").write_text(finish(html, TAG[k], []).replace("</head>", LF, 1)); n += 1
 for key, langs in M.items():
     for k, (c, v, ex) in langs.items():
