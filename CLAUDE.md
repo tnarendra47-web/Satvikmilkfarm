@@ -27,7 +27,7 @@ Read this first in every session. The full status, pending items and file index 
 - AI images are labelled ("AI-generated, for illustration") and are never shown as the real farm, cows, founders or products. The owner waived the label for the sambrani brochure poster only.
 - Home tests come only from FSSAI DART, always with "A home test is a first check; only a lab confirms."
 - Awareness posts use real photos first, then Pexels with credit, then text-and-icon cards.
-- Reels with third-party music are never copied to Facebook without asking. Licensed songs can't be added through the API; the owner adds them in the Instagram app with "Use audio".
+- **Videos go to all 3 platforms (owner, 13 Dec, replaces the 'no third-party music on Facebook' rule):** every published video/reel is also posted to the Facebook page and Threads (no skip entries; run both mirrors right after publishing). Credit third-party footage in the caption. Licensed songs can't be added through the API; the owner adds them in the Instagram app with "Use audio".
 - No Composio. Secrets go only in the environment's Network secrets. No personal details from Charmi's CV.
 - Check every image and layout for errors before sending. Hashtags use a plain #.
 - **Approval requests (owner, 13 Dec):** send them as a standalone "APPROVAL NEEDED" message with a 10 PM IST deadline, a 9:30 PM reminder, and a "⏳ Still waiting" line on every reply until approved. Never leave an older version of a post scheduled for a slot.

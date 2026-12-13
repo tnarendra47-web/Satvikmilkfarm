@@ -13,7 +13,7 @@ FB = "https://graph.facebook.com/v21.0"
 TH = "https://graph.threads.net/v1.0"
 Q = "/home/user/satvik-instagram/threads_queue.json"
 FBQ = "/home/user/satvik-instagram/fb_queue.json"
-SKIP_WORDS = ("panchayat",)
+SKIP_WORDS = ()  # owner, 13 Dec 2026: every video goes to all 3 platforms
 SKIP_IDS = {"17935467648061352": "dhoop cups post, owner kept it off Facebook (product status unknown)"}
 TAG = "#SatvikMilkFarm"
 

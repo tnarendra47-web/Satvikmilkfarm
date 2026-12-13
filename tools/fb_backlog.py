@@ -14,7 +14,7 @@ G = "https://graph.facebook.com/v21.0"
 IG, PAGE = "17841473536422005", "1418221271367265"
 Q = "/home/user/satvik-instagram/fb_queue.json"
 SNAPSHOT_END = "2026-12-04T23:59:59+0000"   # backlog covers IG posts up to here
-SKIP_WORDS = ("panchayat",)                 # third-party music: handle manually
+SKIP_WORDS = ()  # owner, 13 Dec 2026: every video goes to all 3 platforms
 
 _PT = None
 def page_token():
