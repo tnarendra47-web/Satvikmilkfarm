@@ -106,6 +106,7 @@ header.sc .nav .medal{width:64px;height:64px;margin-bottom:-14px}
 @media(max-width:900px){.hero .grid{grid-template-columns:1fr}.stage{max-width:430px}.hero{padding-top:50px}}
 /* stats */
 .stats{margin-top:-62px;padding:0;z-index:6}
+.mdiv:has(+ .stats){margin-bottom:62px}
 .stats .row{background:linear-gradient(135deg,var(--plum),var(--plum2));border-radius:28px;display:grid;grid-template-columns:repeat(4,1fr);padding:30px 14px;color:#fff;box-shadow:0 24px 50px rgba(57,48,69,.3);border:1px solid var(--gold3)}
 .stat{text-align:center;padding:6px 10px;border-right:1px solid rgba(255,255,255,.14)}.stat:last-child{border:0}
 .stat b{display:block;font:700 clamp(27px,3.5vw,40px) Poppins,sans-serif;color:var(--gold2)}
@@ -349,7 +350,7 @@ body.dk .gs{--gs-bg:radial-gradient(900px 520px at 85% 0,rgba(102,86,123,.7),tra
 .vcard{border-radius:26px;padding:28px;background:linear-gradient(135deg,#393045,#504360);color:#fff;border:1.5px solid #D1913C;display:flex;flex-direction:column;gap:12px;justify-content:center;position:relative;overflow:hidden}
 .vcard h3{color:#fff;font-size:22px}.vcard p{color:#DAD5E2;font-size:14.5px}.vcard .mnd{right:-60px;top:-60px;width:220px;height:220px;opacity:.5}
 .disc3{font-size:12px;color:var(--gs-mute);margin-top:22px;text-align:center}
-@media(max-width:900px){.gs-grid{grid-template-columns:1fr}.begin{grid-template-columns:1fr}}
+@media(max-width:900px){.gs-grid{grid-template-columns:minmax(0,1fr)}.gs-grid>*{min-width:0}.begin{grid-template-columns:1fr}}
 /* founders */
 .fnd2{position:relative;padding:100px 0;overflow:hidden}
 body.lt .fnd2{background:linear-gradient(180deg,#fbf6ea,#efe3c0);--f-h:#393045;--f-mute:#5b5068;--f-solid:#fff}
