@@ -106,6 +106,7 @@ header.sc .nav .medal{width:64px;height:64px;margin-bottom:-14px}
 @media(max-width:900px){.hero .grid{grid-template-columns:1fr}.stage{max-width:430px}.hero{padding-top:50px}}
 /* stats */
 .stats{margin-top:-62px;padding:0;z-index:6}
+.mdiv:has(+ .stats){margin-bottom:62px}
 .stats .row{background:linear-gradient(135deg,var(--plum),var(--plum2));border-radius:28px;display:grid;grid-template-columns:repeat(4,1fr);padding:30px 14px;color:#fff;box-shadow:0 24px 50px rgba(57,48,69,.3);border:1px solid var(--gold3)}
 .stat{text-align:center;padding:6px 10px;border-right:1px solid rgba(255,255,255,.14)}.stat:last-child{border:0}
 .stat b{display:block;font:700 clamp(27px,3.5vw,40px) Poppins,sans-serif;color:var(--gold2)}
