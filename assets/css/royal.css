@@ -1,6 +1,6 @@
 /* Royal heritage skin for inner pages (matches the home page) */
 body.royal{
-  --plum:#393045;--plum2:#504360;--plum3:#66567B;--lav:#DAD5E2;--gold:#C9A24B;--gold2:#D9B55F;--gold3:#AC8E5C;--gold4:#7D6224;--ivory:#FBF6EA;--ink:#2d2538;
+  --plum:#393045;--plum2:#504360;--plum3:#66567B;--lav:#DAD5E2;--gold:#C9A24B;--gold2:#D9B55F;--gold3:#AC8E5C;--gold4:#7D6224;--royal:radial-gradient(540px 280px at 90% 0%,rgba(217,181,95,.30),transparent 62%),linear-gradient(135deg,#2b2236 0%,#393045 34%,#504360 68%,#66567B 100%);--ivory:#FBF6EA;--ink:#2d2538;
   --bd-ff-body:Poppins,system-ui,sans-serif;--bd-ff-heading:Poppins,system-ui,sans-serif;
   --clr-common-heading:#393045;--clr-common-body-text:#4b4258;--clr-theme-1:#AC8E5C;--clr-theme-3:#C9A24B;--clr-theme-5:#AC8E5C;
   font-family:Poppins,system-ui,sans-serif;color:var(--ink);background:var(--ivory);-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -225,3 +225,6 @@ body.royal .soc a{min-width:44px;min-height:44px;display:inline-flex;align-items
 body.royal .rhd .nav-link{min-width:44px;min-height:44px;display:inline-flex;align-items:center}
 body.royal .offcanvas__contact-text a,body.royal .offcanvas__logo a{display:inline-block;min-height:44px;padding:10px 0}
 body.royal .bd-sub__title,body.royal .bd-section__subtitle span{color:var(--gold4)}
+
+body.royal .rft{background:var(--royal)!important}
+body.royal .cartmini__checkout-btn .bd-fill__btn-2,body.royal .bd-fill__btn-2,body.royal .bd-fill__btn{background:var(--royal)!important}
