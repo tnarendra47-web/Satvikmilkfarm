@@ -16,14 +16,14 @@ S = [("hf1",0.5,"buf",0.3,"in",0), ("red",1.0,"bufcalf",0.5,"panR",0), ("hf4",2.
      ("hf2",1.5,"buf",4.0,"whip",0), ("bcalf",1.0,"bufcalf",3.4,"panR",1), ("pcalf",1.0,"bufcalves",4.0,"in",0),
      ("hf1",3.0,"buf",5.2,"panL",0), ("red",4.0,"bufcalf",0.2,"in",1), ("hook",3.5,"bufcalves",1.2,"panR",0),
      ("hf2",3.6,"buf",1.2,"in",0)]
-W, H, FPS = 1080, 640, 30
+W, H, FPS = 1080, 960, 30
 def panel(src, ss, dur, move, flip, out):
     n = max(2, round(dur * FPS))
     zs = {"in": f"1.0+0.14*on/{n}", "whip": f"1.35-0.33*on/{n}", "panR": "1.12", "panL": "1.12"}[move]
     xs = {"panR": f"(iw-iw/zoom)*on/{n}", "panL": f"(iw-iw/zoom)*(1-on/{n})"}.get(move, "(iw-iw/zoom)/2")
     pre = "hflip," if flip else ""
     blur = f",gblur=sigma=26:steps=2:enable='lt(t,0.12)'" if move == "whip" else ""
-    vf = (f"{pre}scale={W}:-2:flags=lanczos,crop={W}:{H*1.0:.0f}*1.6:0:(ih-{H}*1.6)/2,scale={W}:{H}:flags=lanczos,"
+    vf = (f"{pre}scale={W}:-2:flags=lanczos,crop={W}:{H}:0:(ih-{H})/2,"
           f"zoompan=z='{zs}':x='{xs}':y='(ih-ih/zoom)/2':d=1:s={W}x{H}:fps={FPS},unsharp=5:5:0.6{blur},setsar=1")
     subprocess.run(["ffmpeg","-v","error","-y","-ss",str(ss),"-i",src,"-t",f"{dur:.3f}","-vf",vf,"-an","-r",str(FPS),
                     "-c:v","libx264","-crf","16","-pix_fmt","yuv420p",out], check=True)
@@ -38,7 +38,7 @@ for i, (c, cs, b, bs, mv, fl) in enumerate(S):
     panel(C[c], cs, d, mv, 0, f"seg/a{i:02d}.mp4"); panel(C[b], bs, d, mv if mv != "panR" else "panL", fl, f"seg/b{i:02d}.mp4")
     ov = "ov_end.png" if i == len(S) - 1 else "ov_split.png"
     subprocess.run(["ffmpeg","-v","error","-y","-i",f"seg/a{i:02d}.mp4","-i",f"seg/b{i:02d}.mp4","-i",ov,"-filter_complex",
-      "color=c=0x393045:s=1080x1920:r=30[bg];[bg][0:v]overlay=0:160:shortest=1[x];[x][1:v]overlay=0:820:shortest=1[y];[y][2:v]overlay=0:0,format=yuv420p",
+      "color=c=0x393045:s=1080x1920:r=30[bg];[bg][0:v]overlay=0:0:shortest=1[x];[x][1:v]overlay=0:960:shortest=1[y];[y][2:v]overlay=0:0,format=yuv420p",
       "-t",f"{d:.3f}","-c:v","libx264","-crf","16",f"seg/s{i+1:02d}.mp4"], check=True)
 subprocess.run(["ffmpeg","-v","error","-y","-i","seg/s00.mp4","-i","ov_hook.png","-filter_complex","[0:v][1:v]overlay=0:0:enable='gte(t,0.15)',format=yuv420p",
   "-c:v","libx264","-crf","16","seg/s00o.mp4"], check=True)
