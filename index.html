@@ -95,13 +95,14 @@ header.sc .nav .medal{width:64px;height:64px;margin-bottom:-14px}
 @keyframes bob{50%{transform:translateY(-6px)}}
 .ground{position:absolute;left:6%;right:6%;bottom:3.5%;height:7%;border-radius:50%;background:radial-gradient(ellipse,rgba(57,48,69,.3),transparent 70%);z-index:2}
 .float{position:absolute;z-index:4;filter:drop-shadow(0 14px 12px rgba(57,48,69,.3));animation:fl 7s ease-in-out infinite}
-.float.a{width:19%;left:-10%;bottom:30%;transform:rotate(-7deg)}
-.float.b{width:12%;right:14%;top:0;transform:rotate(9deg);animation-delay:-2s}
-.float.c{width:11%;left:14%;top:2%;transform:rotate(-8deg);animation-delay:-4s}
+.float.a{width:27%;left:-6%;bottom:27%;transform:rotate(-7deg)}
+.float.b{width:19%;right:6%;top:-2%;transform:rotate(9deg);animation-delay:-2s}
+.float.c{width:18%;left:8%;top:0;transform:rotate(-8deg);animation-delay:-4s}
 @keyframes fl{50%{translate:0 -14px}}
 .chip{position:absolute;z-index:5;background:#fff;border:1px solid rgba(201,162,75,.6);border-radius:16px;padding:10px 14px;box-shadow:0 14px 30px rgba(57,48,69,.16);font-size:12px;line-height:1.35;animation:fl 8s ease-in-out infinite}
 .chip b{display:block;font-size:13px;color:var(--plum)}
-.chip.l{left:2%;bottom:-5%;animation-delay:-3s}.chip.r{right:2%;bottom:-5%;animation-delay:-1s}
+.chip.l{left:0;bottom:-6%;width:47%;animation-delay:-3s}.chip.r{right:0;bottom:-6%;width:47%;animation-delay:-1s}
+@media(max-width:560px){.chip{padding:9px 11px;font-size:11.5px}.chip b{font-size:12.5px}.hero .stage{margin-bottom:34px}}
 @media(max-width:900px){.hero .grid{grid-template-columns:1fr}.stage{max-width:430px}.hero{padding-top:50px}}
 /* stats */
 .stats{margin-top:-62px;padding:0;z-index:6}
