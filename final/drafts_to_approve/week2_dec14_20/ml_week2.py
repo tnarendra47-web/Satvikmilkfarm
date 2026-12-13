@@ -13,7 +13,7 @@ MLBL = {"en": "MYTH OR FACT?", "hi": "मिथक या सच?", "gu": "ભ�
 PHOTO = {"d08_0800_check5_paneer_starch": "w2p_test.jpg", "d08_1300_know_analogue": "w2p_paneer.jpg",
          "d10_0800_check6_khoa_starch": "w2p_khoa.jpg", "d10_1300_store_paneer": "w2p_store.jpg",
          "d13_0800_make_paneer": "w2p_make.jpg", "d09_1300_myth_cheap_paneer": "w2p_paneer.jpg",
-         "d11_1300_myth_crumbles": "w2p_make.jpg", "d12_1300_myth_never_caught": "w2p_test.jpg"}
+         "d11_1300_myth_crumbles": "w2p_make.jpg", "d12_1300_myth_never_caught": "w2p_test.jpg", "d13_1300_soft_paneer": "w2p_soft.jpg"}
 PCSS = ("<style>.ph{position:relative;flex-shrink:0;box-sizing:border-box;width:100%;height:330px;margin:4px auto 18px;border-radius:22px;overflow:hidden;"
         "border:4px solid #C9A24B;box-shadow:0 0 0 7px #FBF6EA,0 0 0 8.5px #C9A24B88}.ph img{width:100%;height:100%;object-fit:cover;display:block}"
         ".ph .ai{position:absolute;right:12px;bottom:10px;background:rgba(57,48,69,.82);color:#FBF6EA;font-size:17px;font-weight:600;"
@@ -59,10 +59,10 @@ L["d13_0800_make_paneer"] = (["glass", "drop", "bowl", "cube"], "paneer", {
  "en": ("TRY THIS AT HOME", "Make paneer", "in about 30 minutes.", ["Boil 1 litre of full-cream milk, then turn off the heat", "Stir in 2 tbsp lemon juice mixed with 2 tbsp water", "When the milk splits and the whey looks clear, strain it through a muslin cloth", "Rinse, then press it under a weight for 20–30 minutes"], "Made at home, you know exactly what’s in it."),
  "hi": ("घर पर बनाएँ", "पनीर बनाएँ", "लगभग 30 मिनट में।", ["1 लीटर फ़ुल-क्रीम दूध उबालें, फिर आँच बंद करें", "2 चम्मच नींबू का रस 2 चम्मच पानी में मिलाकर डालें और चलाएँ", "दूध फट जाए और पानी साफ़ दिखे, तो मलमल के कपड़े से छान लें", "धोकर किसी वज़न के नीचे 20–30 मिनट दबाएँ"], "घर पर बना हो, तो पता रहता है कि उसमें क्या है।"),
  "gu": ("ઘરે બનાવો", "પનીર બનાવો", "લગભગ 30 મિનિટમાં.", ["1 લિટર ફુલ-ક્રીમ દૂધ ઉકાળો, પછી ગેસ બંધ કરો", "2 ચમચી લીંબુનો રસ 2 ચમચી પાણીમાં ભેળવીને ઉમેરો અને હલાવો", "દૂધ ફાટી જાય અને પાણી સ્વચ્છ દેખાય, ત્યારે મલમલના કપડાથી ગાળી લો", "ધોઈને કોઈ વજન નીચે 20–30 મિનિટ દબાવો"], "ઘરે બનાવેલું હોય, તો ખબર રહે કે તેમાં શું છે.")})
-L["d13_1300_report_paneer"] = (["chat", "phone", "bill"], "scale", {
- "en": ("FOUND SUSPICIOUS PANEER?", "Report it.", "It takes 2 minutes.", ["Call FSSAI’s free helpline: " + NW("1800-11-2100"), "Or use the Food Safety Connect app", "Keep the pack, the bill and some of the paneer"], "Complaints help food-safety teams know where to check."),
- "hi": ("पनीर पर शक है?", "शिकायत करें।", "बस 2 मिनट लगते हैं।", ["FSSAI की मुफ़्त हेल्पलाइन: " + NW("1800-11-2100"), "या Food Safety Connect ऐप इस्तेमाल करें", "पैक, बिल और थोड़ा पनीर संभालकर रखें"], "शिकायतों से फ़ूड-सेफ़्टी टीमों को पता चलता है कि कहाँ जाँच करनी है।"),
- "gu": ("પનીર પર શંકા છે?", "ફરિયાદ કરો.", "ફક્ત 2 મિનિટ લાગે છે.", ["FSSAIની મફત હેલ્પલાઇન: " + NW("1800-11-2100"), "અથવા Food Safety Connect ઍપ વાપરો", "પેક, બિલ અને થોડું પનીર સાચવી રાખો"], "ફરિયાદોથી ફૂડ-સેફ્ટી ટીમોને ખબર પડે છે કે ક્યાં તપાસ કરવી.")})
+L["d13_1300_soft_paneer"] = (["drop", "bowl", "cube", "eye"], "paneer", {
+ "en": ("COOKING TIP", "Keep paneer soft", "4 simple tips.", ["Soak paneer cubes in warm water for 10 minutes", "Add paneer near the end of cooking", "Simmer for 2–3 minutes; don’t overcook", "Cut thicker cubes; thin pieces dry out"], "Fresh paneer stays softer than old paneer."),
+ "hi": ("कुकिंग टिप", "पनीर नरम रखें", "4 आसान टिप्स।", ["पनीर के टुकड़े 10 मिनट गुनगुने पानी में भिगोएँ", "पनीर पकाने के आखिर में डालें", "2–3 मिनट धीमी आँच पर पकाएँ; ज़्यादा न पकाएँ", "मोटे टुकड़े काटें; पतले टुकड़े सूख जाते हैं"], "ताज़ा पनीर पुराने पनीर से ज़्यादा नरम रहता है।"),
+ "gu": ("કુકિંગ ટિપ", "પનીર નરમ રાખો", "4 સરળ ટિપ્સ.", ["પનીરના ટુકડા 10 મિનિટ નવશેકા પાણીમાં પલાળો", "પનીર રસોઈના અંતે ઉમેરો", "2–3 મિનિટ ધીમા તાપે પકાવો; વધુ ન પકાવો", "જાડા ટુકડા કાપો; પાતળા ટુકડા સુકાઈ જાય છે"], "તાજું પનીર જૂના પનીર કરતાં વધુ નરમ રહે છે.")})
 L["d14_0800_week2_recap"] = (["search", "shield", "bill", "bowl"], "magnifier", {
  "en": ("WEEK 2 RECAP", "What you learned", "this week.", ["Starch test for paneer and khoa", "What “analogue” paneer means", "4 checks for loose paneer", "How to make paneer at home"], "SRC"),
  "hi": ("दूसरे हफ़्ते का सार", "आपने क्या सीखा", "इस हफ़्ते।", ["पनीर और खोये की स्टार्च जाँच", "“एनालॉग” पनीर का मतलब", "खुले पनीर की 4 जाँचें", "घर पर पनीर कैसे बनाएँ"], "SRC"),

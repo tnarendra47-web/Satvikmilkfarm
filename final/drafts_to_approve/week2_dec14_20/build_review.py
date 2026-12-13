@@ -3,7 +3,7 @@ P = json.load(open("posts.json"))
 NOTE = {
  "d10_1300_store_paneer": "Replaces “News: fake paneer seized in raids”. A news post would need recent, verified reports; this tips card is safer.",
  "d10_1900_our_paneer": "Please confirm: is this how you make your paneer, and is paneer on sale now?",
- "d13_1300_report_paneer": "Same idea as last Sunday’s report-it post, now for paneer.",
+ "d13_1300_soft_paneer": "New topic: replaces the report-it post, which repeated the 13 Dec post.",
  "d14_1300_talk_to_us": "Replaces “Meet the founders: Charmi”. That post needs a real photo and a short quote from Charmi; send them and I’ll swap it back.",
 }
 PHOTO_NOTE = "New: realistic photo made in Canva (AI-generated, labelled on the image and in the caption)."

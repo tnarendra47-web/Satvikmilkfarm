@@ -151,16 +151,21 @@ Boil 1 litre of full-cream milk and turn off the heat. Stir in 2 tbsp lemon juic
 {SW}
 Full-cream milk delivered daily in Vapi and Valsad.
 {tags("#30DaysOfPurity","#HomemadePaneer","#Paneer")}""")
-add(13,"Sat 19 Dec","13:00","d13_1300_report_paneer","carousel",f"""
-Found suspicious paneer? Report it 📞
-Call FSSAI’s free helpline on 1800-11-2100, or use the Food Safety Connect app. Keep the pack, the bill and some of the paneer.
+add(13,"Sat 19 Dec","13:00","d13_1300_soft_paneer","carousel",f"""
+Why does paneer turn rubbery in the curry? 🤔 4 tips to keep it soft:
+1️⃣ Soak the cubes in warm water for 10 minutes
+2️⃣ Add paneer near the end of cooking
+3️⃣ Simmer for 2–3 minutes; don’t overcook
+4️⃣ Cut thicker cubes; thin pieces dry out
+Fresh paneer stays softer than old paneer.
 
-पनीर पर शक? FSSAI हेल्पलाइन 1800-11-2100 पर शिकायत करें।
-પનીર પર શંકા? FSSAI હેલ્પલાઇન 1800-11-2100 પર ફરિયાદ કરો.
+पनीर नरम रखें: गुनगुने पानी में भिगोएँ, आखिर में डालें, ज़्यादा न पकाएँ।
+પનીર નરમ રાખો: નવશેકા પાણીમાં પલાળો, અંતે ઉમેરો, વધુ ન પકાવો.
 
+Which tip did you not know? Comment 👇
 {SW}
-Food safety in Vapi and Valsad.
-{tags("#30DaysOfPurity","#FoodSafety","#Paneer")}""")
+Fresh paneer from our farm in Vapi and Valsad: WhatsApp 82007 18103.
+{tags("#30DaysOfPurity","#Paneer","#CookingTips")}""")
 add(13,"Sat 19 Dec","19:00","d13_1900_quiz4_answer","single",f"""
 Quiz answer: B, Starch ✅
 Blue means starch may be present. A home test is a first check; only a lab confirms. Did you get it right? 👇
@@ -201,7 +206,7 @@ Starch in ghee and butter, what the label should say, and 3 ghee myths. Follow s
 Desi ghee, paneer and curd in Vapi and Valsad.
 {tags("#30DaysOfPurity","#Ghee","#DesiGhee")}""")
 AIK = {"d08_0800_check5_paneer_starch","d08_1300_know_analogue","d10_0800_check6_khoa_starch","d10_1300_store_paneer",
-       "d13_0800_make_paneer","d09_1300_myth_cheap_paneer","d11_1300_myth_crumbles","d12_1300_myth_never_caught"}
+       "d13_0800_make_paneer","d13_1300_soft_paneer","d09_1300_myth_cheap_paneer","d11_1300_myth_crumbles","d12_1300_myth_never_caught"}
 for p in P:
     if p["key"] in AIK:
         i = p["caption"].rfind("#SatvikMilkFarm")
