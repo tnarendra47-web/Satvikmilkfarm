@@ -6,6 +6,9 @@ NOTE = {
  "d13_1300_report_paneer": "Same idea as last Sunday’s report-it post, now for paneer.",
  "d14_1300_talk_to_us": "Replaces “Meet the founders: Charmi”. That post needs a real photo and a short quote from Charmi; send them and I’ll swap it back.",
 }
+PHOTO_NOTE = "New: realistic photo made in Canva (AI-generated, labelled on the image and in the caption)."
+for k in ("d08_0800_check5_paneer_starch","d08_1300_know_analogue","d10_0800_check6_khoa_starch","d10_1300_store_paneer","d13_0800_make_paneer","d09_1300_myth_cheap_paneer","d11_1300_myth_crumbles","d12_1300_myth_never_caught"):
+    NOTE[k] = PHOTO_NOTE + (" " + NOTE[k] if k in NOTE else "")
 KIND = {"carousel": "Carousel · English, Hindi, Gujarati", "single": "Single image · English"}
 SLOT = {"08:00": "8 AM", "13:00": "1 PM", "19:00": "7 PM"}
 days = {}
@@ -28,7 +31,7 @@ for d, ps in days.items():
 <div class="sl">{imgs}</div>{n}{note}<pre>{html.escape(p["caption"])}</pre></article>''')
     extra = ""
     if d.startswith("Sun 20"):
-        extra = '<p class="also">Also on Sun 20 Dec: the Christmas Sambrani reel at 9 AM, already approved and scheduled.</p>'
+        extra = '<p class="also">Also on Sun 20 Dec: the Christmas Sambrani reel at 9 AM, already approved and scheduled (Instagram, Facebook and Threads).</p>'
     out.append(f'<section class="day"><h2>{d}</h2>{extra}<div class="posts">{"".join(cards)}</div></section>')
 page = open("review_template.html").read().replace("%%DAYS%%", "\n".join(out))
 open("review.html", "w").write(page)

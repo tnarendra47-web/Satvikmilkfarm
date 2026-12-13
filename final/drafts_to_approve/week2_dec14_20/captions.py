@@ -200,6 +200,12 @@ Starch in ghee and butter, what the label should say, and 3 ghee myths. Follow s
 {SW}
 Desi ghee, paneer and curd in Vapi and Valsad.
 {tags("#30DaysOfPurity","#Ghee","#DesiGhee")}""")
+AIK = {"d08_0800_check5_paneer_starch","d08_1300_know_analogue","d10_0800_check6_khoa_starch","d10_1300_store_paneer",
+       "d13_0800_make_paneer","d09_1300_myth_cheap_paneer","d11_1300_myth_crumbles","d12_1300_myth_never_caught"}
+for p in P:
+    if p["key"] in AIK:
+        i = p["caption"].rfind("#SatvikMilkFarm")
+        p["caption"] = p["caption"][:i] + "Image: AI-generated, for illustration.\n" + p["caption"][i:]
 json.dump(P, open("posts.json","w"), ensure_ascii=False, indent=1)
 for p in P:
     open(f"cap_{p['key']}.txt","w").write(p["caption"]+"\n")
