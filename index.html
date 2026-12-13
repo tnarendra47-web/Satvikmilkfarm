@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Noto+Sans+Gujarati:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--plum:#393045;--plum2:#504360;--plum3:#66567B;--lav:#DAD5E2;--lav2:#C3BACF;--gold:#C9A24B;--gold2:#D9B55F;--gold3:#AC8E5C;--ivory:#FBF6EA;--ivory2:#FBF7EF;--ink:#2d2538;--r:22px}
+:root{--plum:#393045;--plum2:#504360;--plum3:#66567B;--lav:#DAD5E2;--lav2:#C3BACF;--gold:#C9A24B;--gold2:#D9B55F;--gold3:#AC8E5C;--gold4:#7D6224;--ivory:#FBF6EA;--ivory2:#FBF7EF;--ink:#2d2538;--r:22px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:Poppins,system-ui,sans-serif;color:var(--ink);background:var(--ivory);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -37,7 +37,7 @@ svg.i{width:1em;height:1em;flex:none}
 h1,h2,h3{font-family:Poppins,sans-serif;color:var(--plum);line-height:1.15}
 .wrap{max-width:1160px;margin:0 auto;padding:0 22px}
 section{padding:92px 0;position:relative}
-.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold3);font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold4);font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:10px}
 .eyebrow:before{content:"";width:28px;height:1.5px;background:var(--gold)}
 .sec-head{max-width:660px;margin-bottom:44px}
 .sec-head.center{margin-inline:auto;text-align:center}.sec-head.center .eyebrow{justify-content:center}
@@ -71,7 +71,7 @@ header.sc .nav .medal{width:64px;height:64px;margin-bottom:-14px}
 .nav ul{display:flex;gap:26px;list-style:none;margin-left:auto;font-size:14px;font-weight:500}
 .nav ul a{position:relative;padding:6px 0}.nav ul a:after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--gold);transition:width .25s}.nav ul a:hover:after{width:100%}
 .nav .soc{display:flex;gap:8px}
-.soc{display:flex;gap:8px}.soc a{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--lav2);display:grid;place-items:center;color:var(--plum);font-size:18px;transition:all .2s;background:#fff}
+.soc{display:flex;gap:8px}.soc a{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--lav2);display:grid;place-items:center;color:var(--plum);font-size:18px;transition:all .2s;background:#fff}
 .soc a:hover{background:var(--plum);color:var(--gold2);transform:translateY(-3px);border-color:var(--plum)}
 .nav .btn{min-height:44px;padding:0 20px;font-size:14px}
 @media(max-width:980px){.nav ul,.nav .soc{display:none}.nav .btn{margin-left:auto}}
@@ -107,6 +107,7 @@ header.sc .nav .medal{width:64px;height:64px;margin-bottom:-14px}
 /* stats */
 .stats{margin-top:-62px;padding:0;z-index:6}
 .mdiv:has(+ .stats){margin-bottom:62px}
+:is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid var(--gold);outline-offset:3px;box-shadow:0 0 0 2px var(--plum)}
 .stats .row{background:linear-gradient(135deg,var(--plum),var(--plum2));border-radius:28px;display:grid;grid-template-columns:repeat(4,1fr);padding:30px 14px;color:#fff;box-shadow:0 24px 50px rgba(57,48,69,.3);border:1px solid var(--gold3)}
 .stat{text-align:center;padding:6px 10px;border-right:1px solid rgba(255,255,255,.14)}.stat:last-child{border:0}
 .stat b{display:block;font:700 clamp(27px,3.5vw,40px) Poppins,sans-serif;color:var(--gold2)}
@@ -239,7 +240,7 @@ details p{padding:0 0 20px;color:#5b5068;font-size:14.5px}
 .cl{display:grid;gap:16px}.cl a,.cl div{display:flex;gap:14px;align-items:flex-start;font-size:15px}
 .cl svg{font-size:22px;color:var(--gold3);margin-top:3px}
 .fssai{display:inline-flex!important;width:fit-content;gap:12px;align-items:center;border:1.5px solid var(--gold);background:#fff;border-radius:16px;padding:12px 18px;margin-top:6px}
-.fssai b{font-size:12px;letter-spacing:.14em;color:var(--gold3);text-transform:uppercase;display:block}.fssai span{font:700 18px Poppins;color:var(--plum);letter-spacing:.04em}
+.fssai b{font-size:12px;letter-spacing:.14em;color:var(--gold4);text-transform:uppercase;display:block}.fssai span{font:700 18px Poppins;color:var(--plum);letter-spacing:.04em}
 @media(max-width:860px){.cgrid{grid-template-columns:1fr}}
 footer.site{background:#2b2336;color:var(--lav);padding:46px 0 90px;font-size:13px}
 footer.site .row{display:flex;gap:26px;flex-wrap:wrap;align-items:center;justify-content:space-between}
@@ -601,7 +602,7 @@ html,body{overflow-x:clip}.dust{overflow:hidden;max-width:100vw}
 <div class="gs-grid"><div class="stage2 rv-z" id="fstage"><div class="mnd bigm" data-mnd="view spin" id="fmnd"></div><div class="disc2"></div><div class="fground"></div><img class="fcow" id="fcow" src="img/a-gir.webp" alt="Gir cow"><svg class="hay" id="fhay" viewBox="0 0 120 70" aria-hidden="true"><path d="M8 62c10-28 22-42 52-48 30 6 42 20 52 48z" fill="#d9b55f"/><path d="M20 62c8-20 18-32 40-38M40 62c6-14 12-24 24-32M70 62c4-12 10-20 20-26M95 62c2-8 6-14 12-18" stroke="#a8741f" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M52 18l-6-12M62 14l2-12M72 18l8-10" stroke="#8fb24a" stroke-width="3" stroke-linecap="round"/></svg><div class="scount"><span data-i18n="seva_count">Handfuls offered on this page</span>: <b id="fcount">0</b></div></div>
 <div class="panel rv-r"><div class="lab" data-i18n="seva_pick">Choose a cow</div><div class="chips" id="fcows"><button class="chip2" data-a="gir" aria-pressed="true" data-i18n="an_gir">Gir Cow</button><button class="chip2" data-a="hf" aria-pressed="false" data-i18n="an_hf">HF Cow</button><button class="chip2" data-a="jersey" aria-pressed="false" data-i18n="an_jersey">Jersey Cow</button><button class="chip2" data-a="buffalo" aria-pressed="false" data-i18n="an_buffalo">Buffalo</button></div>
 <div class="lab" data-i18n="seva_when">When?</div><div class="chips" id="fwhen"><button class="chip2" data-w="morning" aria-pressed="true" data-i18n="w_morning">One time: morning</button><button class="chip2" data-w="evening" aria-pressed="false" data-i18n="w_evening">One time: evening</button><button class="chip2" data-w="day" aria-pressed="false" data-i18n="w_day">Full day (morning and evening)</button></div>
-<div class="lab" data-i18n="seva_amount">Amount you would like to give (₹)</div><div class="amt"><button id="fminus" aria-label="Less">−</button><input id="famt" type="number" min="1" step="1" value="251" inputmode="numeric"><button id="fplus" aria-label="More">+</button></div><div class="chips" id="fchips"><button class="chip2" data-v="101" aria-pressed="false">₹101</button><button class="chip2" data-v="251" aria-pressed="true">₹251</button><button class="chip2" data-v="501" aria-pressed="false">₹501</button><button class="chip2" data-v="1001" aria-pressed="false">₹1,001</button></div>
+<div class="lab" data-i18n="seva_amount">Amount you would like to give (₹)</div><div class="amt"><button id="fminus" aria-label="Less">−</button><input aria-label="Amount in rupees" id="famt" type="number" min="1" step="1" value="251" inputmode="numeric"><button id="fplus" aria-label="More">+</button></div><div class="chips" id="fchips"><button class="chip2" data-v="101" aria-pressed="false">₹101</button><button class="chip2" data-v="251" aria-pressed="true">₹251</button><button class="chip2" data-v="501" aria-pressed="false">₹501</button><button class="chip2" data-v="1001" aria-pressed="false">₹1,001</button></div>
 <div class="pbtn"><button class="btn gold" id="foffer"><span data-i18n="seva_offer">Offer fodder</span></button><a class="btn wa" id="fwa" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg><span data-i18n="seva_wa">Confirm on WhatsApp</span></a></div>
 <p class="fine" data-i18n="seva_fine">We take no margin on feed. You pay only what we pay in the market. You are also free to buy the feed from the market yourself and feed the animals in person at the farm.</p></div></div>
 <div class="own" id="own"><div class="gs-head" style="margin-bottom:0"><div class="eyebrow rv-up" data-i18n="seva_eyebrow">Gau Seva</div><h2 class="rv-up" data-i18n="own_title">Own a cattle with Satvik</h2><p class="rv-up" data-i18n="own_sub">Choose a cow, give her a name and visit her at the farm.</p></div>
