@@ -264,3 +264,21 @@ body.royal .bd-conatact__info-icon span,body.royal .bd-conatact__info-icon{backg
 html body.royal .bd-conatact__info .bd-conatact__info-icon{background-image:radial-gradient(circle at 32% 26%,#fff,#FFF6DA 60%,#F2D893)!important;background-color:#FFF6DA!important}
 html body.royal .bd-conatact__info .bd-conatact__info-icon{background:none!important;border:0!important;box-shadow:none!important;width:120px;height:120px;display:inline-grid;place-items:center}
 body.royal .bd-conatact__info-icon img{width:96px;height:96px;filter:drop-shadow(0 10px 12px rgba(122,84,16,.38))}
+
+/* blog banner = same plum and gold banner as every other inner page */
+html body.royal .satvik-blog-hero{background:linear-gradient(135deg,#2b2236 0%,#393045 55%,#504360 100%)!important;position:relative;overflow:hidden;padding:70px 0!important;border-bottom:3px solid #C9A24B!important}
+html body.royal .satvik-blog-hero:after{content:"";position:absolute;right:-90px;top:50%;width:420px;height:420px;transform:translateY(-50%);background:url(/img/mandala.webp) center/contain no-repeat;opacity:.16;pointer-events:none}
+html body.royal .satvik-blog-hero .container{position:relative;z-index:1}
+html body.royal .satvik-blog-hero h1{color:#fff!important;font-weight:700}
+html body.royal .satvik-blog-hero p,html body.royal .satvik-blog-hero .satvik-blog-meta,html body.royal .satvik-blog-hero p.mb-2{color:rgba(255,255,255,.82)!important}
+html body.royal .satvik-blog-hero a,html body.royal .satvik-blog-hero p.mb-2 a{color:#D9B55F!important}
+
+/* logo: no disc, white outline built into the artwork, same on every page */
+html body .medal,html body .rhd .medal,html body .rft .medal,html body footer.site .medal{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important}
+html body .medal:before{display:none!important}
+html body .medal img,html body .rhd .medal img,html body .rft .medal img{width:100%!important;height:100%!important;margin:0!important;object-fit:contain!important;filter:drop-shadow(0 3px 8px rgba(57,48,69,.35))}
+html body .rhd .medal{width:68px;height:68px}
+html body .rft .medal{width:92px;height:92px}
+html body .nav .medal{width:92px;height:92px}
+html body header.sc .nav .medal{width:68px;height:68px}
+html body footer.site .medal{width:96px;height:96px}
