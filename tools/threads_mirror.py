@@ -81,7 +81,7 @@ def main():
     done = {x["ig_id"] for x in q}
     fbcap = {x["ig_id"]: x["caption"] for x in json.load(open(FBQ)) if x.get("caption") and not x["caption"].startswith("(")}
     media = req(f"{FB}/{IG}/media?fields=id,media_type,media_url,timestamp,caption&limit=100")["data"]
-    done = {x["ig_id"] for x in q if not x.get("failed") or x["failed"] >= 3}
+    done = {x["ig_id"] for x in q if x.get("threads_id") or not x.get("failed") or x["failed"] >= 3}
     new = [m for m in reversed(media) if m["id"] not in done]
     # Threads blocks new accounts that post many times in a row ("action is blocked", 8 Dec):
     # copy at most 2 per run (3 runs a day), oldest first, and stop the run at the first block.
