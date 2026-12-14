@@ -144,9 +144,19 @@
   </url>
   <url>
     <loc>https://satvikmilkfarm.com/blog/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://satvikmilkfarm.com/blog/why-milk-curdles-when-boiled-how-to-prevent.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://satvikmilkfarm.com/assets/img/og/og-milk-curdling.jpg</image:loc>
+      <image:caption>Why milk curdles when boiled and how to prevent it</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://satvikmilkfarm.com/blog/monthly-milk-curd-budget-family-vapi-valsad.html</loc>
