@@ -25,6 +25,7 @@ Everything decided, made and still pending, in one place. Every file listed here
 | 10 | **Sambrani box print** | Fix the typos: "PUOF", "MATUDAL / TRADITONAL / DINIRE ABOMA", "DAXI", and the unreadable side labels |
 | 11 | **Brochure carousel** (4 slides + caption, ready in drafts_to_approve) | Approve it for Instagram and Facebook, and say whether to also add it as a highlight and a pinned FB album |
 | 12 | **Realistic (live-action) versions of Day 1, Day 2 and ghee** | Prompts: plans/REALISTIC_VIDEO_PROMPTS.md (19 shots). Pick a route: Google Flow free credits (about 5 clips a day; you generate and upload d1_s1.mp4 and so on), MagicLight (already paid; you generate), phone shoot (most believable, no AI label), or Veo via the Gemini API (paid, roughly $5–15; I generate after you turn on billing and add the key through the secure form). The Gemini API has no free tier for Veo |
+| 14 | **Reference reel saved for later** (owner, 15 Dec): https://www.instagram.com/reel/DecqtaxhZmb/ | Pending task, not started. Tell me when to pick it up and what to make from it (e.g. "similar video for Satvik", keep its music). To view it, I import it through vidIQ (free, needs your OK once) |
 | 13 | **Older open items** | Kavish's original-quality clips; FB video file 1EcRBQtbbP; paused posts 05/06/07; comment-hunt post links; whether the Panchayat reel's music gets muted for copyright |
 
 ## 2. What's running on its own
