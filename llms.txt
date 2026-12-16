@@ -84,4 +84,5 @@ Prices can change; the shop page is the source of truth.
 
 ## Optional
 
+- [Terms & conditions](https://satvikmilkfarm.com/terms.html): orders confirmed on WhatsApp, delivery in Vapi and Valsad, monthly billing, freshness and returns
 - [Sitemap](https://satvikmilkfarm.com/sitemap.xml)
