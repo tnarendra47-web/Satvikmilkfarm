@@ -1,0 +1,2 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1350}});
+await p.goto('file://'+__dirname+'/post.html');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(800);console.log(await p.evaluate(()=>[...document.fonts].map(f=>f.status).join(',')));await p.screenshot({path:__dirname+'/ghee_sold_out.png'});await b.close();})();
