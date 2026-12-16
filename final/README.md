@@ -11,6 +11,9 @@ Everything decided, made and still pending, in one place. Every file listed here
 
 ## 1. Waiting on you
 
+- **YouTube (16 Dec):** connect the channel in vidIQ (link sent in chat). After that, every reel also goes up as a public YouTube Short at the same time as Instagram.
+
+
 | # | What | What I need from you |
 |---|---|---|
 | 1 | **Realistic AI ghee video** (Canva, from the AI still at canva.com/M/MAHc3Hq_OTQ) | Reply "continue" (it uses your Canva AI limit) or ask for a different model |
