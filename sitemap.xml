@@ -144,9 +144,19 @@
   </url>
   <url>
     <loc>https://satvikmilkfarm.com/blog/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://satvikmilkfarm.com/blog/how-to-make-gajar-halwa-at-home.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://satvikmilkfarm.com/assets/img/og/og-buffalo-milk.jpg</image:loc>
+      <image:caption>How to make gajar halwa at home</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://satvikmilkfarm.com/blog/how-to-store-ghee-at-home.html</loc>
