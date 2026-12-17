@@ -271,7 +271,10 @@
     var page = document.getElementById("satvik-cart-page");
     if (!page) return;
     if (!cart.length) {
-      page.innerHTML = '<p>Your cart is empty.</p><a class="satvik-add-cart" href="/shop.html">Browse the shop</a>';
+      page.innerHTML =
+        '<div class="satvik-state-box"><h2>Your cart is empty</h2>' +
+        "<p>Nothing added yet. Fresh Gir cow milk, ghee, curd and paneer are a tap away, delivered in Vapi, Valsad and Pardi.</p>" +
+        '<a class="satvik-add-cart" href="/shop.html">Browse the shop</a></div>';
       return;
     }
     var rows = cart.map(function (item) {
@@ -336,16 +339,18 @@
     var form = document.getElementById("satvik-checkout");
     if (!form) return null;
     var data = {
-      name: form.name.value.trim(),
-      phone: form.phone.value.trim(),
-      address: form.address.value.trim(),
-      area: form.area.value.trim(),
-      date: form.deliveryDate.value,
-      slot: form.timeSlot.value,
-      note: form.note.value.trim()
+      name: form.elements.name.value.trim(),
+      phone: form.elements.phone.value.trim(),
+      address: form.elements.address.value.trim(),
+      area: form.elements.area.value.trim(),
+      date: form.elements.deliveryDate.value,
+      slot: form.elements.timeSlot.value,
+      note: form.elements.note.value.trim()
     };
     data.delivery = [data.date, data.slot].filter(Boolean).join(", ");
-    data.ok = Boolean(data.name && data.phone && data.address && data.area && data.delivery && readCart().length);
+    data.ok = Boolean(readCart().length) && CHECK_FIELDS.every(function (name) {
+      return !fieldProblem(name, data);
+    });
     return data;
   }
 
@@ -356,21 +361,131 @@
     if (error) error.textContent = message || "";
   }
 
-  function validateCheckout(form, data) {
-    var valid = true;
-    function check(name, ok, message) {
-      showFieldError(form, name, ok ? "" : message);
-      if (!ok) valid = false;
+  function digitsOf(value) {
+    return String(value || "").replace(/\D/g, "");
+  }
+
+  function phoneProblem(value) {
+    var digits = digitsOf(value);
+    if (!digits) return "Enter your mobile number, like 98765 43210.";
+    if (digits.length === 12 && digits.indexOf("91") === 0) digits = digits.slice(2);
+    if (digits.length === 11 && digits.charAt(0) === "0") digits = digits.slice(1);
+    if (digits.length !== 10) return "Mobile numbers have 10 digits. You entered " + digits.length + ". Example: 98765 43210.";
+    if (!/^[6-9]/.test(digits)) return "Indian mobile numbers start with 6, 7, 8 or 9. Example: 98765 43210.";
+    return "";
+  }
+
+  function areaProblem(value) {
+    var text = String(value || "").trim();
+    if (!text) return "Enter your area or pincode, like Chala, Vapi or 396191.";
+    if (/^\d+$/.test(text) && text.length !== 6) return "Pincodes have 6 digits. Example: 396191.";
+    return "";
+  }
+
+  function todayIso() {
+    var d = new Date();
+    d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+    return d.toISOString().slice(0, 10);
+  }
+
+  function fieldProblem(name, data) {
+    if (name === "name") {
+      if (!data.name) return "Enter your name so we know who the order is for.";
+      if (data.name.length < 2) return "Enter your full name, like Priya Patel.";
+      return "";
     }
-    check("name", data.name, "Enter your name.");
-    check("phone", data.phone, "Enter your phone number.");
-    check("address", data.address, "Enter the delivery address.");
-    check("area", data.area, "Enter the area or pincode.");
-    check("deliveryDate", data.delivery, "Choose a delivery date or a time slot.");
+    if (name === "phone") return phoneProblem(data.phone);
+    if (name === "address") {
+      if (!data.address) return "Enter the delivery address: house or flat, building and street.";
+      if (data.address.length < 8) return "Add a little more detail, like the flat number, building and street.";
+      return "";
+    }
+    if (name === "area") return areaProblem(data.area);
+    if (name === "deliveryDate") {
+      if (data.date && data.date < todayIso()) return "That date has passed. Choose today or a later date.";
+      if (!data.delivery) return "Choose a delivery date or a time slot.";
+      return "";
+    }
+    return "";
+  }
+
+  var CHECK_FIELDS = ["name", "phone", "address", "area", "deliveryDate"];
+
+  function validateCheckout(form, data) {
+    var firstBad = null;
+    CHECK_FIELDS.forEach(function (name) {
+      var problem = fieldProblem(name, data);
+      showFieldError(form, name, problem);
+      if (problem && !firstBad) firstBad = form.elements[name];
+    });
     var cartError = form.querySelector("[data-error-for='cart']");
-    if (cartError) cartError.textContent = readCart().length ? "" : "Add at least one product before placing an order.";
-    if (!readCart().length) valid = false;
-    return valid;
+    var empty = !readCart().length;
+    if (cartError) cartError.textContent = empty ? "Your cart is empty. Add at least one product before placing an order." : "";
+    if (empty && !firstBad) firstBad = cartError;
+    if (firstBad && firstBad.focus) {
+      if (firstBad === cartError) cartError.setAttribute("tabindex", "-1");
+      firstBad.focus();
+    }
+    return !firstBad;
+  }
+
+  function renderCheckoutEmpty() {
+    var form = document.getElementById("satvik-checkout");
+    if (!form) return;
+    var box = document.getElementById("satvik-checkout-empty");
+    var empty = !readCart().length;
+    if (!empty) {
+      if (box) box.remove();
+      var cartError = form.querySelector("[data-error-for='cart']");
+      if (cartError) cartError.textContent = "";
+      return;
+    }
+    if (box) return;
+    box = document.createElement("div");
+    box.id = "satvik-checkout-empty";
+    box.className = "satvik-state-box";
+    box.innerHTML =
+      "<h2>Your cart is empty</h2>" +
+      "<p>Add milk, ghee, curd or paneer from the shop, then come back here to order on WhatsApp.</p>" +
+      '<a class="satvik-add-cart" href="/shop.html">Browse the shop</a>';
+    form.parentNode.insertBefore(box, form);
+  }
+
+  function showOrderSuccess(form, data, url) {
+    var cart = readCart();
+    var box = document.getElementById("satvik-order-done");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "satvik-order-done";
+      box.className = "satvik-state-box satvik-success";
+      box.setAttribute("role", "status");
+      box.setAttribute("tabindex", "-1");
+      form.parentNode.insertBefore(box, form);
+    }
+    box.innerHTML =
+      "<h2>Your order is ready in WhatsApp</h2>" +
+      "<p><b>One step left:</b> press <b>Send</b> in WhatsApp to place it. We reply there to confirm the final price and delivery time.</p>" +
+      "<ul>" +
+      "<li>" + itemCount(cart) + (itemCount(cart) === 1 ? " item" : " items") + ", subtotal " + escapeHtml(formatSubtotal(cart)) + "</li>" +
+      "<li>Deliver to: " + escapeHtml(data.address) + ", " + escapeHtml(data.area) + "</li>" +
+      "<li>When: " + escapeHtml(data.delivery) + "</li>" +
+      "</ul>" +
+      '<div class="satvik-state-actions">' +
+      '<a class="satvik-add-cart" href="' + escapeHtml(url) + '" target="_blank" rel="noopener">Open WhatsApp again</a>' +
+      '<a class="satvik-add-cart satvik-secondary" href="/shop.html">Continue shopping</a>' +
+      '<button type="button" class="satvik-add-cart satvik-secondary" data-satvik-clear>Start a new order</button>' +
+      "</div>" +
+      '<p class="satvik-note">Your cart stays saved until you start a new order.</p>';
+    var clear = box.querySelector("[data-satvik-clear]");
+    clear.addEventListener("click", function () {
+      writeCart([]);
+      box.remove();
+      form.reset();
+      CHECK_FIELDS.forEach(function (name) {
+        showFieldError(form, name, "");
+      });
+    });
+    box.focus();
   }
 
   function refreshCheckoutLink() {
@@ -395,8 +510,31 @@
     var link = document.getElementById("satvik-place-order");
     if (!form || !link || form.dataset.satvikBound) return;
     form.dataset.satvikBound = "true";
-    form.addEventListener("input", refreshCheckoutLink);
+    if (form.elements.deliveryDate) form.elements.deliveryDate.min = todayIso();
+    link.setAttribute("target", "_blank");
+    link.setAttribute("rel", "noopener");
+    form.addEventListener("input", function (event) {
+      var name = event.target && event.target.name;
+      if (name === "timeSlot") name = "deliveryDate";
+      if (CHECK_FIELDS.indexOf(name) !== -1 && event.target.getAttribute("aria-invalid") === "true") {
+        showFieldError(form, name, fieldProblem(name, readCheckout()));
+      }
+      refreshCheckoutLink();
+    });
     form.addEventListener("change", refreshCheckoutLink);
+    form.addEventListener(
+      "blur",
+      function (event) {
+        var name = event.target && event.target.name;
+        if (CHECK_FIELDS.indexOf(name) === -1 || !String(event.target.value || "").trim()) return;
+        showFieldError(form, name, fieldProblem(name, readCheckout()));
+      },
+      true
+    );
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      link.click();
+    });
     link.addEventListener("click", function (event) {
       var data = readCheckout();
       if (!validateCheckout(form, data)) {
@@ -404,8 +542,23 @@
         refreshCheckoutLink();
         return;
       }
-      link.href = whatsappUrl(buildMessage(readCart(), data));
-      link.dataset.orderUrl = link.href;
+      if (navigator.onLine === false) {
+        event.preventDefault();
+        var cartError = form.querySelector("[data-error-for='cart']");
+        if (cartError) {
+          cartError.textContent = "You're offline, and WhatsApp needs the internet to send your order. Your cart and details are saved. Try again once you're connected.";
+          cartError.setAttribute("tabindex", "-1");
+          cartError.focus();
+        }
+        if (window.SatvikStates) window.SatvikStates.showOffline();
+        return;
+      }
+      var url = whatsappUrl(buildMessage(readCart(), data));
+      link.href = url;
+      link.dataset.orderUrl = url;
+      setTimeout(function () {
+        showOrderSuccess(form, data, url);
+      }, 300);
     });
     refreshCheckoutLink();
   }
@@ -470,6 +623,7 @@
     var cart = readCart();
     renderMini(cart);
     renderPage(cart);
+    renderCheckoutEmpty();
     refreshCheckoutLink();
   }
 

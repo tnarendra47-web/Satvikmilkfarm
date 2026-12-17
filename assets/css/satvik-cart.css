@@ -282,3 +282,87 @@
     text-align: left;
   }
 }
+
+/* Screen states: empty, success, loading */
+.satvik-state-box {
+  margin: 0 0 24px;
+  padding: 22px;
+  border: 1px solid #e5dfd3;
+  border-radius: 12px;
+  background: #fffdf8;
+}
+
+.satvik-state-box h2 {
+  margin: 0 0 8px;
+  font-size: 22px;
+}
+
+.satvik-state-box p {
+  margin: 0 0 12px;
+}
+
+.satvik-state-box ul {
+  margin: 0 0 14px;
+  padding-left: 18px;
+  list-style: disc;
+}
+
+.satvik-success {
+  border-color: #a5d6a7;
+  background: #f1f8f1;
+}
+
+.satvik-success:focus {
+  outline: 3px solid #1b5e20;
+  outline-offset: 2px;
+}
+
+.satvik-state-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.satvik-state-actions .satvik-add-cart {
+  margin-top: 0;
+  text-decoration: none;
+}
+
+.satvik-add-cart.satvik-secondary {
+  background: #fff;
+  color: #1b5e20;
+  border: 2px solid #4caf50;
+}
+
+.satvik-add-cart.satvik-secondary:hover {
+  background: #eef6ee;
+  color: #1b5e20;
+}
+
+.satvik-skeleton {
+  display: grid;
+  gap: 14px;
+}
+
+.satvik-skeleton span {
+  display: block;
+  height: 96px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #f1ede6 25%, #e7e1d6 37%, #f1ede6 63%);
+  background-size: 400% 100%;
+  animation: satvikShimmer 1.4s ease infinite;
+}
+
+.satvik-skeleton span:last-child {
+  height: 44px;
+  width: 40%;
+}
+
+@keyframes satvikShimmer {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .satvik-skeleton span { animation: none; }
+}

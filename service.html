@@ -744,7 +744,12 @@
                (function(){var f=document.getElementById('satvik-appointment');if(!f)return;var d=f.querySelector('[name=date]');if(d)d.min=new Date().toISOString().slice(0,10);
                f.addEventListener('submit',function(e){e.preventDefault();if(!f.reportValidity())return;var v=function(n){return (f.elements[n].value||'').trim()};
                var t='Hi Satvik, I would like to book an appointment.\nName: '+v('name')+'\nPhone: '+v('phone')+(v('email')?'\nEmail: '+v('email'):'')+'\nPreferred date: '+v('date');
-               window.open('https://wa.me/918200718103?text='+encodeURIComponent(t),'_blank','noopener');});})();
+               window.open('https://wa.me/918200718103?text='+encodeURIComponent(t),'_blank','noopener');
+               var ok=document.getElementById('satvik-appt-ok');if(!ok){ok=document.createElement('p');ok.id='satvik-appt-ok';ok.setAttribute('role','status');ok.style.cssText='margin-top:16px;padding:12px 14px;border-radius:8px;background:#f1f8f1;border:1px solid #a5d6a7;color:#1b5e20';f.appendChild(ok);}
+               ok.textContent='Your request is ready in WhatsApp. Press Send there, and we will reply to confirm a time for '+v('date')+'.';});
+               var msgs={name:'Enter your full name, like Priya Patel.',phone:'Enter a 10-digit mobile number, like 98765 43210.',email:'Check the email address. It needs an @ and a domain, like name@gmail.com.',date:'Choose today or a later date.'};
+               [].forEach.call(f.elements,function(el){if(!msgs[el.name])return;el.addEventListener('invalid',function(){el.setCustomValidity('');if(!el.validity.valid)el.setCustomValidity(msgs[el.name]);});el.addEventListener('input',function(){el.setCustomValidity('');});});
+               })();
                </script>
             </div>
          </div>
@@ -813,5 +818,6 @@
    <script src="assets/js/main.js"></script>
      <script src="assets/js/satvik-cart.js"></script>
   <script src="/assets/js/royal.js" defer></script>
+<script src="/assets/js/satvik-states.js" defer></script>
 </body>
 </html>
