@@ -697,13 +697,13 @@
       <div class="row">
          <div class="col-lg-6">
             <div class="bd-cta__left-wrapper mb-60">
-               <form action="#">
+               <form id="satvik-appointment" action="https://wa.me/918200718103" method="get">
                   <div class="row">
                      <div class="col-lg-6">
                         <div class="bd-cta__input-item mb-30">
                            <h5 class="bd-cta__input-title">full name</h5>
                            <div class="bd-cta__input">
-                              <input type="text" placeholder="your name">
+                              <input type="text" name="name" placeholder="your name" autocomplete="name" required minlength="2" aria-label="Full name">
                               <i class="fa-solid fa-user"></i>
                            </div>
                         </div>
@@ -712,7 +712,7 @@
                         <div class="bd-cta__input-item mb-30">
                            <h5 class="bd-cta__input-title">email address</h5>
                            <div class="bd-cta__input">
-                              <input type="text" placeholder="your email">
+                              <input type="email" name="email" placeholder="your email" autocomplete="email" aria-label="Email address">
                               <i class="fa-solid fa-envelope-open"></i>
                            </div>
                         </div>
@@ -721,7 +721,7 @@
                         <div class="bd-cta__input-item mb-30">
                            <h5 class="bd-cta__input-title">phone number</h5>
                            <div class="bd-cta__input">
-                              <input type="text" placeholder="your phone">
+                              <input type="tel" name="phone" placeholder="your phone" autocomplete="tel" inputmode="tel" required pattern="[0-9+ ()-]{10,15}" aria-label="Phone number">
                               <i class="fa-solid fa-phone"></i>
                            </div>
                         </div>
@@ -730,16 +730,22 @@
                         <div class="bd-cta__input-item mb-30">
                            <h5 class="bd-cta__input-title">date & time</h5>
                            <div class="bd-cta__input">
-                              <input type="date" aria-label="Preferred date">
+                              <input type="date" name="date" aria-label="Preferred date" required>
                               <i class="fa-solid fa-calendar-days"></i>
                            </div>
                         </div>
                      </div>
                   </div>
+                  <div class="bd-cta__btn mt-10">
+                     <button type="submit" class="bd-theme__btn-2">get appointment on WhatsApp</button>
+                  </div>
                </form>
-               <div class="bd-cta__btn mt-10">
-                  <a class="bd-theme__btn-2" href="contact.html">get appointment</a>
-               </div>
+               <script>
+               (function(){var f=document.getElementById('satvik-appointment');if(!f)return;var d=f.querySelector('[name=date]');if(d)d.min=new Date().toISOString().slice(0,10);
+               f.addEventListener('submit',function(e){e.preventDefault();if(!f.reportValidity())return;var v=function(n){return (f.elements[n].value||'').trim()};
+               var t='Hi Satvik, I would like to book an appointment.\nName: '+v('name')+'\nPhone: '+v('phone')+(v('email')?'\nEmail: '+v('email'):'')+'\nPreferred date: '+v('date');
+               window.open('https://wa.me/918200718103?text='+encodeURIComponent(t),'_blank','noopener');});})();
+               </script>
             </div>
          </div>
          <div class="col-lg-6">
