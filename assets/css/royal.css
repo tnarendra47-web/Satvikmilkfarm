@@ -288,3 +288,11 @@ html body .medal{position:relative!important}
 html body .medal:after{content:"\2122";position:absolute;right:-8px;bottom:6px;font:700 13px/1 Poppins,sans-serif;color:#C9A24B;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff;pointer-events:none}
 html body .rft .medal:after,html body footer .medal:after{font-size:15px;right:-10px;text-shadow:0 0 3px #393045}
 .rft .soc svg{display:block}
+/* shrink-wrap the logo box to the image so the TM sits right after "milk farm" */
+html body .rhd .medal,html body .rft .medal{height:auto!important;line-height:0}
+html body .rhd .medal img,html body .rft .medal img{height:auto!important}
+html body .rft .medal:after,html body footer .medal:after{right:-12px;bottom:3px}
+html body .rhd .medal:after{right:-9px;bottom:2px}
+html body .rhd .medal img,html body .rft .medal img{display:block!important}
+html body .rft .medal{width:92px}
+html body .rft .medal,html body .rhd .medal{padding:0!important}
