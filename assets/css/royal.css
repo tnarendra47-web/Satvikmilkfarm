@@ -282,3 +282,9 @@ html body .rft .medal{width:92px;height:92px}
 html body .nav .medal{width:92px;height:92px}
 html body header.sc .nav .medal{width:68px;height:68px}
 html body footer.site .medal{width:96px;height:96px}
+
+/* trade mark symbol beside the logo (registration filed) */
+html body .medal{position:relative!important}
+html body .medal:after{content:"\2122";position:absolute;right:-8px;bottom:6px;font:700 13px/1 Poppins,sans-serif;color:#C9A24B;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff;pointer-events:none}
+html body .rft .medal:after,html body footer .medal:after{font-size:15px;right:-10px;text-shadow:0 0 3px #393045}
+.rft .soc svg{display:block}
