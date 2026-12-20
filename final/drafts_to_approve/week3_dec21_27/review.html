@@ -1,0 +1,223 @@
+<title>Week 3 post approval</title>
+<meta name="claude:search" content="A review page for one week of Instagram posts for a dairy farm: 21 posts across seven days, three a day at 8 AM, 1 PM and 7 PM. Each post shows its slides in a swipeable row and its exact caption, so the owner can approve the whole week at once. Plum and gold cards, like a printed weekly content calendar.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an approval sheet for the owner
+   IDEA a printed weekly content calendar, one row per day
+   PICTURE the posts themselves, slides in a swipe row
+   COLOUR ivory ground, plum ink, gold accent (Satvik brand)
+   TYPE Poppins throughout
+   LAYOUT header band with the ask, then day rows of three post cards; one column on phones */
+:root{color-scheme:light dark;--bg:light-dark(#FBF6EA,#1c1724);--card:light-dark(#ffffff,#2a2234);--ink:light-dark(#393045,#f3ede0);--soft:light-dark(#6a5d7c,#c9bfd6);--gold:#C9A24B;--plum:#393045;--line:light-dark(#e6dcc4,#43395099)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;margin:0;overflow-x:clip}
+.top{background:var(--plum);color:#FBF6EA;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 36px);padding-bottom:32px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;letter-spacing:-.02em;margin:0 0 10px;max-width:22ch}
+.top p{margin:0;max-width:62ch;color:#e9e1f0}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:20px}
+.facts div{font-size:14px;color:#d8cfe3}.facts b{display:block;font-size:26px;color:var(--gold);line-height:1.1}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));padding-block:24px 56px}
+.checks{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:28px}
+.checks h2{font-size:18px;margin:0 0 6px}.checks ul{margin:0;padding-left:20px}.checks li{margin:4px 0}
+.day{border-top:3px solid var(--gold);padding-top:14px;margin-top:30px}
+.day h2{font-size:24px;margin:0 0 12px;letter-spacing:-.01em}
+.also{margin:-4px 0 12px;color:var(--soft);font-size:15px}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column}
+.post header{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.post header b{font-size:20px;color:var(--plum);background:var(--gold);border-radius:8px;padding:0 10px;white-space:nowrap}
+.post header span{font-size:13px;color:var(--soft);text-align:right}
+.sl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;border-radius:10px}
+.sl img{flex:0 0 100%;width:100%;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:start;border-radius:10px;display:block}
+.cnt{font-size:13px;color:var(--soft);margin-top:6px}
+.note{background:light-dark(#fff4d6,#3a3020);border-left:4px solid var(--gold);padding:8px 12px;border-radius:8px;font-size:14px;margin:10px 0 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13.5px/1.5 Poppins,system-ui,sans-serif;background:light-dark(#faf7f0,#211b29);border-radius:10px;padding:10px 12px;margin:10px 0 0;flex:1}
+.extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.extras img{width:100%;border-radius:10px;display:block;max-height:520px;object-fit:cover}
+@media(max-width:980px){.posts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.posts,.extras{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="top">
+<h1>Week 3 posts, 21–27 Dec: approve the whole week</h1>
+<p>Ghee and butter week of 30 Days of Purity. 21 posts, 3 a day. Reply “approved” in the chat, or tell me which posts to change, and I’ll schedule all of them at once.</p>
+<div class="facts"><div><b>21</b>posts</div><div><b>16</b>3-language carousels</div><div><b>5</b>English quizzes and poll</div><div><b>8 AM · 1 PM · 7 PM</b>IST</div></div>
+</div>
+<main class="wrap">
+<div class="checks"><h2>Before you approve</h2><ul>
+<li>Every slide passed the layout check, and I looked at each one.</li>
+<li>Home tests are from FSSAI DART, each with “A home test is a first check; only a lab confirms.”</li>
+<li>Please check the Hindi and Gujarati wording: the translations are mine.</li>
+<li><b>No food photos this week.</b> Canva’s AI credits ran out after one preview image, and Pexels search is blocked here, so these are icon cards. Send phone photos of ghee and butter (or allow www.pexels.com) and I’ll swap them in.</li><li>Our ghee is sold out, so no post asks people to buy ghee.</li><li>6 posts carry a yellow note: 3 replaced plan topics, 1 method note, 1 one-off made here instead of Canva, 1 icon choice.</li>
+</ul></div>
+<section class="day"><h2>Mon 21 Dec</h2><div class="posts"><article class="post"><header><b>8 AM</b><span>Carousel · English, Hindi, Gujarati</span></header>
+<div class="sl"><img src="web_w3_d15_0800_check7_ghee_starch_en.jpg" alt="d15_0800_check7_ghee_starch slide 1" loading="lazy"><img src="web_w3_d15_0800_check7_ghee_starch_hi.jpg" alt="d15_0800_check7_ghee_starch slide 2" loading="lazy"><img src="web_w3_d15_0800_check7_ghee_starch_gu.jpg" alt="d15_0800_check7_ghee_starch slide 3" loading="lazy"></div><span class="cnt">3 slides, swipe</span><pre>Purity Check #7: is there starch in your ghee? 🫙
+Take ½ tsp of ghee in a clear glass bowl and add 2–3 drops of tincture of iodine. Blue means starch (like mashed potato) may be present.
+A home test is a first check; only a lab confirms. (Source: FSSAI DART)
+
+शुद्धता जाँच #7: घी में स्टार्च? आयोडीन से नीला रंग हो तो सावधान।
+શુદ્ધતા ચકાસણી #7: ઘીમાં સ્ટાર્ચ? આયોડિનથી વાદળી રંગ થાય તો ધ્યાન રાખો.
+
+Swipe for Hindi and Gujarati 👉
+Save this and try it on the ghee in your kitchen.
+#SatvikMilkFarm #30DaysOfPurity #Ghee #GheeTest #DesiGhee #Vapi #Valsad #Pardi #Navsari #Daman #SouthGujarat #Gujarat</pre></article><article class="post"><header><b>1 PM</b><span>Carousel · English, Hindi, Gujarati</span></header>
+<div class="sl"><img src="web_w3_d15_1300_myth_smell_en.jpg" alt="d15_1300_myth_smell slide 1" loading="lazy"><img src="web_w3_d15_1300_myth_smell_hi.jpg" alt="d15_1300_myth_smell slide 2" loading="lazy"><img src="web_w3_d15_1300_myth_smell_gu.jpg" alt="d15_1300_myth_smell slide 3" loading="lazy"></div><span class="cnt">3 slides, swipe</span><pre>Myth or fact: “A strong smell means pure ghee.” ❌ MYTH
+Aroma depends on how ghee is made and heated, and flavour can be added. Smell isn’t proof; a test is.
+
+मिथक: तेज़ खुशबू का मतलब शुद्ध घी। गंध सबूत नहीं है।
+ભ્રમ: તેજ સુગંધ એટલે શુદ્ધ ઘી. ગંધ પુરાવો નથી.
+
+Swipe for Hindi and Gujarati 👉
+Did you believe this one? Tell us 👇
+#SatvikMilkFarm #30DaysOfPurity #MythOrFact #Ghee #Vapi #Valsad #Pardi #Navsari #Daman #SouthGujarat #Gujarat</pre></article><article class="post"><header><b>7 PM</b><span>Single image · English</span></header>
+<div class="sl"><img src="web_w3_d15_1900_quiz5.jpg" alt="d15_1900_quiz5 slide 1" loading="lazy"></div><pre>Purity Quiz 🧠 Iodine turns your ghee sample blue. What can it point to?
+A) Water  B) Starch, like mashed potato  C) Salt  D) Sugar
+Comment your answer 👇 We reveal it tomorrow at 7 PM.
+Tag someone who makes ghee at home.
+#SatvikMilkFarm #30DaysOfPurity #PurityQuiz #Ghee #Vapi #Valsad #Pardi #Navsari #Daman #SouthGujarat #Gujarat</pre></article></div></section>
+<section class="day"><h2>Tue 22 Dec</h2><div class="posts"><article class="post"><header><b>8 AM</b><span>Carousel · English, Hindi, Gujarati</span></header>
+<div class="sl"><img src="web_w3_d16_0800_read_ghee_label_en.jpg" alt="d16_0800_read_ghee_label slide 1" loading="lazy"><img src="web_w3_d16_0800_read_ghee_label_hi.jpg" alt="d16_0800_read_ghee_label slide 2" loading="lazy"><img src="web_w3_d16_0800_read_ghee_label_gu.jpg" alt="d16_0800_read_ghee_label slide 3" loading="lazy"></div><span class="cnt">3 slides, swipe</span><pre>Read the ghee label before you buy 🔍
+4 things to check: the name says “ghee” (not “vanaspati”, “blend” or “cooking medium”), the ingredients are milk fat or butter only, the FSSAI logo and licence number, and the dates.
+
+घी का लेबल पढ़ें: नाम, सामग्री, FSSAI नंबर और तारीख़ देखें।
+ઘીનું લેબલ વાંચો: નામ, ઘટકો, FSSAI નંબર અને તારીખ જુઓ.
+
+Swipe for Hindi and Gujarati 👉
+Save this for your next shopping trip.
+#SatvikMilkFarm #30DaysOfPurity #Ghee #ReadTheLabel #Vapi #Valsad #Pardi #Navsari #Daman #SouthGujarat #Gujarat</pre></article><article class="post"><header><b>1 PM</b><span>Carousel · English, Hindi, Gujarati</span></header>
+<div class="sl"><img src="web_w3_d16_1300_myth_granules_en.jpg" alt="d16_1300_myth_granules slide 1" loading="lazy"><img src="web_w3_d16_1300_myth_granules_hi.jpg" alt="d16_1300_myth_granules slide 2" loading="lazy"><img src="web_w3_d16_1300_myth_granules_gu.jpg" alt="d16_1300_myth_granules slide 3" loading="lazy"></div><span class="cnt">3 slides, swipe</span><pre>Myth or fact: “Granules (daana) always mean pure ghee.” ❌ MYTH
+Grains form as ghee cools slowly and depend on temperature. Mixtures can form grains too. Grains aren’t proof.
+
+मिथक: दानेदार घी हमेशा शुद्ध होता है। दाने सबूत नहीं हैं।
+ભ્રમ: દાણાદાર ઘી હંમેશા શુદ્ધ હોય છે. દાણા પુરાવો નથી.
+
+Swipe for Hindi and Gujarati 👉
+Tag someone who checks the daana first 😄
+#SatvikMilkFarm #30DaysOfPurity #MythOrFact #DesiGhee #Vapi #Valsad #Pardi #Navsari #Daman #SouthGujarat #Gujarat</pre></article><article class="post"><header><b>7 PM</b><span>Single image · English</span></header>
+<div class="sl"><img src="web_w3_d16_1900_quiz5_answer.jpg" alt="d16_1900_quiz5_answer slide 1" loading="lazy"></div><pre>Quiz answer: B, Starch ✅
+If iodine turns your ghee sample blue, starch (like mashed potato) may be present. A home test is a first check; only a lab confirms. Did you get it right? 👇
+#SatvikMilkFarm #30DaysOfPurity #PurityQuiz #Ghee #Vapi #Valsad #Pardi #Navsari #Daman #SouthGujarat #Gujarat</pre></article></div></section>
+<section class="day"><h2>Wed 23 Dec</h2><div class="posts"><article class="post"><header><b>8 AM</b><span>Carousel · English, Hindi, Gujarati</span></header>
+<div class="sl"><img src="web_w3_d17_0800_vanaspati_lab_en.jpg" alt="d17_0800_vanaspati_lab slide 1" loading="lazy"><img src="web_w3_d17_0800_vanaspati_lab_hi.jpg" alt="d17_0800_vanaspati_lab slide 2" loading="lazy"><img src="web_w3_d17_0800_vanaspati_lab_gu.jpg" alt="d17_0800_vanaspati_lab slide 3" loading="lazy"></div><span class="cnt">3 slides, swipe</span><pre>Vanaspati in ghee? Leave it to a lab 🧪
+Vanaspati is hydrogenated vegetable oil. Mixed into ghee, you can’t reliably see or smell it. Tests shared online use strong acid, so don’t try them in the kitchen. Only a food testing lab can confirm it.
+
+घी में वनस्पति? पुष्टि सिर्फ़ लैब कर सकती है।
+ઘીમાં વનસ્પતિ? પુષ્ટિ ફક્ત લેબ કરી શકે છે.
+
+Swipe for Hindi and Gujarati 👉
+#SatvikMilkFarm #30DaysOfPurity #Ghee #FoodSafety #Vapi #Valsad #Pardi #Navsari #Daman #SouthGujarat #Gujarat</pre></article><article class="post"><header><b>1 PM</b><span>Carousel · English, Hindi, Gujarati</span></header>
+<div class="sl"><img src="web_w3_d17_1300_store_ghee_en.jpg" alt="d17_1300_store_ghee slide 1" loading="lazy"><img src="web_w3_d17_1300_store_ghee_hi.jpg" alt="d17_1300_store_ghee slide 2" loading="lazy"><img src="web_w3_d17_1300_store_ghee_gu.jpg" alt="d17_1300_store_ghee slide 3" loading="lazy"></div><span class="cnt">3 slides, swipe</span><p class="note">Replaces “News: adulterated ghee seized”. A news post would need recent, verified reports; this tips card is safer.</p><pre>Store ghee the right way 🫙
+Keep it in a clean, dry jar with a tight lid. Always use a dry spoon. Keep it away from the stove and direct sunlight. Smells sour or stale? Don’t use it.
+
+घी साफ़, सूखे डिब्बे में रखें और हमेशा सूखा चम्मच इस्तेमाल करें।
+ઘી સ્વચ્છ, સૂકા ડબ્બામાં રાખો અને હંમેશા સૂકી ચમચી વાપરો.
+
+Swipe for Hindi and Gujarati 👉
+Save this tip 👇
+#SatvikMilkFarm #30DaysOfPurity #Ghee #KitchenTips #Vapi #Valsad #Pardi #Navsari #Daman #SouthGujarat #Gujarat</pre></article><article class="post"><header><b>7 PM</b><span>Carousel · English, Hindi, Gujarati</span></header>
+<div class="sl"><img src="web_w3_d17_1900_ghee_vs_butter_en.jpg" alt="d17_1900_ghee_vs_butter slide 1" loading="lazy"><img src="web_w3_d17_1900_ghee_vs_butter_hi.jpg" alt="d17_1900_ghee_vs_butter slide 2" loading="lazy"><img src="web_w3_d17_1900_ghee_vs_butter_gu.jpg" alt="d17_1900_ghee_vs_butter slide 3" loading="lazy"></div><span class="cnt">3 slides, swipe</span><p class="note">Replaces “How our ghee is made”. That post needs your real method and photos; send them and I’ll swap it back.</p><pre>Ghee vs butter: what’s the difference? 🧈
+Butter is churned from cream or curd. Ghee is butter heated slowly until the water is gone, then the milk solids are strained out. Butter needs the fridge; ghee keeps in a sealed jar.
+
+घी और मक्खन: एक ही दूध, रसोई की दो अलग चीज़ें।
+ઘી અને માખણ: એક જ દૂધ, રસોડાની બે અલગ વસ્તુ.
+
+Swipe for Hindi and Gujarati 👉
+Which one do you use more? 👇
+#SatvikMilkFarm #30DaysOfPurity #Ghee #Butter #Vapi #Valsad #Pardi #Navsari #Daman #SouthGujarat #Gujarat</pre></article></div></section>
+<section class="day"><h2>Thu 24 Dec</h2><div class="posts"><article class="post"><header><b>8 AM</b><span>Carousel · English, Hindi, Gujarati</span></header>
+<div class="sl"><img src="web_w3_d18_0800_milk_to_ghee_en.jpg" alt="d18_0800_milk_to_ghee slide 1" loading="lazy"><img src="web_w3_d18_0800_milk_to_ghee_hi.jpg" alt="d18_0800_milk_to_ghee slide 2" loading="lazy"><img src="web_w3_d18_0800_milk_to_ghee_gu.jpg" alt="d18_0800_milk_to_ghee slide 3" loading="lazy"></div><span class="cnt">3 slides, swipe</span><p class="note">The general traditional method, not a claim about our ghee. No litre figure until you confirm one.</p><pre>From milk to ghee in 4 steps, the traditional way 🥛➡️🫙
+1. Boil the milk, cool it and set it into curd. 2. Churn the curd to separate the butter (makhan). 3. Heat the butter slowly until it turns golden and clear. 4. Strain it into a clean, dry jar.
+It takes a lot of milk to make a little ghee.
+
+दूध से घी, 4 चरणों में: दही, मक्खन, धीमी आँच, छानना।
+દૂધથી ઘી, 4 પગલાંમાં: દહીં, માખણ, ધીમો તાપ, ગાળવું.
+
+Swipe for Hindi and Gujarati 👉
+#SatvikMilkFarm #30DaysOfPurity #DesiGhee #Bilona #Vapi #Valsad #Pardi #Navsari #Daman #SouthGujarat #Gujarat</pre></article><article class="post"><header><b>1 PM</b><span>Carousel · English, Hindi, Gujarati</span></header>
+<div class="sl"><img src="web_w3_d18_1300_myth_liquid_en.jpg" alt="d18_1300_myth_liquid slide 1" loading="lazy"><img src="web_w3_d18_1300_myth_liquid_hi.jpg" alt="d18_1300_myth_liquid slide 2" loading="lazy"><img src="web_w3_d18_1300_myth_liquid_gu.jpg" alt="d18_1300_myth_liquid slide 3" loading="lazy"></div><span class="cnt">3 slides, swipe</span><pre>Myth or fact: “Ghee that stays liquid is fake.” ❌ MYTH
+Ghee melts in warmth and sets when it’s cool. Liquid on a warm day is normal. It’s temperature, not purity.
+
+मिथक: जो घी पिघला रहे, वह नकली है। यह तापमान है, शुद्धता नहीं।
+ભ્રમ: જે ઘી પીગળેલું રહે, તે નકલી છે. આ તાપમાન છે, શુદ્ધતા નહીં.
+
+Swipe for Hindi and Gujarati 👉
+#SatvikMilkFarm #30DaysOfPurity #MythOrFact #Ghee #Vapi #Valsad #Pardi #Navsari #Daman #SouthGujarat #Gujarat</pre></article><article class="post"><header><b>7 PM</b><span>Single image · English</span></header>
+<div class="sl"><img src="web_w3_d18_1900_quiz6.jpg" alt="d18_1900_quiz6 slide 1" loading="lazy"></div><pre>Purity Quiz 🧠 Ghee stays liquid on a warm day. What does it mean?
+A) It’s fake  B) Normal: it depends on temperature  C) It has water in it  D) It has gone bad
+Comment your answer 👇 We reveal it tomorrow at 7 PM.
+#SatvikMilkFarm #30DaysOfPurity #PurityQuiz #Ghee #Vapi #Valsad #Pardi #Navsari #Daman #SouthGujarat #Gujarat</pre></article></div></section>
+<section class="day"><h2>Fri 25 Dec</h2><div class="posts"><article class="post"><header><b>8 AM</b><span>Carousel · English, Hindi, Gujarati</span></header>
+<div class="sl"><img src="web_w3_d19_0800_christmas_en.jpg" alt="d19_0800_christmas slide 1" loading="lazy"><img src="web_w3_d19_0800_christmas_hi.jpg" alt="d19_0800_christmas slide 2" loading="lazy"><img src="web_w3_d19_0800_christmas_gu.jpg" alt="d19_0800_christmas slide 3" loading="lazy"></div><span class="cnt">3 slides, swipe</span><p class="note">One-offs normally go through Canva, but its credits are out today, so this one is in the house format.</p><pre>Merry Christmas from our farm family 🎄
+Thank you for learning with us this month. Wishing you and your family a joyful Christmas.
+
+मेरी क्रिसमस! आपको और आपके परिवार को ढेरों खुशियाँ।
+મેરી ક્રિસમસ! તમને અને તમારા પરિવારને ખૂબ ખુશીઓ.
+
+Swipe for Hindi and Gujarati 👉
+Team Satvik, Kumbhariya, Pardi.
+#SatvikMilkFarm #MerryChristmas #Christmas2026 #FarmFamily #Vapi #Valsad #Pardi #Navsari #Daman #SouthGujarat #Gujarat</pre></article><article class="post"><header><b>1 PM</b><span>Carousel · English, Hindi, Gujarati</span></header>
+<div class="sl"><img src="web_w3_d19_1300_check8_butter_starch_en.jpg" alt="d19_1300_check8_butter_starch slide 1" loading="lazy"><img src="web_w3_d19_1300_check8_butter_starch_hi.jpg" alt="d19_1300_check8_butter_starch slide 2" loading="lazy"><img src="web_w3_d19_1300_check8_butter_starch_gu.jpg" alt="d19_1300_check8_butter_starch slide 3" loading="lazy"></div><span class="cnt">3 slides, swipe</span><p class="note">Uses the ghee-jar icon (there’s no butter icon). A butter photo would be better.</p><pre>Purity Check #8: is there starch in your butter? 🧈
+Take ½ tsp of butter in a clear glass bowl and add 2–3 drops of tincture of iodine. Blue means starch may be present.
+A home test is a first check; only a lab confirms. (Source: FSSAI DART)
+
+शुद्धता जाँच #8: मक्खन में स्टार्च? आयोडीन से नीला हो तो सावधान।
+શુદ્ધતા ચકાસણી #8: માખણમાં સ્ટાર્ચ? આયોડિનથી વાદળી થાય તો ધ્યાન રાખો.
+
+Swipe for Hindi and Gujarati 👉
+#SatvikMilkFarm #30DaysOfPurity #Butter #MilkTest #Vapi #Valsad #Pardi #Navsari #Daman #SouthGujarat #Gujarat</pre></article><article class="post"><header><b>7 PM</b><span>Single image · English</span></header>
+<div class="sl"><img src="web_w3_d19_1900_quiz6_answer.jpg" alt="d19_1900_quiz6_answer slide 1" loading="lazy"></div><pre>Quiz answer: B, Normal ✅
+Ghee melts in warmth and sets in the cold. Liquid or solid isn’t proof of purity. Did you get it right? 👇
+#SatvikMilkFarm #30DaysOfPurity #PurityQuiz #Ghee #Vapi #Valsad #Pardi #Navsari #Daman #SouthGujarat #Gujarat</pre></article></div></section>
+<section class="day"><h2>Sat 26 Dec</h2><div class="posts"><article class="post"><header><b>8 AM</b><span>Carousel · English, Hindi, Gujarati</span></header>
+<div class="sl"><img src="web_w3_d20_0800_cheat_sheet_ghee_en.jpg" alt="d20_0800_cheat_sheet_ghee slide 1" loading="lazy"><img src="web_w3_d20_0800_cheat_sheet_ghee_hi.jpg" alt="d20_0800_cheat_sheet_ghee slide 2" loading="lazy"><img src="web_w3_d20_0800_cheat_sheet_ghee_gu.jpg" alt="d20_0800_cheat_sheet_ghee slide 3" loading="lazy"></div><span class="cnt">3 slides, swipe</span><pre>Save this post: ghee and butter checks on one card 📌
+Starch: ½ tsp + iodine, blue = starch. Label: “ghee”, not “vanaspati” or “blend”. Ingredients: milk fat or butter only. Liquid or grainy: depends on temperature. Vanaspati: only a lab can confirm.
+A home test is a first check; only a lab confirms. (Source: FSSAI DART)
+
+घी और मक्खन की सारी जाँचें एक कार्ड पर। सेव करें।
+ઘી અને માખણની બધી ચકાસણી એક કાર્ડ પર. સેવ કરો.
+
+Swipe for Hindi and Gujarati 👉
+#SatvikMilkFarm #30DaysOfPurity #Ghee #Butter #PureMilk #Vapi #Valsad #Pardi #Navsari #Daman #SouthGujarat #Gujarat</pre></article><article class="post"><header><b>1 PM</b><span>Carousel · English, Hindi, Gujarati</span></header>
+<div class="sl"><img src="web_w3_d20_1300_myth_unlabelled_en.jpg" alt="d20_1300_myth_unlabelled slide 1" loading="lazy"><img src="web_w3_d20_1300_myth_unlabelled_hi.jpg" alt="d20_1300_myth_unlabelled slide 2" loading="lazy"><img src="web_w3_d20_1300_myth_unlabelled_gu.jpg" alt="d20_1300_myth_unlabelled slide 3" loading="lazy"></div><span class="cnt">3 slides, swipe</span><pre>Myth or fact: “Ghee in a plain, unlabelled jar is always homemade and pure.” ❌ MYTH
+A plain jar tells you nothing about what’s inside. Buy from someone you trust, ask how it was made, and try the starch test at home.
+
+मिथक: बिना लेबल का घी हमेशा घर का और शुद्ध होता है।
+ભ્રમ: લેબલ વગરનું ઘી હંમેશા ઘરનું અને શુદ્ધ હોય છે.
+
+Swipe for Hindi and Gujarati 👉
+#SatvikMilkFarm #30DaysOfPurity #MythOrFact #DesiGhee #Vapi #Valsad #Pardi #Navsari #Daman #SouthGujarat #Gujarat</pre></article><article class="post"><header><b>7 PM</b><span>Single image · English</span></header>
+<div class="sl"><img src="web_w3_d20_1900_poll_ghee.jpg" alt="d20_1900_poll_ghee slide 1" loading="lazy"></div><pre>Quick poll 🗳️ Where do you usually get your ghee?
+A) Made at home  B) Packed, from a shop  C) Loose, from a dairy  D) Straight from a farm
+Tell us A, B, C or D in the comments 👇
+#SatvikMilkFarm #30DaysOfPurity #Ghee #DesiGhee #Vapi #Valsad #Pardi #Navsari #Daman #SouthGujarat #Gujarat</pre></article></div></section>
+<section class="day"><h2>Sun 27 Dec</h2><div class="posts"><article class="post"><header><b>8 AM</b><span>Carousel · English, Hindi, Gujarati</span></header>
+<div class="sl"><img src="web_w3_d21_0800_week3_recap_en.jpg" alt="d21_0800_week3_recap slide 1" loading="lazy"><img src="web_w3_d21_0800_week3_recap_hi.jpg" alt="d21_0800_week3_recap slide 2" loading="lazy"><img src="web_w3_d21_0800_week3_recap_gu.jpg" alt="d21_0800_week3_recap slide 3" loading="lazy"></div><span class="cnt">3 slides, swipe</span><pre>Week 3 recap: what you learned about ghee and butter ✅
+The starch test for ghee and butter, how to read a ghee label, ghee vs butter, and why smell, grains and colour aren’t proof.
+Which one was new for you? 👇
+
+तीसरा हफ़्ता पूरा: घी और मक्खन की जाँचें।
+ત્રીજું અઠવાડિયું પૂરું: ઘી અને માખણની ચકાસણી.
+
+Swipe for Hindi and Gujarati 👉
+#SatvikMilkFarm #30DaysOfPurity #Ghee #PureMilk #Vapi #Valsad #Pardi #Navsari #Daman #SouthGujarat #Gujarat</pre></article><article class="post"><header><b>1 PM</b><span>Carousel · English, Hindi, Gujarati</span></header>
+<div class="sl"><img src="web_w3_d21_1300_winter_ghee_en.jpg" alt="d21_1300_winter_ghee slide 1" loading="lazy"><img src="web_w3_d21_1300_winter_ghee_hi.jpg" alt="d21_1300_winter_ghee slide 2" loading="lazy"><img src="web_w3_d21_1300_winter_ghee_gu.jpg" alt="d21_1300_winter_ghee slide 3" loading="lazy"></div><span class="cnt">3 slides, swipe</span><p class="note">Replaces “Meet the founders: Uday”. That post needs a real photo and a short quote from Uday; send them and I’ll swap it back.</p><pre>4 ways to use ghee this winter 🔥
+A spoon on hot rotis or bajra rotla, tadka for dal and khichdi, roasting flour and dry fruits for adadiya pak, and slow-cooked gajar halwa.
+What’s your favourite winter dish with ghee? 👇
+
+इन सर्दियों में घी के 4 इस्तेमाल। आपकी पसंदीदा डिश?
+આ શિયાળામાં ઘીના 4 ઉપયોગ. તમારી મનપસંદ વાનગી?
+
+Swipe for Hindi and Gujarati 👉
+#SatvikMilkFarm #Ghee #WinterRecipes #GujaratiFood #Vapi #Valsad #Pardi #Navsari #Daman #SouthGujarat #Gujarat</pre></article><article class="post"><header><b>7 PM</b><span>Carousel · English, Hindi, Gujarati</span></header>
+<div class="sl"><img src="web_w3_d21_1900_next_week_curd_en.jpg" alt="d21_1900_next_week_curd slide 1" loading="lazy"><img src="web_w3_d21_1900_next_week_curd_hi.jpg" alt="d21_1900_next_week_curd slide 2" loading="lazy"><img src="web_w3_d21_1900_next_week_curd_gu.jpg" alt="d21_1900_next_week_curd slide 3" loading="lazy"></div><span class="cnt">3 slides, swipe</span><pre>Next week: curd, lassi and sweets 🥣
+Home checks for curd, setting thick curd at home, and myths about sweets. Follow so you don’t miss it.
+
+अगले हफ़्ते: दही, लस्सी और मिठाइयाँ। फ़ॉलो करें।
+આવતા અઠવાડિયે: દહીં, લસ્સી અને મીઠાઈ. ફોલો કરો.
+
+Swipe for Hindi and Gujarati 👉
+#SatvikMilkFarm #30DaysOfPurity #Curd #Lassi #Vapi #Valsad #Pardi #Navsari #Daman #SouthGujarat #Gujarat</pre></article></div></section>
+
+</main>
