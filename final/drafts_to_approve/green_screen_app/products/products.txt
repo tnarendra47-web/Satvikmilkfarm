@@ -1,0 +1,18 @@
+Buffalo Ghee|500 g|p-buffalo-ghee.webp
+Buffalo Milk|per litre|o-buffalo-milk.webp
+Chaas|1 L|p-chaas.webp
+Cow Ghee|500 g|p-cow-ghee.webp
+Cow Milk (Full Fat)|per litre|o-full-fat-milk.webp
+Cow Milk (Low Fat)|per litre|p-low-fat-milk.webp
+Full Fat Curd|1 kg|p-full-fat-curd.webp
+Gir Cow Milk|per litre|o-gir-milk.webp
+Lassi|250 ml|p-lassi.webp
+Low Fat Paneer|250 g|p-low-fat-paneer.webp
+Malai Lassi|250 ml|p-malai-lassi.webp
+Malai Paneer|250 g|o-malai-paneer.webp
+Masala Chaas|1 L|p-masala-chaas.webp
+Non Fat Curd|1 kg|p-non-fat-curd.webp
+Satvik Sambrani Cups|pack|sambrani-cups.webp
+Soy Milk|500 ml|p-soy-milk.webp
+Tofu|250 g|p-tofu.webp
+Vermicompost|50 kg|p-vermicompost.webp
