@@ -10,14 +10,14 @@ order = ['o-gir-milk', 'o-full-fat-milk', 'p-low-fat-milk', 'o-buffalo-milk', 'p
          'o-malai-paneer', 'p-low-fat-paneer', 'p-full-fat-curd', 'p-non-fat-curd', 'p-lassi', 'p-malai-lassi',
          'p-chaas', 'p-masala-chaas', 'p-soy-milk', 'p-tofu', 'sambrani-cups', 'p-vermicompost']
 
-def cutout(bgr):
+def cutout(bgr, TOL=14):
     h, w = bgr.shape[:2]
     m = np.zeros((h + 2, w + 2), np.uint8)
     img = bgr.copy()
     flags = 4 | cv2.FLOODFILL_MASK_ONLY | cv2.FLOODFILL_FIXED_RANGE | (255 << 8)
     for (x, y) in [(0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1), (w // 2, 0), (w // 2, h - 1), (0, h // 2), (w - 1, h // 2)]:
         if m[y + 1, x + 1] == 0:
-            cv2.floodFill(img, m, (x, y), 0, (14, 14, 14), (14, 14, 14), flags)
+            cv2.floodFill(img, m, (x, y), 0, (TOL, TOL, TOL), (TOL, TOL, TOL), flags)
     bgm = m[1:-1, 1:-1]
     a = 255 - bgm
     a = cv2.morphologyEx(a, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
@@ -32,7 +32,7 @@ for k in order:
     if k == 'sambrani-cups':   # a full poster, keep it as a rounded card
         c = cv2.cvtColor(im, cv2.COLOR_BGR2BGRA)
     else:
-        c = cutout(im)
+        c = cutout(im, 3 if 'curd' in k else 14)
     cv2.imwrite(f'{OUT}{n:02d}_{k}.png', c); n += 1
 app = cv2.imread(U)
 for name, (x0, y0, x1, y1) in [('dung-cake', (392, 388, 612, 572)), ('dung-powder', (98, 1012, 318, 1198))]:
