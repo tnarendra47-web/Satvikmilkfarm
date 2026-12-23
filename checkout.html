@@ -152,6 +152,7 @@
     </style>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/royal.css">
+  <link rel="stylesheet" href="/assets/css/satvik-cart.css" data-satvik-cart="true">
 </head>
   <body class="royal">
     <!--[if lte IE 9]>
@@ -566,27 +567,28 @@
       <section class="satvik-page">
         <div class="container">
           
+          <noscript><div class="satvik-state-box"><h2>Checkout needs JavaScript</h2><p>Turn on JavaScript in your browser, or order straight away on <a href="https://wa.me/918200718103">WhatsApp</a>.</p></div></noscript>
           <form id="satvik-checkout" class="satvik-checkout" novalidate>
             <p data-error-for="cart" class="satvik-error"></p>
             <label for="satvik-name">Name</label>
-            <input id="satvik-name" name="name" type="text" autocomplete="name" required>
-            <p data-error-for="name" class="satvik-error"></p>
+            <input id="satvik-name" aria-describedby="err-name" name="name" type="text" autocomplete="name" required>
+            <p data-error-for="name" id="err-name" class="satvik-error" aria-live="polite"></p>
 
-            <label for="satvik-phone">Phone</label>
-            <input id="satvik-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
-            <p data-error-for="phone" class="satvik-error"></p>
+            <label for="satvik-phone">Mobile number</label>
+            <input id="satvik-phone" placeholder="98765 43210" aria-describedby="err-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
+            <p data-error-for="phone" id="err-phone" class="satvik-error" aria-live="polite"></p>
 
             <label for="satvik-address">Delivery address</label>
-            <textarea id="satvik-address" name="address" autocomplete="street-address" required></textarea>
-            <p data-error-for="address" class="satvik-error"></p>
+            <textarea id="satvik-address" aria-describedby="err-address" name="address" autocomplete="street-address" required></textarea>
+            <p data-error-for="address" id="err-address" class="satvik-error" aria-live="polite"></p>
 
             <label for="satvik-area">Area or pincode</label>
-            <input id="satvik-area" name="area" type="text" autocomplete="postal-code" required>
-            <p data-error-for="area" class="satvik-error"></p>
+            <input id="satvik-area" placeholder="Chala, Vapi or 396191" aria-describedby="err-area" name="area" type="text" autocomplete="postal-code" required>
+            <p data-error-for="area" id="err-area" class="satvik-error" aria-live="polite"></p>
 
             <label for="satvik-date">Preferred delivery date</label>
-            <input id="satvik-date" name="deliveryDate" type="date">
-            <p data-error-for="deliveryDate" class="satvik-error"></p>
+            <input id="satvik-date" aria-describedby="err-deliveryDate" name="deliveryDate" type="date">
+            <p data-error-for="deliveryDate" id="err-deliveryDate" class="satvik-error" aria-live="polite"></p>
 
             <label for="satvik-slot">Time slot</label>
             <select id="satvik-slot" name="timeSlot">
@@ -644,5 +646,6 @@
     <script src="assets/js/main.js"></script>
     <script src="assets/js/satvik-cart.js"></script>
   <script src="/assets/js/royal.js" defer></script>
+<script src="/assets/js/satvik-states.js" defer></script>
 </body>
 </html>

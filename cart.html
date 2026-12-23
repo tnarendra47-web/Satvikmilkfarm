@@ -152,6 +152,7 @@
     </style>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/royal.css">
+  <link rel="stylesheet" href="/assets/css/satvik-cart.css" data-satvik-cart="true">
 </head>
   <body class="royal">
     <!--[if lte IE 9]>
@@ -566,7 +567,8 @@
       <section class="satvik-page">
         <div class="container">
           
-          <div id="satvik-cart-page"></div>
+          <div id="satvik-cart-page"><div class="satvik-skeleton" aria-label="Loading your cart" role="status"><span></span><span></span><span></span></div></div>
+          <noscript><div class="satvik-state-box"><h2>The cart needs JavaScript</h2><p>Turn on JavaScript in your browser, or order straight away on <a href="https://wa.me/918200718103">WhatsApp</a>.</p></div></noscript>
 
         </div>
       </section>
@@ -609,5 +611,6 @@
     <script src="assets/js/main.js"></script>
     <script src="assets/js/satvik-cart.js"></script>
   <script src="/assets/js/royal.js" defer></script>
+<script src="/assets/js/satvik-states.js" defer></script>
 </body>
 </html>

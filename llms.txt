@@ -20,6 +20,7 @@
 - [Milk delivery in Vapi](https://satvikmilkfarm.com/milk-delivery-vapi.html): prices and how to order in Vapi
 - [Milk delivery in Valsad](https://satvikmilkfarm.com/milk-delivery-valsad.html): prices and how to order in Valsad
 - [Milk delivery in Pardi](https://satvikmilkfarm.com/milk-delivery-pardi.html): prices and how to ask for delivery near Pardi
+- [Milk to khoya, paneer and curd calculator](https://satvikmilkfarm.com/milk-yield-calculator.html): free tool; litres of cow or buffalo milk in, khoya, paneer and curd out, or milk needed for 1 kg
 
 ## Price list (shop prices, 8 December 2026)
 
@@ -48,6 +49,8 @@ Prices can change; the shop page is the source of truth.
 
 ## Blog articles
 
+- [How to Make Paneer Tikka at Home, in the Oven or on a Tawa](https://satvikmilkfarm.com/blog/how-to-make-paneer-tikka-at-home.html)
+- [How to Make Gajar Halwa at Home with Milk and Ghee](https://satvikmilkfarm.com/blog/how-to-make-gajar-halwa-at-home.html)
 - [How to Store Ghee at Home: Jar, Fridge and Shelf Life](https://satvikmilkfarm.com/blog/how-to-store-ghee-at-home.html)
 - [How to Store Curd (Dahi) at Home: Fridge Tips and Shelf Life](https://satvikmilkfarm.com/blog/how-to-store-curd-dahi-at-home.html)
 - [How to Store Fresh Milk at Home: Boiling and Fridge Tips](https://satvikmilkfarm.com/blog/how-to-store-fresh-milk-at-home.html)

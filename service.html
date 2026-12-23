@@ -464,7 +464,7 @@
                <div class="bd-service__item-2 mb-30">
                   <div class="bd-service__thumb-2 w-img">
                      <a href="service-details.html">
-                        <img loading="lazy" decoding="async" src="assets/img/service/service-01.jpg" alt="service-thumb">
+                        <img loading="lazy" decoding="async" src="assets/img/service/service-01.jpg?v=2" alt="A bottle and glass of Satvik milk with Gir cows grazing at the farm">
                      </a>
                   </div>
                   <div class="bd-service__content-2 transition-3">
@@ -495,7 +495,7 @@
                <div class="bd-service__item-2 mb-30">
                   <div class="bd-service__thumb-2 w-img">
                      <a href="service-details.html">
-                        <img loading="lazy" decoding="async" src="assets/img/service/service-02.jpg" alt="service-thumb">
+                        <img loading="lazy" decoding="async" src="assets/img/service/service-02.jpg?v=2" alt="Satvik cow ghee, full fat curd and malai paneer packs">
                      </a>
                   </div>
                   <div class="bd-service__content-2 transition-3">
@@ -526,7 +526,7 @@
                <div class="bd-service__item-2 mb-30">
                   <div class="bd-service__thumb-2 w-img">
                      <a href="service-details.html">
-                        <img loading="lazy" decoding="async" src="assets/img/service/service-03.jpg" alt="service-thumb">
+                        <img loading="lazy" decoding="async" src="assets/img/service/service-03.jpg?v=2" alt="Satvik vermicompost, dung cake and dung powder packs">
                      </a>
                   </div>
                   <div class="bd-service__content-2 transition-3">
@@ -557,7 +557,7 @@
                <div class="bd-service__item-2 mb-30">
                   <div class="bd-service__thumb-2 w-img">
                      <a href="service-details.html">
-                        <img loading="lazy" decoding="async" src="assets/img/service/service-04.jpg" alt="service-thumb">
+                        <img loading="lazy" decoding="async" src="assets/img/service/service-04.jpg?v=2" alt="A Gir cow with her newborn calf at the Satvik farm">
                      </a>
                   </div>
                   <div class="bd-service__content-2 transition-3">
@@ -588,7 +588,7 @@
                <div class="bd-service__item-2 mb-30">
                   <div class="bd-service__thumb-2 w-img">
                      <a href="service-details.html">
-                        <img loading="lazy" decoding="async" src="assets/img/service/service-05.jpg" alt="service-thumb">
+                        <img loading="lazy" decoding="async" src="assets/img/service/service-05.jpg?v=2" alt="Buffaloes grazing at the Satvik farm">
                      </a>
                   </div>
                   <div class="bd-service__content-2 transition-3">
@@ -619,7 +619,7 @@
                <div class="bd-service__item-2 mb-30">
                   <div class="bd-service__thumb-2 w-img">
                      <a href="service-details.html">
-                        <img loading="lazy" decoding="async" src="assets/img/service/service-06.jpg" alt="service-thumb">
+                        <img loading="lazy" decoding="async" src="assets/img/service/service-06.jpg?v=2" alt="Feeding fresh fodder to a Gir cow at the farm">
                      </a>
                   </div>
                   <div class="bd-service__content-2 transition-3">
@@ -697,13 +697,13 @@
       <div class="row">
          <div class="col-lg-6">
             <div class="bd-cta__left-wrapper mb-60">
-               <form action="#">
+               <form id="satvik-appointment" action="https://wa.me/918200718103" method="get">
                   <div class="row">
                      <div class="col-lg-6">
                         <div class="bd-cta__input-item mb-30">
                            <h5 class="bd-cta__input-title">full name</h5>
                            <div class="bd-cta__input">
-                              <input type="text" placeholder="your name">
+                              <input type="text" name="name" placeholder="your name" autocomplete="name" required minlength="2" aria-label="Full name">
                               <i class="fa-solid fa-user"></i>
                            </div>
                         </div>
@@ -712,7 +712,7 @@
                         <div class="bd-cta__input-item mb-30">
                            <h5 class="bd-cta__input-title">email address</h5>
                            <div class="bd-cta__input">
-                              <input type="text" placeholder="your email">
+                              <input type="email" name="email" placeholder="your email" autocomplete="email" aria-label="Email address">
                               <i class="fa-solid fa-envelope-open"></i>
                            </div>
                         </div>
@@ -721,7 +721,7 @@
                         <div class="bd-cta__input-item mb-30">
                            <h5 class="bd-cta__input-title">phone number</h5>
                            <div class="bd-cta__input">
-                              <input type="text" placeholder="your phone">
+                              <input type="tel" name="phone" placeholder="your phone" autocomplete="tel" inputmode="tel" required pattern="[0-9+ ()-]{10,15}" aria-label="Phone number">
                               <i class="fa-solid fa-phone"></i>
                            </div>
                         </div>
@@ -730,16 +730,27 @@
                         <div class="bd-cta__input-item mb-30">
                            <h5 class="bd-cta__input-title">date & time</h5>
                            <div class="bd-cta__input">
-                              <input type="date" aria-label="Preferred date">
+                              <input type="date" name="date" aria-label="Preferred date" required>
                               <i class="fa-solid fa-calendar-days"></i>
                            </div>
                         </div>
                      </div>
                   </div>
+                  <div class="bd-cta__btn mt-10">
+                     <button type="submit" class="bd-theme__btn-2">get appointment on WhatsApp</button>
+                  </div>
                </form>
-               <div class="bd-cta__btn mt-10">
-                  <a class="bd-theme__btn-2" href="contact.html">get appointment</a>
-               </div>
+               <script>
+               (function(){var f=document.getElementById('satvik-appointment');if(!f)return;var d=f.querySelector('[name=date]');if(d)d.min=new Date().toISOString().slice(0,10);
+               f.addEventListener('submit',function(e){e.preventDefault();if(!f.reportValidity())return;var v=function(n){return (f.elements[n].value||'').trim()};
+               var t='Hi Satvik, I would like to book an appointment.\nName: '+v('name')+'\nPhone: '+v('phone')+(v('email')?'\nEmail: '+v('email'):'')+'\nPreferred date: '+v('date');
+               window.open('https://wa.me/918200718103?text='+encodeURIComponent(t),'_blank','noopener');
+               var ok=document.getElementById('satvik-appt-ok');if(!ok){ok=document.createElement('p');ok.id='satvik-appt-ok';ok.setAttribute('role','status');ok.style.cssText='margin-top:16px;padding:12px 14px;border-radius:8px;background:#f1f8f1;border:1px solid #a5d6a7;color:#1b5e20';f.appendChild(ok);}
+               ok.textContent='Your request is ready in WhatsApp. Press Send there, and we will reply to confirm a time for '+v('date')+'.';});
+               var msgs={name:'Enter your full name, like Priya Patel.',phone:'Enter a 10-digit mobile number, like 98765 43210.',email:'Check the email address. It needs an @ and a domain, like name@gmail.com.',date:'Choose today or a later date.'};
+               [].forEach.call(f.elements,function(el){if(!msgs[el.name])return;el.addEventListener('invalid',function(){el.setCustomValidity('');if(!el.validity.valid)el.setCustomValidity(msgs[el.name]);});el.addEventListener('input',function(){el.setCustomValidity('');});});
+               })();
+               </script>
             </div>
          </div>
          <div class="col-lg-6">
@@ -807,5 +818,6 @@
    <script src="assets/js/main.js"></script>
      <script src="assets/js/satvik-cart.js"></script>
   <script src="/assets/js/royal.js" defer></script>
+<script src="/assets/js/satvik-states.js" defer></script>
 </body>
 </html>

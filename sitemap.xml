@@ -144,9 +144,29 @@
   </url>
   <url>
     <loc>https://satvikmilkfarm.com/blog/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://satvikmilkfarm.com/blog/how-to-make-paneer-tikka-at-home.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://satvikmilkfarm.com/assets/img/og/og-malai-paneer.jpg</image:loc>
+      <image:caption>How to Make Paneer Tikka at Home, in the Oven or on a Tawa</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://satvikmilkfarm.com/blog/how-to-make-gajar-halwa-at-home.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://satvikmilkfarm.com/assets/img/og/og-buffalo-milk.jpg</image:loc>
+      <image:caption>How to make gajar halwa at home</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://satvikmilkfarm.com/blog/how-to-store-ghee-at-home.html</loc>
@@ -202,7 +222,7 @@
   </url>
   <url>
     <loc>https://satvikmilkfarm.com/blog/how-to-store-fresh-milk-at-home.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -391,5 +411,9 @@
   <url>
     <loc>https://satvikmilkfarm.com/milk-delivery-pardi.html</loc>
     <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://satvikmilkfarm.com/milk-yield-calculator.html</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
 </urlset>
