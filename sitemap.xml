@@ -144,9 +144,19 @@
   </url>
   <url>
     <loc>https://satvikmilkfarm.com/blog/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://satvikmilkfarm.com/blog/how-to-make-rice-kheer-at-home.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://satvikmilkfarm.com/assets/img/og/og-product-02.jpg</image:loc>
+      <image:caption>How to Make Rice Kheer at Home, Creamy and Without Lumps</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://satvikmilkfarm.com/blog/how-to-make-paneer-tikka-at-home.html</loc>
