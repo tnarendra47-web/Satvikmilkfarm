@@ -49,6 +49,7 @@ Prices can change; the shop page is the source of truth.
 
 ## Blog articles
 
+- [How to Make Masala Chai at Home with Fresh Milk](https://satvikmilkfarm.com/blog/how-to-make-masala-chai-at-home.html)
 - [How to Make Rice Kheer at Home, Creamy and Without Lumps](https://satvikmilkfarm.com/blog/how-to-make-rice-kheer-at-home.html)
 - [How to Make Paneer Tikka at Home, in the Oven or on a Tawa](https://satvikmilkfarm.com/blog/how-to-make-paneer-tikka-at-home.html)
 - [How to Make Gajar Halwa at Home with Milk and Ghee](https://satvikmilkfarm.com/blog/how-to-make-gajar-halwa-at-home.html)
