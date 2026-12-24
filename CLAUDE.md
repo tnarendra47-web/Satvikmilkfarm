@@ -38,6 +38,8 @@ Read this first in every session. The full status, pending items and file index 
 - **Amazon (owner, 11 Dec):** Satvik Sambrani Cups are live at https://www.amazon.in/dp/B0HVPMYGJ8. The product is 100% cow dung; stock is limited.
 - **Hashtags (owner, 11 Dec):** every IG/FB post carries #Vapi AND #Valsad. Local set: #Vapi #Valsad #Pardi #Navsari #Daman #SouthGujarat #Gujarat (web trackers: #vapi ~0.9-1.3M posts, ~250/day; #valsad ~1.3M, ~1.5K/week; neighbours #navsari, #daman, #surat). Add 2-4 topic tags (#30DaysOfPurity, #MilkTest, #PureMilk, #MythOrFact, #PurityQuiz, #SambraniCups, #Pooja). 8-15 tags total, #SatvikMilkFarm first. Threads stays #SatvikMilkFarm only. Instagram's hashtag API needs Meta review (blocked), so re-check counts on Instagram search monthly.
 
+- **Performance playbook (owner, 24 Dec):** `final/PERFORMANCE_PLAYBOOK.md` holds what works (reels ~10x carousels, real farm/team posts, evening slots, reply prompts) and is read and updated every Sunday before building the week. Its 'needs the owner's OK' items (new slots, 2 posts/day, weekly boost) apply only once approved.
+
 ## Style
 - **Brand palette:** plum #393045 and #504360, gold #C9A24B, ivory #FBF6EA. Font: Poppins (brochures).
 - **Reels:** the Lemo-Opuscar "Watercolor Brush" style (skill `lemo-opuscar`, library at ~/lemo-opuscar, install with `setup.sh deps`). Source code is in `final/source/films/`. Format: 1080×1920, 30 fps, about 28 s. ffmpeg 6 can't run the library's `mux.sh`, so mux by hand with loudnorm −14.
