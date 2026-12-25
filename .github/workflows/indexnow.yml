@@ -1,0 +1,47 @@
+# Tells Bing and other IndexNow engines about new and changed pages after a publish.
+# On a push: pages whose sitemap <lastmod> is today or yesterday. Run by hand: every page.
+name: IndexNow
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: indexnow
+  cancel-in-progress: true
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      HOST: satvikmilkfarm.com
+      KEY: c16ede94649bc202431656991ca44780
+      ALL: ${{ github.event_name == 'workflow_dispatch' }}
+    steps:
+      - name: Wait for the site to deploy
+        if: github.event_name == 'push'
+        run: sleep 240
+      - name: Submit changed pages
+        run: |
+          python3 - <<'PY'
+          import datetime, json, os, re, urllib.request
+          host, key = os.environ["HOST"], os.environ["KEY"]
+          def get(url, data=None, headers={}):
+              req = urllib.request.Request(url, data, {"User-Agent": "Mozilla/5.0 (IndexNow ping)", **headers})
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  return r.status, r.read().decode("utf-8", "replace")
+          assert get(f"https://{host}/{key}.txt")[1].strip() == key, "key file is not live"
+          today = datetime.datetime.now(datetime.timezone.utc).date()
+          recent = {str(today - datetime.timedelta(days=n)) for n in (-1, 0, 1)}
+          urls = []
+          for block in re.findall(r"<url>(.*?)</url>", get(f"https://{host}/sitemap.xml")[1], re.S):
+              loc = re.search(r"<loc>\s*(.*?)\s*</loc>", block).group(1)
+              mod = re.search(r"<lastmod>\s*(\d{4}-\d\d-\d\d)", block)
+              if os.environ["ALL"] == "true" or (mod and mod.group(1) in recent):
+                  urls.append(loc)
+          if not urls:
+              raise SystemExit(print("No recently changed pages."))
+          body = json.dumps({"host": host, "key": key, "keyLocation": f"https://{host}/{key}.txt", "urlList": urls}).encode()
+          status, _ = get("https://api.indexnow.org/indexnow", body, {"Content-Type": "application/json; charset=utf-8"})
+          print(f"Submitted {len(urls)} pages, IndexNow answered {status}")
+          PY
