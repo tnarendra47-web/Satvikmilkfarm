@@ -148,6 +148,20 @@
         box-shadow: 0 2px 10px rgba(231, 76, 60, 0.3);
         box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
       }
+      /* The search box sits above the products, not beside them */
+      body .bd-product__area .container > .row > .col-xxl-12 { display: block; }
+      .satvik-search input { min-width: 0 !important; max-width: 100%; box-sizing: border-box; }
+      /* Keep long product names inside the card at every screen width */
+      .bd-product__content { container-type: inline-size; }
+      .bd-product__area .bd-product__content h4 {
+        width: calc(100% + 28px);
+        margin-left: -14px;
+        margin-right: -14px;
+        font-size: 16px;
+        font-size: clamp(14px, 12.5cqi, 18px);
+        overflow-wrap: anywhere;
+      }
+      .bd-product__content h4 > span { min-width: 0; }
     </style>
       <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "Product", "name": "Gir Cow fresh Milk", "image": "https://satvikmilkfarm.com/assets/img/product/product-28.jpeg", "brand": {"@type": "Brand", "name": "Satvik Milk Farm"}, "offers": {"@type": "Offer", "priceCurrency": "INR", "price": "110.00", "availability": "https://schema.org/InStock", "url": "https://satvikmilkfarm.com/shop.html", "seller": {"@type": "Organization", "name": "Satvik Milk Farm"}}}}, {"@type": "ListItem", "position": 2, "item": {"@type": "Product", "name": "Full Fat Milk", "image": "https://satvikmilkfarm.com/assets/img/product/product-02.jpeg", "brand": {"@type": "Brand", "name": "Satvik Milk Farm"}, "offers": {"@type": "Offer", "priceCurrency": "INR", "price": "79.00", "availability": "https://schema.org/InStock", "url": "https://satvikmilkfarm.com/shop.html", "seller": {"@type": "Organization", "name": "Satvik Milk Farm"}}}}, {"@type": "ListItem", "position": 3, "item": {"@type": "Product", "name": "Buffalo Milk", "image": "https://satvikmilkfarm.com/assets/img/product/product-22.jpeg", "brand": {"@type": "Brand", "name": "Satvik Milk Farm"}, "offers": {"@type": "Offer", "priceCurrency": "INR", "price": "89.00", "availability": "https://schema.org/InStock", "url": "https://satvikmilkfarm.com/shop.html", "seller": {"@type": "Organization", "name": "Satvik Milk Farm"}}}}, {"@type": "ListItem", "position": 4, "item": {"@type": "Product", "name": "Low Fat Milk (Skimmed)", "image": "https://satvikmilkfarm.com/assets/img/product/product-35.jpeg", "brand": {"@type": "Brand", "name": "Satvik Milk Farm"}, "offers": {"@type": "Offer", "priceCurrency": "INR", "price": "69.00", "availability": "https://schema.org/InStock", "url": "https://satvikmilkfarm.com/shop.html", "seller": {"@type": "Organization", "name": "Satvik Milk Farm"}}}}, {"@type": "ListItem", "position": 5, "item": {"@type": "Product", "name": "Cow Ghee[500g]", "image": "https://satvikmilkfarm.com/assets/img/product/product-03.jpeg", "brand": {"@type": "Brand", "name": "Satvik Milk Farm"}, "offers": {"@type": "Offer", "priceCurrency": "INR", "price": "1200.00", "availability": "https://schema.org/InStock", "url": "https://satvikmilkfarm.com/shop.html", "seller": {"@type": "Organization", "name": "Satvik Milk Farm"}}}}, {"@type": "ListItem", "position": 6, "item": {"@type": "Product", "name": "Buffalo Ghee [500 g]", "image": "https://satvikmilkfarm.com/assets/img/product/product-27.jpeg", "brand": {"@type": "Brand", "name": "Satvik Milk Farm"}, "offers": {"@type": "Offer", "priceCurrency": "INR", "price": "800.00", "availability": "https://schema.org/InStock", "url": "https://satvikmilkfarm.com/shop.html", "seller": {"@type": "Organization", "name": "Satvik Milk Farm"}}}}, {"@type": "ListItem", "position": 7, "item": {"@type": "Product", "name": "Chaas [1 liter]", "image": "https://satvikmilkfarm.com/assets/img/product/product-05.jpeg", "brand": {"@type": "Brand", "name": "Satvik Milk Farm"}, "offers": {"@type": "Offer", "priceCurrency": "INR", "price": "25.00", "availability": "https://schema.org/InStock", "url": "https://satvikmilkfarm.com/shop.html", "seller": {"@type": "Organization", "name": "Satvik Milk Farm"}}}}, {"@type": "ListItem", "position": 8, "item": {"@type": "Product", "name": "Masala Chaas [1 liter]", "image": "https://satvikmilkfarm.com/assets/img/product/product-07.jpeg", "brand": {"@type": "Brand", "name": "Satvik Milk Farm"}, "offers": {"@type": "Offer", "priceCurrency": "INR", "price": "30.00", "availability": "https://schema.org/InStock", "url": "https://satvikmilkfarm.com/shop.html", "seller": {"@type": "Organization", "name": "Satvik Milk Farm"}}}}, {"@type": "ListItem", "position": 9, "item": {"@type": "Product", "name": "Full Fat Curd[1kg]", "image": "https://satvikmilkfarm.com/assets/img/product/product-04.jpeg", "brand": {"@type": "Brand", "name": "Satvik Milk Farm"}, "offers": {"@type": "Offer", "priceCurrency": "INR", "price": "75.00", "availability": "https://schema.org/InStock", "url": "https://satvikmilkfarm.com/shop.html", "seller": {"@type": "Organization", "name": "Satvik Milk Farm"}}}}, {"@type": "ListItem", "position": 10, "item": {"@type": "Product", "name": "Non Fat Curd[1kg]", "image": "https://satvikmilkfarm.com/assets/img/product/product-26.jpeg", "brand": {"@type": "Brand", "name": "Satvik Milk Farm"}, "offers": {"@type": "Offer", "priceCurrency": "INR", "price": "65.00", "availability": "https://schema.org/InStock", "url": "https://satvikmilkfarm.com/shop.html", "seller": {"@type": "Organization", "name": "Satvik Milk Farm"}}}}, {"@type": "ListItem", "position": 11, "item": {"@type": "Product", "name": "Lassi [250ml]", "image": "https://satvikmilkfarm.com/assets/img/product/product-23.jpeg", "brand": {"@type": "Brand", "name": "Satvik Milk Farm"}, "offers": {"@type": "Offer", "priceCurrency": "INR", "price": "25.00", "availability": "https://schema.org/InStock", "url": "https://satvikmilkfarm.com/shop.html", "seller": {"@type": "Organization", "name": "Satvik Milk Farm"}}}}, {"@type": "ListItem", "position": 12, "item": {"@type": "Product", "name": "Malai Lassi [250ml]", "image": "https://satvikmilkfarm.com/assets/img/product/product-36.jpeg", "brand": {"@type": "Brand", "name": "Satvik Milk Farm"}, "offers": {"@type": "Offer", "priceCurrency": "INR", "price": "30.00", "availability": "https://schema.org/InStock", "url": "https://satvikmilkfarm.com/shop.html", "seller": {"@type": "Organization", "name": "Satvik Milk Farm"}}}}, {"@type": "ListItem", "position": 13, "item": {"@type": "Product", "name": "Low Fat Paneer[250g]", "image": "https://satvikmilkfarm.com/assets/img/product/product-24.jpeg", "brand": {"@type": "Brand", "name": "Satvik Milk Farm"}, "offers": {"@type": "Offer", "priceCurrency": "INR", "price": "210.00", "availability": "https://schema.org/InStock", "url": "https://satvikmilkfarm.com/shop.html", "seller": {"@type": "Organization", "name": "Satvik Milk Farm"}}}}, {"@type": "ListItem", "position": 14, "item": {"@type": "Product", "name": "Malai Paneer[250g]", "image": "https://satvikmilkfarm.com/assets/img/product/prodcut-28.jpeg", "brand": {"@type": "Brand", "name": "Satvik Milk Farm"}, "offers": {"@type": "Offer", "priceCurrency": "INR", "price": "210.00", "availability": "https://schema.org/InStock", "url": "https://satvikmilkfarm.com/shop.html", "seller": {"@type": "Organization", "name": "Satvik Milk Farm"}}}}, {"@type": "ListItem", "position": 15, "item": {"@type": "Product", "name": "Vermicompost[50kg]", "image": "https://satvikmilkfarm.com/assets/img/product/product-30.jpeg", "brand": {"@type": "Brand", "name": "Satvik Milk Farm"}, "offers": {"@type": "Offer", "priceCurrency": "INR", "price": "400.00", "availability": "https://schema.org/InStock", "url": "https://satvikmilkfarm.com/shop.html", "seller": {"@type": "Organization", "name": "Satvik Milk Farm"}}}}, {"@type": "ListItem", "position": 16, "item": {"@type": "Product", "name": "Cow Dung", "image": "https://satvikmilkfarm.com/assets/img/product/product-32.jpeg", "brand": {"@type": "Brand", "name": "Satvik Milk Farm"}, "offers": {"@type": "Offer", "priceCurrency": "INR", "price": "150.00", "availability": "https://schema.org/InStock", "url": "https://satvikmilkfarm.com/shop.html", "seller": {"@type": "Organization", "name": "Satvik Milk Farm"}}}}, {"@type": "ListItem", "position": 17, "item": {"@type": "Product", "name": "dung powder", "image": "https://satvikmilkfarm.com/assets/img/product/product-33.jpeg", "brand": {"@type": "Brand", "name": "Satvik Milk Farm"}, "offers": {"@type": "Offer", "priceCurrency": "INR", "price": "200.00", "availability": "https://schema.org/InStock", "url": "https://satvikmilkfarm.com/shop.html", "seller": {"@type": "Organization", "name": "Satvik Milk Farm"}}}}, {"@type": "ListItem", "position": 18, "item": {"@type": "Product", "name": "Cow Urine", "image": "https://satvikmilkfarm.com/assets/img/product/product-25.jpeg", "brand": {"@type": "Brand", "name": "Satvik Milk Farm"}, "offers": {"@type": "Offer", "priceCurrency": "INR", "price": "25.00", "availability": "https://schema.org/InStock", "url": "https://satvikmilkfarm.com/shop.html", "seller": {"@type": "Organization", "name": "Satvik Milk Farm"}}}}, {"@type": "ListItem", "position": 19, "item": {"@type": "Product", "name": "Soy Milk(500 ml)", "image": "https://satvikmilkfarm.com/assets/img/product/product-29.jpeg", "brand": {"@type": "Brand", "name": "Satvik Milk Farm"}, "offers": {"@type": "Offer", "priceCurrency": "INR", "price": "50.00", "availability": "https://schema.org/InStock", "url": "https://satvikmilkfarm.com/shop.html", "seller": {"@type": "Organization", "name": "Satvik Milk Farm"}}}}, {"@type": "ListItem", "position": 20, "item": {"@type": "Product", "name": "Tofu [250g]", "image": "https://satvikmilkfarm.com/assets/img/product/product-21.jpeg", "brand": {"@type": "Brand", "name": "Satvik Milk Farm"}, "offers": {"@type": "Offer", "priceCurrency": "INR", "price": "80.00", "availability": "https://schema.org/InStock", "url": "https://satvikmilkfarm.com/shop.html", "seller": {"@type": "Organization", "name": "Satvik Milk Farm"}}}}, {"@type": "ListItem", "position": 21, "item": {"@type": "Product", "name": "Satvik Sambrani Cups", "image": "https://satvikmilkfarm.com/assets/img/product/sambrani-cups.webp", "brand": {"@type": "Brand", "name": "Satvik Milk Farm"}, "offers": {"@type": "Offer", "priceCurrency": "INR", "price": "159.00", "availability": "https://schema.org/InStock", "url": "https://satvikmilkfarm.com/shop.html", "seller": {"@type": "Organization", "name": "Satvik Milk Farm"}}}}]}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -673,7 +687,7 @@
                             />
                           </div>
                           <div class="bd-product__content">
-                            <h4>Cow Ghee[500g]</h4>
+                            <h4><span>Cow Ghee<wbr>[500g]</span></h4>
                             <span class="bd-product__new-price">₹1200.00</span>
                           </div>
                         </div>
@@ -734,7 +748,7 @@
                             />
                           </div>
                           <div class="bd-product__content">
-                            <h4>Full Fat Curd[1kg]</h4>
+                            <h4><span>Full Fat Curd<wbr>[1kg]</span></h4>
                             <span class="bd-product__new-price">₹75.00</span>
                             <span class="bd-product__old-price"
                               ><del>₹85.00</del></span
@@ -751,7 +765,7 @@
                             />
                           </div>
                           <div class="bd-product__content">
-                            <h4>Non Fat Curd[1kg]</h4>
+                            <h4><span>Non Fat Curd<wbr>[1kg]</span></h4>
                             <span class="bd-product__new-price">₹65.00</span>
                           </div>
                         </div>
@@ -801,7 +815,7 @@
                             />
                           </div>
                           <div class="bd-product__content">
-                            <h4>Low Fat Paneer[250g]</h4>
+                            <h4><span>Low Fat Paneer<wbr>[250g]</span></h4>
                             <span class="bd-product__new-price">₹210.00</span>
                           </div>
                         </div>
@@ -815,7 +829,7 @@
                             />
                           </div>
                           <div class="bd-product__content">
-                            <h4>Malai Paneer[250g]</h4>
+                            <h4><span>Malai Paneer<wbr>[250g]</span></h4>
                             <span class="bd-product__new-price">₹210.00</span>
                           </div>
                         </div>
@@ -830,7 +844,7 @@
                             />
                           </div>
                           <div class="bd-product__content">
-                            <h4>Vermicompost[50kg]</h4>
+                            <h4><span>Vermicompost<wbr>[50kg]</span></h4>
                             <span class="bd-product__new-price">₹400.00</span>
                             <span class="bd-product__old-price"
                               ><del>₹450.00</del></span
