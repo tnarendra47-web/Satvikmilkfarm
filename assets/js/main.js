@@ -104,7 +104,7 @@
     });
 
 	// Nice Select Js
-	$('select').niceSelect();
+	$('select').not('.yc-box select').niceSelect(); // calculators keep native selects, so their input events fire
 
 	//  Hero active Js
 	if (jQuery(".hero__active").length > 0) {

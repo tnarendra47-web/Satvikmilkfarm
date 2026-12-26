@@ -76,7 +76,7 @@
     "https://satvikmilkfarm.com/assets/img/blog/buffalo-milk.jpg"
   ],
   "datePublished": "2026-11-19",
-  "dateModified": "2026-12-15",
+  "dateModified": "2026-12-26",
   "author": {
     "@type": "Organization",
     "name": "Satvik Milk Farm",
@@ -214,6 +214,14 @@
     </script>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/royal.css">
+    <style>
+      .yc-box { background:#fff; border:1px solid #e8e2d4; border-radius:12px; padding:1.25rem; margin:1rem 0 1.5rem; box-shadow:0 6px 18px rgba(0,0,0,0.05); }
+      .yc-box h3 { font-size:1.15rem; margin:0 0 .75rem; }
+      .yc-row { display:flex; flex-wrap:wrap; gap:12px; }
+      .yc-row label { display:flex; flex-direction:column; font-weight:600; font-size:0.95rem; flex:1 1 150px; min-width:0; }
+      .yc-row input, .yc-row select { margin-top:6px; min-height:44px; width:100%; padding:0.55rem 0.7rem; border:1px solid #999; border-radius:6px; font-size:1rem; background:#fff; color:#222; }
+      .yc-box output { display:block; margin:.9rem 0 .5rem; font-weight:600; }
+    </style>
 </head>
 <body class="royal">
     <header class="rhd"><nav class="navbar navbar-expand-lg"><div class="container"><a class="navbar-brand" href="/" aria-label="Satvik Milk Farm home"><span class="medal"><img src="/img/logo.webp" alt="Satvik Milk Farm logo"></span></a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Menu"><i class="fas fa-bars"></i></button><div class="collapse navbar-collapse" id="navbarNav"><ul class="navbar-nav"><li class="nav-item"><a class="nav-link" href="/">Home</a></li><li class="nav-item"><a class="nav-link" href="/shop.html">Shop</a></li><li class="nav-item"><a class="nav-link" href="/about.html">About</a></li><li class="nav-item"><a class="nav-link" href="/gallery.html">Gallery</a></li><li class="nav-item"><a class="nav-link active" href="/blog/">Blog</a></li><li class="nav-item"><a class="nav-link" href="/service-details.html">Consultation</a></li><li class="nav-item"><a class="nav-link" href="/contact.html">Contact</a></li></ul><a class="rbtn" href="https://wa.me/918200718103?text=Hi%20Satvik%2C%20I%27d%20like%20to%20order%20milk" target="_blank" rel="noopener">Order on WhatsApp</a></div></div></nav></header>
@@ -221,7 +229,7 @@
       <div class="container">
         <p class="mb-2"><a href="/">Home</a> / <a href="/blog/">Blog</a> / How to make khoya (mawa) at home</p>
         <h1>How to Make Khoya (Mawa) at Home from Milk: Step by Step</h1>
-        <p class="satvik-blog-meta">By Satvik Milk Farm, Kumbhariya, Borlai, Valsad · Updated 8 December 2026</p>
+        <p class="satvik-blog-meta">By Satvik Milk Farm, Kumbhariya, Borlai, Valsad · Updated 26 December 2026</p>
       </div>
     </section>
     <section class="satvik-blog-content">
@@ -231,6 +239,7 @@
             <div class="satvik-callout">
               <strong>Quick answer:</strong> Pour <strong>1 litre of whole milk</strong> (buffalo or full-fat) into a <strong>heavy-bottomed kadai</strong>, bring it to a boil, then keep it on a <strong>low flame for about 2 hours</strong>, stirring every few minutes and scraping the dried milk from the sides back in. When the milk thickens like rabdi, then turns grainy and finally <strong>comes together as one soft mass that leaves the pan</strong>, switch off. Expect roughly <strong>180–250 g of khoya per litre</strong>; buffalo milk gives more than cow milk. Put the other way round, 1 kg of khoya needs roughly 4 kg of buffalo milk or 5 kg of cow milk. Cool, cover and refrigerate. On 8 December 2026 our <a href="/shop.html">shop page</a> lists Buffalo Milk at ₹89 per litre and Full Fat Milk at ₹79 per litre.
             </div>
+            <p><a href="#khoya-calculator"><strong>Work out your own quantity:</strong> jump to the khoya calculator</a></p>
 
             <img class="satvik-article-img" src="/assets/img/blog/buffalo-milk.jpg" alt="Buffalo Milk from Satvik Milk Farm, Vapi and Valsad, suitable for making khoya at home" width="1000" height="912" />
 
@@ -281,7 +290,31 @@
 
             <img class="satvik-article-img" src="/assets/img/product/product-02.jpeg" alt="Full Fat Milk from Satvik Milk Farm, a whole milk option for homemade khoya" width="1280" height="853" loading="lazy" />
 
-            <h2>How much khoya will 1 litre of milk give?</h2>
+            <h2 id="khoya-calculator">How much khoya will 1 litre of milk give?</h2>
+            <div class="yc-box" id="khoya-tool">
+              <h3>Khoya calculator</h3>
+              <div class="yc-row">
+                <label>I have or want<select id="kc-mode"><option value="milk">Milk (litres)</option><option value="khoya">Khoya (kg)</option></select></label>
+                <label>How much<input id="kc-qty" type="number" min="0" step="0.25" value="1" inputmode="decimal"></label>
+                <label>Type of milk<select id="kc-type"><option value="0.25">Buffalo milk</option><option value="0.2">Cow milk (full fat)</option></select></label>
+              </div>
+              <output id="kc-out" for="kc-mode kc-qty kc-type">1 litre of buffalo milk makes about 250 g of khoya.</output>
+              <small>A kitchen estimate: drier khoya weighs less. For paneer and curd too, use the <a href="/milk-yield-calculator.html">full milk yield calculator</a>.</small>
+            </div>
+            <script>
+            (function(){
+              var g=function(i){return document.getElementById(i);};
+              function kg(x){return x<1?Math.round(x*1000)+' g':(Math.round(x*100)/100)+' kg';}
+              function litres(x){x=Math.round(x*100)/100;return x+(x===1?' litre':' litres');}
+              function run(){
+                var q=parseFloat(g('kc-qty').value),r=+g('kc-type').value,m=r===0.25?'buffalo milk':'cow milk';
+                g('kc-out').textContent=!(q>0)?'Enter an amount above 0.':g('kc-mode').value==='milk'
+                  ?litres(q)+' of '+m+(q===1?' makes':' make')+' about '+kg(q*r)+' of khoya.'
+                  :kg(q)+' of khoya needs about '+litres(q/r)+' of '+m+'.';
+              }
+              ['kc-mode','kc-qty','kc-type'].forEach(function(i){g(i).addEventListener('input',run);});
+            })();
+            </script>
             <p>Published home recipes report about <strong>180–250 g</strong> of khoya from 1 litre of whole milk. Dairy-technology course material gives typical yields of <strong>21.6–23% from buffalo milk</strong> and <strong>18.3–18.5% from cow milk</strong>, or roughly <strong>1 kg of khoya from 4 kg of buffalo milk or 5 kg of cow milk</strong>. Softer khoya (more moisture) weighs more; firm khoya weighs less. Watered-down milk gives less khoya and takes longer. Fresh khoya is what makes <a href="/blog/how-to-make-gajar-halwa-at-home.html">gajar halwa with khoya</a> rich.</p>
 
             <h2>How to store homemade khoya</h2>
