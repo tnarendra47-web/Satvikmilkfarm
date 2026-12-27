@@ -30,6 +30,23 @@ Re-run this review every Sunday before building the week, and update this file w
 
 Top posts ever: sambrani "pooja room box" reel (1,571 reach, 10 PM), "Is your milk really milk?" carousel, the team reel, the cows reel, the founders posts. **People, cows, the farm and our own products beat text cards by about 10×.**
 
+## Week 3 review (27 Dec, 22 IG posts, 21–27 Dec)
+
+| Cut | Week 3 median reach | Week 2 median reach |
+|---|---|---|
+| All posts | 11 (22 posts) | 19 (25 posts) |
+| Reels | **90** (2) | **152** (3) |
+| Single images | 12 (6) | 20 (6) |
+| Carousels | 10 (14) | 16.5 (16) |
+| Farm life topic | **79** (2) | 152 (1) |
+| 8 AM / 1 PM / 7 PM | 12 / 10 / 13 | 18 / 17 / 20 |
+
+- Comments: 0 again in both weeks. Interactions per post: 1.8 (Week 2: 1.6).
+- Followers: Instagram 132 (+1 since 24 Dec), Facebook 4, Threads 1. 7-day IG reach 354.
+- Top 3: Christmas calf reel (136), "Read the ghee label" carousel (111, a question-style hook, the only text card above 50), the product-boxes reel (44).
+- Lesson: reach per text card keeps falling (16 → 10 for carousels). Reels and real farm posts are still ~8× better. Only 2 reels went out this week, below the 3-reel rule, because no new farm clips arrived.
+- For Week 4: 3 reels in Watercolor style built from our own cards, label-reading and "what to check" posts get question hooks, 2 farm posts use real photos we already have.
+
 ## Rules I now apply when building each week (inside the owner's existing rules)
 
 1. **Hook on slide 1 / first line**: a question or surprise in ≤8 words ("Is your ghee really ghee?"), never a label like "Purity Check #7".

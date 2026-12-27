@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Week 4 post approval</title>
+<meta name="claude:search" content="A review page for one week of Instagram posts for a dairy farm: 21 posts across seven days, three a day at 8 AM, 1 PM and 7 PM. Each post shows its slides in a swipeable row and its exact caption, so the owner can approve the whole week at once. Plum and gold cards, like a printed weekly content calendar.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an approval sheet for the owner
+   IDEA a printed weekly content calendar, one row per day
+   PICTURE the posts themselves, slides in a swipe row
+   COLOUR ivory ground, plum ink, gold accent (Satvik brand)
+   TYPE Poppins throughout
+   LAYOUT header band with the ask, then day rows of three post cards; one column on phones */
+:root{color-scheme:light dark;--bg:light-dark(#FBF6EA,#1c1724);--card:light-dark(#ffffff,#2a2234);--ink:light-dark(#393045,#f3ede0);--soft:light-dark(#6a5d7c,#c9bfd6);--gold:#C9A24B;--plum:#393045;--line:light-dark(#e6dcc4,#43395099)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;margin:0;overflow-x:clip}
+.top{background:var(--plum);color:#FBF6EA;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 36px);padding-bottom:32px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;letter-spacing:-.02em;margin:0 0 10px;max-width:22ch}
+.top p{margin:0;max-width:62ch;color:#e9e1f0}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:20px}
+.facts div{font-size:14px;color:#d8cfe3}.facts b{display:block;font-size:26px;color:var(--gold);line-height:1.1}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));padding-block:24px 56px}
+.checks{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:28px}
+.checks h2{font-size:18px;margin:0 0 6px}.checks ul{margin:0;padding-left:20px}.checks li{margin:4px 0}
+.day{border-top:3px solid var(--gold);padding-top:14px;margin-top:30px}
+.day h2{font-size:24px;margin:0 0 12px;letter-spacing:-.01em}
+.also{margin:-4px 0 12px;color:var(--soft);font-size:15px}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column}
+.post header{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.post header b{font-size:20px;color:var(--plum);background:var(--gold);border-radius:8px;padding:0 10px;white-space:nowrap}
+.post header span{font-size:13px;color:var(--soft);text-align:right}
+.sl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;border-radius:10px}
+.sl img{flex:0 0 100%;width:100%;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:start;border-radius:10px;display:block}
+.cnt{font-size:13px;color:var(--soft);margin-top:6px}
+.note{background:light-dark(#fff4d6,#3a3020);border-left:4px solid var(--gold);padding:8px 12px;border-radius:8px;font-size:14px;margin:10px 0 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13.5px/1.5 Poppins,system-ui,sans-serif;background:light-dark(#faf7f0,#211b29);border-radius:10px;padding:10px 12px;margin:10px 0 0;flex:1}
+video{width:100%;aspect-ratio:9/16;border-radius:10px;display:block;background:#000;object-fit:cover}
+.changed{background:var(--card);border:2px solid var(--gold);border-radius:14px;padding:16px 20px;margin-bottom:18px}.changed h2{font-size:18px;margin:0 0 6px}.changed ul{margin:0;padding-left:20px}.changed li{margin:4px 0}
+.extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.extras img{width:100%;border-radius:10px;display:block;max-height:520px;object-fit:cover}
+@media(max-width:980px){.posts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.posts,.extras{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="top">
+<h1>Week 4 posts, 28 Dec – 3 Jan: approve the whole week</h1>
+<p>Curd, chaas, lassi and sweets week of 30 Days of Purity, plus New Year. 21 posts, 3 a day. Reply “approved” in the chat, or tell me which posts to change, and I’ll schedule all of them at once.</p>
+<div class="facts"><div><b>21</b>posts</div><div><b>3</b>farm reels (your real clips)</div><div><b>13</b>3-language carousels</div><div><b>5</b>English quizzes and poll</div><div><b>8 AM · 1 PM · 7 PM</b>IST</div></div>
+</div>
+<main class="wrap">
+<div class="changed"><h2>What changed and why (from last week’s numbers)</h2><ul>
+<li><b>Reels went from 2 to 3, all made from your real farm clips.</b> Last week reels reached a median of 90 people; carousels reached 10. The Christmas calf reel (136) was our top post.</li>
+<li><b>Two plan posts were swapped for farm reels</b>, because farm posts reach about 8× more than text cards: “Our chaas and lassi” (Wed 7 PM) and “Meet the founders: Soni” (Sun 1 PM). Both need your real details and photos; send them and I’ll swap them back.</li>
+<li><b>Every first slide is now a question</b> (“Starch in your curd?”, “Is that silver vark real silver?”). Last week’s only text card above 50 reach, “Read the ghee label”, had a question-style hook.</li>
+<li><b>Every caption ends with a one-tap reply</b> (YES/NO, 👍/👎, 1–4), because comments are still 0.</li>
+<li>Slots stay at 8 AM, 1 PM and 7 PM and the count stays at 21, until you approve the changes in the playbook (fewer posts, evening slots, a small boost).</li>
+</ul></div>
+<div class="checks"><h2>Before you approve</h2><ul>
+<li>Every slide passed the layout check, and I looked at each one and at frames from each reel.</li>
+<li>Home tests are from FSSAI DART (starch with iodine; the silver vark flame test), each with “A home test is a first check; only a lab confirms.”</li>
+<li>Please check the Hindi and Gujarati wording: the translations are mine.</li>
+<li><b>Still no food photos:</b> the curd, lassi and sweets posts use icon cards, as in Week 4. Phone photos of your curd, chaas and lassi would lift these posts a lot.</li>
+<li>The reels use your 4 Dec farm clips with their own farm sound, no borrowed music, so there’s no copyright risk on YouTube. A few of these clips appeared in earlier reels.</li>
+<li>“Myth quick-fire: 3 myths in one carousel” (Thu 1 PM) became a single myth about sweet colours, to keep the 3-language format.</li>
+</ul></div>
+<section class="day"><h2>Mon 28 Dec</h2><div class="posts"><article class="post"><header><b>8 AM</b><span>Carousel · English, Hindi, Gujarati</span></header>
+<div class="sl"><img src="web_w4_d22_0800_check9_curd_starch_en.jpg" alt="d22_0800_check9_curd_starch slide 1" loading="lazy"><img src="web_w4_d22_0800_check9_curd_starch_hi.jpg" alt="d22_0800_check9_curd_starch slide 2" loading="lazy"><img src="web_w4_d22_0800_check9_curd_starch_gu.jpg" alt="d22_0800_check9_curd_starch slide 3" loading="lazy"></div><span class="cnt">3 slides, swipe</span><pre>Is there starch in your curd? 🥣
+Mix 1 tsp of curd with a little water and boil it. Let it cool fully, then add 2–3 drops of tincture of iodine. Blue means starch may be present.
+A home test is a first check; only a lab confirms. (Source: FSSAI DART)
+
+शुद्धता जाँच #9: दही में स्टार्च? आयोडीन से नीला हो तो सावधान।
+શુદ્ધતા ચકાસણી #9: દહીંમાં સ્ટાર્ચ? આયોડિનથી વાદળી થાય તો ધ્યાન રાખો.
+
+Swipe for Hindi and Gujarati 👉
+Will you try it this week? Reply YES or NO 👇
+#SatvikMilkFarm #30DaysOfPurity #Curd #Dahi #PurityCheck #Vapi #Valsad #Pardi #Navsari #Daman #SouthGujarat #Gujarat</pre></article><article class="post"><header><b>1 PM</b><span>Carousel · English, Hindi, Gujarati</span></header>
+<div class="sl"><img src="web_w4_d22_1300_myth_thick_curd_en.jpg" alt="d22_1300_myth_thick_curd slide 1" loading="lazy"><img src="web_w4_d22_1300_myth_thick_curd_hi.jpg" alt="d22_1300_myth_thick_curd slide 2" loading="lazy"><img src="web_w4_d22_1300_myth_thick_curd_gu.jpg" alt="d22_1300_myth_thick_curd slide 3" loading="lazy"></div><span class="cnt">3 slides, swipe</span><pre>Myth or fact: “Thick curd always means full-cream milk.” ❌ MYTH
+Thickness depends on how long it sets, the warmth and the culture, and thickeners can be added. Thick isn’t proof; a test is.
+
+मिथक: गाढ़ा दही मतलब हमेशा फ़ुल-क्रीम दूध। गाढ़ापन सबूत नहीं है।
+ભ્રમ: ઘટ્ટ દહીં એટલે હંમેશા ફુલ-ક્રીમ દૂધ. ઘટ્ટપણું પુરાવો નથી.
+
+Swipe for Hindi and Gujarati 👉
+Did you believe this one? Reply 👍 or 👎
+#SatvikMilkFarm #30DaysOfPurity #MythOrFact #Curd #Vapi #Valsad #Pardi #Navsari #Daman #SouthGujarat #Gujarat</pre></article><article class="post"><header><b>7 PM</b><span>Single image · English</span></header>
+<div class="sl"><img src="web_w4_d22_1900_quiz7.jpg" alt="d22_1900_quiz7 slide 1" loading="lazy"></div><pre>Purity Quiz 🧠 Your curd is very thick. What does that prove?
+A) It’s made from full-cream milk  B) It’s 100% pure  C) Nothing on its own: a test does  D) It has no water
+Comment your answer 👇 We reveal it tomorrow at 7 PM.
+Tag someone who sets curd at home.
+#SatvikMilkFarm #30DaysOfPurity #PurityQuiz #Dahi #Vapi #Valsad #Pardi #Navsari #Daman #SouthGujarat #Gujarat</pre></article></div></section>
+<section class="day"><h2>Tue 29 Dec</h2><div class="posts"><article class="post"><header><b>8 AM</b><span>Carousel · English, Hindi, Gujarati</span></header>
+<div class="sl"><img src="web_w4_d23_0800_check10_silver_vark_en.jpg" alt="d23_0800_check10_silver_vark slide 1" loading="lazy"><img src="web_w4_d23_0800_check10_silver_vark_hi.jpg" alt="d23_0800_check10_silver_vark slide 2" loading="lazy"><img src="web_w4_d23_0800_check10_silver_vark_gu.jpg" alt="d23_0800_check10_silver_vark slide 3" loading="lazy"></div><span class="cnt">3 slides, swipe</span><p class="note">The DART test uses a flame, so the slide says to use tongs and keep children away.</p><pre>Is the silver vark on your sweets real silver? ✨
+Take a small piece of vark and hold it with tongs over a flame, away from children. Real silver burns away and leaves a small shiny white ball. Aluminium leaves dark grey or black ash.
+A home test is a first check; only a lab confirms. (Source: FSSAI DART)
+
+शुद्धता जाँच #10: मिठाई का चाँदी वर्क असली है? असली चाँदी सफ़ेद चमकदार गोली छोड़ती है।
+શુદ્ધતા ચકાસણી #10: મીઠાઈનો ચાંદીનો વરખ અસલી છે? અસલી ચાંદી સફેદ ચમકતી ગોળી છોડે છે.
+
+Swipe for Hindi and Gujarati 👉
+Save this for your New Year sweets 📌 Have you ever checked vark? YES or NO 👇
+#SatvikMilkFarm #30DaysOfPurity #Mithai #SilverVark #PurityCheck #Vapi #Valsad #Pardi #Navsari #Daman #SouthGujarat #Gujarat</pre></article><article class="post"><header><b>1 PM</b><span>Carousel · English, Hindi, Gujarati</span></header>
+<div class="sl"><img src="web_w4_d23_1300_sweet_shop_fssai_en.jpg" alt="d23_1300_sweet_shop_fssai slide 1" loading="lazy"><img src="web_w4_d23_1300_sweet_shop_fssai_hi.jpg" alt="d23_1300_sweet_shop_fssai slide 2" loading="lazy"><img src="web_w4_d23_1300_sweet_shop_fssai_gu.jpg" alt="d23_1300_sweet_shop_fssai slide 3" loading="lazy"></div><span class="cnt">3 slides, swipe</span><pre>Does your sweet shop show its FSSAI board? 🏪
+Before you buy: look for the FSSAI licence or registration on display, a clean shop and counters, sweets kept covered, and ask when they were made.
+
+मिठाई की दुकान पर FSSAI बोर्ड है? खरीदने से पहले 4 बातें देखें।
+મીઠાઈની દુકાન FSSAI બોર્ડ બતાવે છે? ખરીદતા પહેલાં 4 વાત જુઓ.
+
+Swipe for Hindi and Gujarati 👉
+Save this for your New Year sweet shopping 📌 Which sweet are you buying? 👇
+#SatvikMilkFarm #30DaysOfPurity #Mithai #FSSAI #NewYear2027 #Vapi #Valsad #Pardi #Navsari #Daman #SouthGujarat #Gujarat</pre></article><article class="post"><header><b>7 PM</b><span>Single image · English</span></header>
+<div class="sl"><img src="web_w4_d23_1900_quiz7_answer.jpg" alt="d23_1900_quiz7_answer slide 1" loading="lazy"></div><pre>Quiz answer: C, Nothing on its own ✅
+Thickness depends on setting time, warmth and the culture, and thickeners can be added. Only a test tells you what’s in it. Did you get it right? 👇
+#SatvikMilkFarm #30DaysOfPurity #PurityQuiz #Curd #Vapi #Valsad #Pardi #Navsari #Daman #SouthGujarat #Gujarat</pre></article></div></section>
+<section class="day"><h2>Wed 30 Dec</h2><div class="posts"><article class="post"><header><b>8 AM</b><span>Carousel · English, Hindi, Gujarati</span></header>
+<div class="sl"><img src="web_w4_d24_0800_chaas_lassi_en.jpg" alt="d24_0800_chaas_lassi slide 1" loading="lazy"><img src="web_w4_d24_0800_chaas_lassi_hi.jpg" alt="d24_0800_chaas_lassi slide 2" loading="lazy"><img src="web_w4_d24_0800_chaas_lassi_gu.jpg" alt="d24_0800_chaas_lassi slide 3" loading="lazy"></div><span class="cnt">3 slides, swipe</span><pre>Chaas or lassi: what really goes in the glass? 🥛
+Chaas is curd churned with plenty of water, with salt, roasted jeera, ginger or coriander. Lassi is curd churned with less water, sweet or salted. Both start with good curd, nothing more is needed.
+
+छाछ या लस्सी: दोनों अच्छे दही से बनती हैं, और कुछ ज़रूरी नहीं।
+છાશ કે લસ્સી: બંને સારા દહીંથી બને છે, બીજું કંઈ જરૂરી નથી.
+
+Swipe for Hindi and Gujarati 👉
+Team chaas or team lassi? Reply 🥛 or 🍹
+#SatvikMilkFarm #Chaas #Lassi #GujaratiFood #30DaysOfPurity #Vapi #Valsad #Pardi #Navsari #Daman #SouthGujarat #Gujarat</pre></article><article class="post"><header><b>1 PM</b><span>Carousel · English, Hindi, Gujarati</span></header>
+<div class="sl"><img src="web_w4_d24_1300_myth_creamy_lassi_en.jpg" alt="d24_1300_myth_creamy_lassi slide 1" loading="lazy"><img src="web_w4_d24_1300_myth_creamy_lassi_hi.jpg" alt="d24_1300_myth_creamy_lassi slide 2" loading="lazy"><img src="web_w4_d24_1300_myth_creamy_lassi_gu.jpg" alt="d24_1300_myth_creamy_lassi slide 3" loading="lazy"></div><span class="cnt">3 slides, swipe</span><pre>Myth or fact: “Creamy lassi needs a thickener.” ❌ MYTH
+Good curd, churned well with little water, gives a thick, creamy lassi on its own. Nothing extra is needed.
+
+मिथक: मलाईदार लस्सी के लिए थिकनर ज़रूरी है। अच्छा दही काफ़ी है।
+ભ્રમ: મલાઈદાર લસ્સી માટે થિકનર જરૂરી છે. સારું દહીં પૂરતું છે.
+
+Swipe for Hindi and Gujarati 👉
+Sweet lassi or salted? Tell us 👇
+#SatvikMilkFarm #30DaysOfPurity #MythOrFact #Lassi #Vapi #Valsad #Pardi #Navsari #Daman #SouthGujarat #Gujarat</pre></article><article class="post"><header><b>7 PM</b><span>Reel · about 15 s · IG, FB, Threads, YouTube</span></header>
+<video src="web_w4_d24_1900_reel_herd.mp4" poster="web_w4_d24_1900_reel_herd_cover.jpg" controls playsinline preload="none"></video><p class="note">Replaces “Our chaas and lassi, made from our own curd”. That needs your real chaas and lassi photos; send them and I’ll swap it back.</p><pre>Breakfast time at our farm 🌾 Can you spot the buffalo?
+Real clips from our farm in Kumbhariya, Pardi, where our Gir and HF cows and our buffaloes live.
+Comment 1, 2, 3 or 4 👇
+🛒 satvikmilkfarm.com · 📲 WhatsApp 82007 18103
+#SatvikMilkFarm #FarmLife #Cows #Buffalo #DairyFarm #Vapi #Valsad #Pardi #Navsari #Daman #SouthGujarat #Gujarat</pre></article></div></section>
+<section class="day"><h2>Thu 31 Dec</h2><div class="posts"><article class="post"><header><b>8 AM</b><span>Carousel · English, Hindi, Gujarati</span></header>
+<div class="sl"><img src="web_w4_d25_0800_nye_checklist_en.jpg" alt="d25_0800_nye_checklist slide 1" loading="lazy"><img src="web_w4_d25_0800_nye_checklist_hi.jpg" alt="d25_0800_nye_checklist slide 2" loading="lazy"><img src="web_w4_d25_0800_nye_checklist_gu.jpg" alt="d25_0800_nye_checklist slide 3" loading="lazy"></div><span class="cnt">3 slides, swipe</span><pre>Shopping for tonight’s party? Check these 4 things 🎉
+Paneer and sweets from a licensed shop, made today. Milk and curd in a sealed pack, within the use-by date. Ghee labelled “ghee” with an FSSAI number. And keep dairy cold until you serve it.
+
+पार्टी की खरीदारी? ये 4 बातें देखें।
+પાર્ટીની ખરીદી? આ 4 વાત જુઓ.
+
+Swipe for Hindi and Gujarati 👉
+Save this for your party shopping 📌 What’s on your menu tonight? 👇
+#SatvikMilkFarm #NewYearsEve #PartyFood #30DaysOfPurity #Vapi #Valsad #Pardi #Navsari #Daman #SouthGujarat #Gujarat</pre></article><article class="post"><header><b>1 PM</b><span>Carousel · English, Hindi, Gujarati</span></header>
+<div class="sl"><img src="web_w4_d25_1300_myth_bright_sweets_en.jpg" alt="d25_1300_myth_bright_sweets slide 1" loading="lazy"><img src="web_w4_d25_1300_myth_bright_sweets_hi.jpg" alt="d25_1300_myth_bright_sweets slide 2" loading="lazy"><img src="web_w4_d25_1300_myth_bright_sweets_gu.jpg" alt="d25_1300_myth_bright_sweets slide 3" loading="lazy"></div><span class="cnt">3 slides, swipe</span><p class="note">Replaces “Myth quick-fire: 3 myths in one carousel”, to keep the 3-language format.</p><pre>Myth or fact: “Brighter colour means better sweets.” ❌ MYTH
+Colour can be added, and bright doesn’t mean fresh. Buy from a licensed shop, ask when it was made, and check the silver vark.
+
+मिथक: ज़्यादा चटक रंग मतलब बेहतर मिठाई। रंग मिलाया जा सकता है।
+ભ્રમ: વધુ ચટક રંગ એટલે વધુ સારી મીઠાઈ. રંગ ઉમેરી શકાય છે.
+
+Swipe for Hindi and Gujarati 👉
+Did you believe this one? Reply 👍 or 👎
+#SatvikMilkFarm #30DaysOfPurity #MythOrFact #Mithai #Vapi #Valsad #Pardi #Navsari #Daman #SouthGujarat #Gujarat</pre></article><article class="post"><header><b>7 PM</b><span>Reel · about 15 s · IG, FB, Threads, YouTube</span></header>
+<video src="web_w4_d25_1900_reel_newyear.mp4" poster="web_w4_d25_1900_reel_newyear_cover.jpg" controls playsinline preload="none"></video><pre>Our herd has a message for you 🐄🎉
+Thank you for being with us in 2026. See you in 2027! Happy New Year from our herd and our team in Kumbhariya, Pardi.
+Send a 🐄 if you’re saying hi back 👇
+🛒 satvikmilkfarm.com · 📲 WhatsApp 82007 18103
+#SatvikMilkFarm #HappyNewYear #NewYear2027 #FarmLife #Cows #Vapi #Valsad #Pardi #Navsari #Daman #SouthGujarat #Gujarat</pre></article></div></section>
+<section class="day"><h2>Fri 1 Jan</h2><div class="posts"><article class="post"><header><b>8 AM</b><span>Carousel · English, Hindi, Gujarati</span></header>
+<div class="sl"><img src="web_w4_d26_0800_new_year_en.jpg" alt="d26_0800_new_year slide 1" loading="lazy"><img src="web_w4_d26_0800_new_year_hi.jpg" alt="d26_0800_new_year slide 2" loading="lazy"><img src="web_w4_d26_0800_new_year_gu.jpg" alt="d26_0800_new_year slide 3" loading="lazy"></div><span class="cnt">3 slides, swipe</span><pre>Happy New Year 2027! 🎆 One resolution: know what you eat.
+Read the label, try a home test, and ask where your food comes from. Happy New Year from Team Satvik.
+
+नया साल मुबारक! एक संकल्प: जानें आप क्या खाते हैं।
+નવું વર્ષ મુબારક! એક સંકલ્પ: જાણો તમે શું ખાઓ છો.
+
+Swipe for Hindi and Gujarati 👉
+What’s your food resolution this year? 👇
+#SatvikMilkFarm #HappyNewYear #NewYear2027 #30DaysOfPurity #Vapi #Valsad #Pardi #Navsari #Daman #SouthGujarat #Gujarat</pre></article><article class="post"><header><b>1 PM</b><span>Carousel · English, Hindi, Gujarati</span></header>
+<div class="sl"><img src="web_w4_d26_1300_ten_tests_en.jpg" alt="d26_1300_ten_tests slide 1" loading="lazy"><img src="web_w4_d26_1300_ten_tests_hi.jpg" alt="d26_1300_ten_tests slide 2" loading="lazy"><img src="web_w4_d26_1300_ten_tests_gu.jpg" alt="d26_1300_ten_tests slide 3" loading="lazy"></div><span class="cnt">3 slides, swipe</span><pre>10 home tests we learned in 30 days 📋
+Milk: water (drop test), detergent (shake test), starch (iodine) and urea (red litmus). Paneer and khoa: starch. Ghee and butter: starch. Curd: starch. Sweets: the silver vark flame test.
+A home test is a first check; only a lab confirms. (Source: FSSAI DART)
+
+30 दिनों की 10 घरेलू जाँचें, एक पोस्ट में।
+30 દિવસની 10 ઘરેલુ ચકાસણી, એક પોસ્ટમાં.
+
+Swipe for Hindi and Gujarati 👉
+Save this and share it with your family group 📌 How many have you tried? 👇
+#SatvikMilkFarm #30DaysOfPurity #MilkTest #PureMilk #FoodSafety #Vapi #Valsad #Pardi #Navsari #Daman #SouthGujarat #Gujarat</pre></article><article class="post"><header><b>7 PM</b><span>Single image · English</span></header>
+<div class="sl"><img src="web_w4_d26_1900_poll_first_test.jpg" alt="d26_1900_poll_first_test slide 1" loading="lazy"></div><pre>Quick poll 🗳️ Which home test will you try first this year?
+A) Water in milk (drop test)  B) Starch (iodine)  C) Detergent (shake test)  D) Silver vark (flame test)
+Tell us A, B, C or D in the comments 👇
+#SatvikMilkFarm #30DaysOfPurity #PurityQuiz #NewYear2027 #Vapi #Valsad #Pardi #Navsari #Daman #SouthGujarat #Gujarat</pre></article></div></section>
+<section class="day"><h2>Sat 2 Jan</h2><div class="posts"><article class="post"><header><b>8 AM</b><span>Carousel · English, Hindi, Gujarati</span></header>
+<div class="sl"><img src="web_w4_d27_0800_store_dairy_en.jpg" alt="d27_0800_store_dairy slide 1" loading="lazy"><img src="web_w4_d27_0800_store_dairy_hi.jpg" alt="d27_0800_store_dairy slide 2" loading="lazy"><img src="web_w4_d27_0800_store_dairy_gu.jpg" alt="d27_0800_store_dairy slide 3" loading="lazy"></div><span class="cnt">3 slides, swipe</span><pre>Milk, paneer, ghee: are you storing them right? 🧊
+Milk: boil, cool, cover and keep in the fridge. Paneer: in a covered box in the fridge, use it soon. Ghee: a clean, dry jar, a dry spoon, away from the stove. Smells sour or looks off? Don’t use it.
+
+दूध, पनीर, घी: सही तरीके से कैसे रखें।
+દૂધ, પનીર, ઘી: સાચી રીતે કેવી રીતે સાચવવું.
+
+Swipe for Hindi and Gujarati 👉
+Save this for your kitchen 📌 Which tip was new for you? 👇
+#SatvikMilkFarm #KitchenTips #Paneer #Ghee #30DaysOfPurity #Vapi #Valsad #Pardi #Navsari #Daman #SouthGujarat #Gujarat</pre></article><article class="post"><header><b>1 PM</b><span>Carousel · English, Hindi, Gujarati</span></header>
+<div class="sl"><img src="web_w4_d27_1300_myth_fridge_week_en.jpg" alt="d27_1300_myth_fridge_week slide 1" loading="lazy"><img src="web_w4_d27_1300_myth_fridge_week_hi.jpg" alt="d27_1300_myth_fridge_week slide 2" loading="lazy"><img src="web_w4_d27_1300_myth_fridge_week_gu.jpg" alt="d27_1300_myth_fridge_week slide 3" loading="lazy"></div><span class="cnt">3 slides, swipe</span><pre>Myth or fact: “Milk in the fridge stays good for a week.” ❌ MYTH
+The fridge slows spoiling, it doesn’t stop it. Follow the use-by date on the pack, keep boiled milk covered, and smell it before use.
+
+मिथक: फ़्रिज में रखा दूध एक हफ़्ते तक ठीक रहता है। एक्सपायरी तारीख़ मानें।
+ભ્રમ: ફ્રિજમાં રાખેલું દૂધ એક અઠવાડિયું સારું રહે છે. એક્સપાયરી તારીખ માનો.
+
+Swipe for Hindi and Gujarati 👉
+Did you believe this one? Reply 👍 or 👎
+#SatvikMilkFarm #30DaysOfPurity #MythOrFact #PureMilk #Vapi #Valsad #Pardi #Navsari #Daman #SouthGujarat #Gujarat</pre></article><article class="post"><header><b>7 PM</b><span>Single image · English</span></header>
+<div class="sl"><img src="web_w4_d27_1900_quiz8.jpg" alt="d27_1900_quiz8 slide 1" loading="lazy"></div><pre>Purity Quiz 🧠 You burn a piece of real silver vark. What’s left?
+A) Dark grey or black ash  B) A small shiny white ball  C) A sticky brown spot  D) Nothing at all
+Comment your answer 👇 We reveal it tomorrow at 7 PM.
+Tag someone who loves kaju katli.
+#SatvikMilkFarm #30DaysOfPurity #PurityQuiz #Mithai #Vapi #Valsad #Pardi #Navsari #Daman #SouthGujarat #Gujarat</pre></article></div></section>
+<section class="day"><h2>Sun 3 Jan</h2><div class="posts"><article class="post"><header><b>8 AM</b><span>Carousel · English, Hindi, Gujarati</span></header>
+<div class="sl"><img src="web_w4_d28_0800_how_to_report_en.jpg" alt="d28_0800_how_to_report slide 1" loading="lazy"><img src="web_w4_d28_0800_how_to_report_hi.jpg" alt="d28_0800_how_to_report slide 2" loading="lazy"><img src="web_w4_d28_0800_how_to_report_gu.jpg" alt="d28_0800_how_to_report slide 3" loading="lazy"></div><span class="cnt">3 slides, swipe</span><pre>Found something wrong with your food? Here’s how to report it 📞
+Keep the pack, the bill and a photo of the label. Note the shop, the date and what you saw. Call the FSSAI helpline 1800-11-2100, or file it in FSSAI’s Food Safety Connect app.
+
+कुछ गड़बड़ मिली? FSSAI हेल्पलाइन 1800-11-2100 पर शिकायत करें।
+કંઈક ખોટું મળ્યું? FSSAI હેલ્પલાઇન 1800-11-2100 પર ફરિયાદ કરો.
+
+Swipe for Hindi and Gujarati 👉
+Save this, you may need it one day 📌 Have you ever reported a food problem? YES or NO 👇
+#SatvikMilkFarm #30DaysOfPurity #FSSAI #FoodSafety #Vapi #Valsad #Pardi #Navsari #Daman #SouthGujarat #Gujarat</pre></article><article class="post"><header><b>1 PM</b><span>Reel · about 15 s · IG, FB, Threads, YouTube</span></header>
+<video src="web_w4_d28_1300_reel_calves.mp4" poster="web_w4_d28_1300_reel_calves_cover.jpg" controls playsinline preload="none"></video><p class="note">Replaces “Meet the founders: Soni on the farm”. That needs a real photo and a short quote from Soni; send them and I’ll swap it back.</p><pre>Meet our calves 🐮 Which one is the cutest?
+Real clips from our farm in Kumbhariya, Pardi.
+Comment 1, 2, 3 or 4 👇 Tag someone who needs a calf video today.
+🛒 satvikmilkfarm.com · 📲 WhatsApp 82007 18103
+#SatvikMilkFarm #FarmLife #Calves #CuteAnimals #DairyFarm #Vapi #Valsad #Pardi #Navsari #Daman #SouthGujarat #Gujarat</pre></article><article class="post"><header><b>7 PM</b><span>Single image · English</span></header>
+<div class="sl"><img src="web_w4_d28_1900_quiz8_answer.jpg" alt="d28_1900_quiz8_answer slide 1" loading="lazy"></div><pre>Quiz answer: B, A small shiny white ball ✅
+Real silver burns away and leaves a shiny white ball; aluminium leaves dark ash. A home test is a first check; only a lab confirms. (Source: FSSAI DART) Did you get it right? 👇
+#SatvikMilkFarm #30DaysOfPurity #PurityQuiz #SilverVark #Vapi #Valsad #Pardi #Navsari #Daman #SouthGujarat #Gujarat</pre></article></div></section>
+
+</main>
